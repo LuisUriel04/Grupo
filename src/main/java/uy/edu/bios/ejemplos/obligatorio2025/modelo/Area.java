@@ -1,0 +1,23 @@
+package uy.edu.bios.ejemplos.obligatorio2025.modelo;
+
+
+
+
+public class Area {
+
+   private String nombre;
+
+   public String getNombre() {
+    return nombre;
+   }
+
+   public void setNombre(String nombre) {
+    this.nombre = nombre;
+   }
+
+   public Area(String nombre) {
+    this.nombre = nombre;
+   }
+
+
+}
