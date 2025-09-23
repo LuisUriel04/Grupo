@@ -6,7 +6,7 @@ public class Cliente extends Usuario{
     
 
    @NotNull
-   @Size
+   //@Size(min=8,max=8)
    
     private long rut;
     
