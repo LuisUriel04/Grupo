@@ -3,6 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 import jakarta.persistence.Entity;
 
 
+@Entity
 
 public class Area {
 

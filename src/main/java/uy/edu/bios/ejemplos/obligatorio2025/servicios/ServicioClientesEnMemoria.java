@@ -10,22 +10,22 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 
 
 @Service
-public class ServiciosClientesEnMemoria implements IServiciosClientes {
+public class ServicioClientesEnMemoria implements IServicioClientes {
 
      
 
     private List<Cliente> clientes;
 
-    public ServiciosClientesEnMemoria(){
+    public ServicioClientesEnMemoria(){
         // Inicializa la lista de clientes
         clientes = new ArrayList<>();
+ 
+        clientes.add(new Cliente("Pepe", "aaa111", 21100000L, "Mitre", null));
+clientes.add(new Cliente("Ana", "bbb111", 21100001L, "Cuore", null));
+clientes.add(new Cliente("Jose", "ccc111", 21100002L, "Linux", null));
+clientes.add(new Cliente("Silvia", "ddd111", 21100003L, "Beta", null));
+clientes.add(new Cliente("Paula", "eee111", 21100004L, "Alfa", null));
 
-        // Crea un cliente 
-        clientes.add(new Cliente("Pepe", "aaa111", 21100000, "Mitre", null));
-        clientes.add(new Cliente("Ana", "bbb111", 21100000, "Cuore", null));
-        clientes.add(new Cliente("Jose", "ccc111", 21100000, "Linux", null));
-        clientes.add(new Cliente("Silvia", "ddd111", 21100000, "Beta", null));
-        clientes.add(new Cliente("Paula", "eee111", 21100000, "Alfa", null));
     }
 
 

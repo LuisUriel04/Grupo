@@ -3,7 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 
-public interface IServiciosClientes {
+public interface IServicioClientes {
     
 
 void agregar(Cliente cliente) throws ExcepcionBIOSWork;

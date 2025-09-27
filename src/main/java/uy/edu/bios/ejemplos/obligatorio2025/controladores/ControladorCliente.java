@@ -12,25 +12,26 @@ import org.springframework.validation.BindingResult;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
-import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServiciosClientes;
+import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioClientes;
 
 @Controller
 @RequestMapping("/clientes")
 public class ControladorCliente {
 
     @Autowired
-    private IServiciosClientes servicioClientes;
+    private IServicioClientes servicioClientes;
 
     // Mostrar formulario de alta de cliente
     @GetMapping("/agregar")
     public String mostrarFormulario(Model model) {
       
-        model.addAttribute("cliente", new Cliente("", "", 0, "", ""));
+        model.addAttribute("cliente", new Cliente("", "", 0L, "", ""));
+
         return "clientes/formCliente"; // templates/clientes/formCliente.html
     }
 
   @PostMapping("/agregar")
-public String procesarFormulario(@Valid @ModelAttribute Cliente cliente, BindingResult result, Model model) {
+public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, BindingResult result, Model model) {
     
     if (result.hasErrors()) {
         // Si Hay errores de validación → volvemos al formulario
