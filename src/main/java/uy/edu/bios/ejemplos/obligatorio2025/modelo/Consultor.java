@@ -1,14 +1,22 @@
 package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
-public class Consultor extends Usuario{
-    
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
- public Consultor(String usuario, String password) {
-        
+
+@Entity
+@DiscriminatorValue("CONSULTOR")
+public class Consultor extends Usuario {
+
+
+    public Consultor() {
+        super();
+}
+public Consultor(String usuario, String password) {
         super(usuario, password);
 
+   
+    }
 
-
-}
-
-}
+    
+    }

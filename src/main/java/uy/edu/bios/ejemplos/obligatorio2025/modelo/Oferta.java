@@ -2,19 +2,47 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Entity;
 
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+@Entity
+@Table(name = "ofertas")
 public class Oferta {
 
-
+    @Id
+     
     private Integer id;
+   
+    @NotNull
     private LocalDate fechaPub;
+    
+    @NotNull
+    @FutureOrPresent(message = "La fecha de cierre debe ser hoy o en el futuro.")
     private LocalDate fechaCierre;
+    
+    @NotNull
     private String titulo;
+   
+    @ManyToOne 
+    @NotNull
+    
+    @JoinColumn(name = "area_nombre", referencedColumnName = "nombre", nullable = false) 
     private Area area;
+   
+    @NotNull
     private String descripcion;
+    
+
     private  Integer vacantes;
     
-    
+    @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
     public Integer getId() {
        
         return id;
@@ -70,6 +98,12 @@ public class Oferta {
         
         this.vacantes = vacantes;
     }
+
+    public Oferta() {
+        super();
+}
+
+
     public Oferta(Integer id, LocalDate fechaPub, LocalDate fechaCierre, String titulo, Area area, String descripcion,
             Integer vacantes) {
         

@@ -4,31 +4,33 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 
 
 
 
 @Entity
-@Table(name = "clientes")
+@DiscriminatorValue("CLIENTE")
+
 public class Cliente extends Usuario {
 
     @NotNull
     @Digits(integer = 8, fraction = 0, message = "El RUT debe tener exactamente 8 dígitos")
-    @Column(nullable = false, unique = true)
-    @Id
+    @Column(unique = true) 
+    
     private Long rut;
 
-    @NotNull
-    @Column(nullable = false)
+    
+   @Column
     private String nombre;
 
     // La URL puede estar vacía o ser nula
     private String url;
 
-    
+    public Cliente() { 
+        super();
+    }
 
     public Cliente(String usuario, String password, Long rut, String nombre, String url) {
         super(usuario, password);

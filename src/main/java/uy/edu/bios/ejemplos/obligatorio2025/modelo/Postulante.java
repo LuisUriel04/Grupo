@@ -2,13 +2,34 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@DiscriminatorValue("POSTULANTE")
 public class Postulante extends Usuario {
     
-
-    private String ci;
+  
+   @NotNull(message = "El CI no puede ser nulo")
+ @Size(min = 7, max = 8, message = "El CI debe tener entre 7 y 8 dígitos.")
+  @Column(unique = true)
+   
+   private String ci;
+   
+    @NotNull(message = "El nombre completo no puede ser nulo")
     private String nombreComp;
+   
+     @NotNull(message = "La fecha de nacimiento no puede ser nula")
+    @Past(message = "La fecha de nacimiento debe ser anterior a la fecha actual")
     private LocalDate fechaNac;
+    
+    //@NotNull(message = "El departamento no puede estar vacio")
+    @Column(length = 50)
     private String departamento;
    
    
@@ -47,6 +68,13 @@ public class Postulante extends Usuario {
   
   
     }
+    
+     public Postulante() {
+        super();
+}
+    
+    
+    
     public Postulante(String usuario, String password, String ci, String nombreComp, LocalDate fechaNac,
             String departamento) {
         
