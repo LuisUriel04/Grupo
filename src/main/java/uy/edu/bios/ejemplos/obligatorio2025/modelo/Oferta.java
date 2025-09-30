@@ -1,11 +1,14 @@
 package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.FutureOrPresent;
@@ -42,6 +45,16 @@ public class Oferta {
 
     private  Integer vacantes;
     
+    
+     @ManyToMany(mappedBy = "ofertas")
+    private List<Postulante> postulantes = new ArrayList<>();
+    
+    @ManyToOne
+@JoinColumn(name = "cliente_id", nullable = false)
+private Cliente cliente;
+
+
+
     @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
     public Integer getId() {
        

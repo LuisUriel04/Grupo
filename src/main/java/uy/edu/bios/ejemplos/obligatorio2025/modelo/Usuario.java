@@ -10,6 +10,9 @@ import jakarta.validation.constraints.Size;
 import jakarta.persistence.InheritanceType; 
 
 
+
+
+
 @Entity
 @Table(name="usuarios")
 

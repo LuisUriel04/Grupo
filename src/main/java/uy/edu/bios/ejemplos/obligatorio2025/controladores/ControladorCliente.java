@@ -29,7 +29,7 @@ public class ControladorCliente {
       
        // model.addAttribute("cliente", new Cliente("", "", 0L, "", ""));
         model.addAttribute("cliente", new Cliente());
-        return "clientes/formCliente";
+        return "clientes/agregarCliente";
     }
 
   @PostMapping("/agregar")
@@ -37,7 +37,7 @@ public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, Bindin
     
     if (result.hasErrors()) {
         
-        return "clientes/formCliente";
+        return "clientes/agregarCliente";
     }
 
     try {
@@ -46,7 +46,7 @@ public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, Bindin
     
     } catch (ExcepcionBIOSWork e) {
         model.addAttribute("mensaje", "Error al agregar cliente: " + e.getMessage());
-        return "clientes/formCliente"; 
+        return "clientes/agregarCliente"; 
     }
 
     return "clientes/resultadoCliente";
@@ -56,7 +56,7 @@ public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, Bindin
 @GetMapping 
 public String listarClientes(Model model) {
    
-    return "clientes/listadoClientes"; 
+    return "clientes/listadoCliente"; 
 }
 
 

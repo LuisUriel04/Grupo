@@ -1,11 +1,15 @@
 package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
@@ -32,7 +36,16 @@ public class Postulante extends Usuario {
     @Column(length = 50)
     private String departamento;
    
-   
+   @ManyToMany
+    @JoinTable(
+        name = "postulante_oferta", // nombre de la tabla intermedia
+        joinColumns = @JoinColumn(name = "postulante_id"), // FK a postulante
+        inverseJoinColumns = @JoinColumn(name = "oferta_id") // FK a oferta
+    )
+    private List<Oferta> ofertas = new ArrayList<>();
+
+
+
    
     public String getCi() {
         
