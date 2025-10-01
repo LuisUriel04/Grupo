@@ -19,7 +19,7 @@ import jakarta.persistence.InheritanceType;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo_usuario") 
  
-public class Usuario {
+ public class Usuario {
 
 @NotNull(message = "El usuario no puede ser nulo.")
    @Id 

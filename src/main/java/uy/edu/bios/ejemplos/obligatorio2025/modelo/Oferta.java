@@ -4,12 +4,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
+
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Min;
@@ -20,7 +23,7 @@ import jakarta.validation.constraints.NotNull;
 public class Oferta {
 
     @Id
-     
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  
     private Integer id;
    
     @NotNull
@@ -42,12 +45,13 @@ public class Oferta {
     @NotNull
     private String descripcion;
     
-
+ @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
     private  Integer vacantes;
     
     
-     @ManyToMany(mappedBy = "ofertas")
-    private List<Postulante> postulantes = new ArrayList<>();
+     @OneToMany(mappedBy = "oferta", cascade = CascadeType.ALL)
+private List<FechaPostulacion> postulaciones = new ArrayList<>();
+
     
     @ManyToOne
 @JoinColumn(name = "cliente_id", nullable = false)
@@ -55,7 +59,7 @@ private Cliente cliente;
 
 
 
-    @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
+   
     public Integer getId() {
        
         return id;
