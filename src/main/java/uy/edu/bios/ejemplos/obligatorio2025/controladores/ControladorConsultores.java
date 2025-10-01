@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import jakarta.validation.Valid;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import jakarta.validation.Valid;
+
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
@@ -17,7 +21,11 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Consultor;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServiciosConsultores;
 
 @Controller
+
+@RequestMapping("/consultores")
 public class ControladorConsultores {
+    
+    
     
     @Autowired
     private IServiciosConsultores serviciosConsultores;
@@ -26,23 +34,23 @@ public class ControladorConsultores {
     public String mostrarAgregar(@ModelAttribute Consultor consultor, Model model){
         model.addAttribute("consultores", serviciosConsultores.Listar());
 
-        return "consultores/formAgregar";
+        return "consultores/agregarConsultor";
     }
 
     @PostMapping("/agregar")
     public String procesarAgregar(@ModelAttribute @Valid Consultor consultor, BindingResult result, Model model){
         
         if (result.hasErrors()) {
-            return "consultores/formAgregar";
+            return "consultores/agregarConsultor";
         }
         try{
             serviciosConsultores.agregar(consultor);
             model.addAttribute("mensaje", "Consultor agregado correctamente: " + consultor.getUsuario());
         } catch(ExcepcionBIOSWork e){
             model.addAttribute("mensaje", "Error al agregar el consultor" + e.getMessage());
-            return "consultores/formAgregar";
+            return "consultores/agregarConsultor";
         }
-        return "consultores/formAgregar";
+        return "consultores/agregarConsultor";
     }
 
     @GetMapping("/{usuario}")
@@ -69,14 +77,14 @@ public class ControladorConsultores {
             model.addAttribute("mensaje", "Error, no se encontro un consultyor con el usuario: " + usuario);
         }
 
-        return "consultores/formModificar";
+        return "consultores/modificarConsultor";
     }
 
     @PostMapping("/modificar")
     public String procesarModificar(@ModelAttribute @Valid Consultor consultor,BindingResult result, Model model){
 
         if(result.hasErrors()){
-            return "consultores/formModificar";
+            return "consultores/modificarConsultor";
         }
 
         try{
@@ -86,9 +94,9 @@ public class ControladorConsultores {
         }catch(ExcepcionBIOSWork e){
 
             model.addAttribute("mensaje", "Error, no se pudo modificar al consultor: " + e.getMessage());
-            return "consultores/formModificar";
+            return "consultores/modificarConsultor";
         }
-        return "consultores/formModificar";
+        return "consultores/modificarConsultor";
     }
 
     @GetMapping("/eliminar")
@@ -101,7 +109,7 @@ public class ControladorConsultores {
             model.addAttribute("mensaje", "Error, no se encontro el consultor con el usuario: " + usuario);
         }
 
-        return "consultores/formEliminar";
+        return "consultores/eliminarConsultor";
     }
 
     @PostMapping("/eliminar")
@@ -114,6 +122,14 @@ public class ControladorConsultores {
             model.addAttribute("mensaje","Error, no se pudo eliminar al consultor: " + e.getMessage());
         }
 
-        return "consultores/formEliminar";
+        return "consultores/eliminarConsultor";
     }
+
+@GetMapping 
+public String listarConsultores(Model model) {
+    model.addAttribute("consultores", serviciosConsultores.Listar());
+    return "consultores/listaConsultores"; 
+}
+
+
 }

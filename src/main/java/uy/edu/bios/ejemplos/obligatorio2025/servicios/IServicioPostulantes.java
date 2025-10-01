@@ -9,5 +9,5 @@ public interface IServicioPostulantes {
 
     void agregar(Postulante postulante) throws ExcepcionBIOSWork;
 
-    Postulante obtener(String usuario); 
+    Postulante obtener(String usuario) throws ExcepcionBIOSWork;; 
 }

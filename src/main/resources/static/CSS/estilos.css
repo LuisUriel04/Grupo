@@ -1,0 +1,284 @@
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+.texto-izquierda {
+    text-align: left;
+}
+
+.texto-centro {
+    text-align: center;
+}
+
+.texto-derecha {
+    text-align: right;
+}
+
+.error {
+    color: red;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-y: scroll;
+}
+
+a {
+    text-decoration: none;
+    color: firebrick;
+    font-weight: bold;
+}
+
+div.contenedor-centrado {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+i.icono {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-size: cover;
+    vertical-align: middle;
+}
+
+i.icono-agregar {
+    background-image: url("../imagenes/iconos/add_circle_FILL1_wght400_GRAD0_opsz24.png");
+}
+
+i.icono-ver {
+    background-image: url("../imagenes/iconos/visibility_FILL1_wght400_GRAD0_opsz24.png");
+}
+
+i.icono-modificar {
+    background-image: url("../imagenes/iconos/edit_FILL1_wght400_GRAD0_opsz24.png");
+}
+
+i.icono-eliminar {
+    background-image: url("../imagenes/iconos/delete_forever_FILL1_wght400_GRAD0_opsz24.png");
+}
+
+form div {
+    margin-top: 1.5em;
+}
+
+label, legend {
+    font-weight: bold;
+}
+
+div > label:first-child {
+    display: block;
+    margin-bottom: .25em;
+}
+
+fieldset {
+    display: inline-block;
+    border: 1px solid gray;
+}
+
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=email], input[type=tel], input[type=search], input[type=submit], select {
+    padding: 3px;
+}
+
+input[type=checkbox], input[type=radio] {
+    accent-color: firebrick;
+}
+
+form.en-linea {
+    display: inline-block;
+}
+
+button.icono {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+header.cabezal-principal {
+    height: 160px;
+    padding: 20px;
+    background-color: rgb(47, 0, 255);
+    background-image: url(/imagenes/cabezal.png);
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+header.cabezal-principal h1 {
+    margin: 0;
+    font-size: 3em;
+    line-height: 160px;
+}
+
+nav.navegacion-principal {
+    height: 40px;
+    position: sticky;
+    top: 0;
+    background-color: rgb(45, 176, 209);
+}
+
+nav.navegacion-principal > * {
+    float: right;
+}
+
+nav.navegacion-principal > *:first-child {
+    float: left;
+}
+
+nav.navegacion-principal ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+nav.navegacion-principal ul li {
+    position: relative;
+    display: block;
+    float: left;
+    white-space: nowrap;
+}
+
+nav.navegacion-principal li a {
+    display: block;
+    padding: 0 10px;
+    line-height: 40px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav.navegacion-principal li:hover a {
+    background-color: tomato;
+    transition: background-color .33s;
+}
+
+nav.navegacion-principal li ul {
+    position: absolute;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    background-color: tomato;
+    transition: visibility 0s, opacity .33s;
+}
+
+nav.navegacion-principal ul ~ ul:last-child ul {
+    right: 0px;
+}
+
+nav.navegacion-principal li:hover ul {
+    visibility: visible;
+    opacity: 1;
+}
+
+nav.navegacion-principal li:hover li {
+    float: none;
+}
+
+nav.navegacion-principal li:hover li:hover a {
+    background-color: lightsalmon;
+}
+
+main.contenido {
+    margin: 20px;
+}
+
+table.listado {
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+table.listado, table.listado th, table.listado td {
+    border: 1px solid black;
+}
+
+table.listado td, table.listado th {
+    padding: 5px;
+}
+
+table.listado th {
+    background-color: FireBrick;
+    color: white;
+}
+
+table.listado td:last-child {
+    white-space: nowrap;
+}
+
+hr.separador-detalle {
+    margin-top: 40px;
+}
+
+img.imagen-logo {
+    min-width: 200px;
+    min-height: 200px;
+    width: 200px;
+    height: 200px;
+    border: 3px solid gray;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+/* Estilos para centrar el formulario */
+.formulario-contenedor {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding-top: 20px; 
+}
+
+.formulario-cliente {
+    
+    max-width: 400px;
+    width: 100%; 
+    padding: 20px;
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); 
+    background-color: #f9f9f9;
+}
+
+
+.campo-grupo {
+    margin-bottom: 15px; 
+}
+
+
+.campo-grupo input[type="number"],
+.campo-grupo input[type="text"] {
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 5px; 
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    font-size: 16px;
+}
+
+.campo-grupo label {
+    display: block; 
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Estilos para el botón */
+.boton-agregar {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.boton-agregar:hover {
+    background-color: #0056b3; /* Oscurecer al pasar el ratón */
+}
