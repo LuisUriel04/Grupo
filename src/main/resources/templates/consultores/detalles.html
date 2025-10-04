@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Consultor</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="contenedor">
+  <h1 th:text="'Consultor: ' + ${consultor.usuario}"></h1>
+
+  <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
+
+  <div th:if="${consultor != null}">
+    <p><strong>Usuario:</strong> <span th:text="${consultor.usuario}"></span></p>
+    <p><strong>Contraseña:</strong> <span th:text="${consultor.password}"></span></p>
+  </div>
+
+  <a th:href="@{/consultores}" class="btn btn-primario">Volver</a>
+</div>
+</body>
+</html>

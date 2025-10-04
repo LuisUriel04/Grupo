@@ -1,12 +1,9 @@
 package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
-
-import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Usuario;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioUsuarios;
