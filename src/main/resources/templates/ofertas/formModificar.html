@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Modificar Oferta</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="contenedor">
+  <h1>Modificar Oferta</h1>
+
+  <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
+
+  <form th:action="@{/ofertas/modificar}" th:object="${oferta}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <div class="form-grupo">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" th:field="*{titulo}" class="form-control">
+    </div>
+
+    <!-- Adaptar a tu binding real de Area -->
+    <div class="form-grupo">
+      <label for="area">Área</label>
+      <input id="area" type="text" th:field="*{area}" class="form-control" placeholder="Adaptar a enum/entidad">
+    </div>
+
+    <div class="form-grupo">
+      <label for="fechaPub">Fecha Publicación</label>
+      <input id="fechaPub" type="date" th:field="*{fechaPub}" class="form-control">
+    </div>
+
+    <div class="form-grupo">
+      <label for="fechaCierre">Fecha Cierre</label>
+      <input id="fechaCierre" type="date" th:field="*{fechaCierre}" class="form-control">
+    </div>
+
+    <div class="form-grupo">
+      <label for="vacantes">Vacantes</label>
+      <input id="vacantes" type="number" min="1" th:field="*{vacantes}" class="form-control">
+    </div>
+
+    <div class="form-grupo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primario">Guardar cambios</button>
+    <a th:href="@{/ofertas/listar}" class="btn btn-peligro">Cancelar</a>
+  </form>
+</div>
+</body>
+</html>

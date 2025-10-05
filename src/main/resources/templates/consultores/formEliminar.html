@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliminar Consultor</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="contenedor">
+  <h1>Eliminar Consultor</h1>
+
+  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+
+  <div th:if="${consultor != null}">
+    <p>¿Seguro que deseas eliminar al consultor <strong th:text="${consultor.usuario}"></strong>?</p>
+
+    <form th:action="@{/consultores/eliminar}" method="post">
+      <input type="hidden" name="usuario" th:value="${consultor.usuario}">
+      <button type="submit" class="btn btn-peligro">Eliminar</button>
+      <a th:href="@{/consultores}" class="btn btn-primario">Cancelar</a>
+    </form>
+  </div>
+
+  <a th:href="@{/consultores}" class="btn btn-primario">Volver</a>
+</div>
+</body>
+</html>
