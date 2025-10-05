@@ -1,5 +1,6 @@
 package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,7 @@ public class Oferta {
     
     
      @OneToMany(mappedBy = "oferta", cascade = CascadeType.ALL)
-private List<FechaPostulacion> postulaciones = new ArrayList<>();
+private List<Postulacion> postulaciones = new ArrayList<>();
 
     
     @ManyToOne

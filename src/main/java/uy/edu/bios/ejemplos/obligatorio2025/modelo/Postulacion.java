@@ -13,32 +13,32 @@ import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "fecha_postulacion")
-public class FechaPostulacion {
+public class Postulacion {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
     @ManyToOne
-    @JoinColumn(name = "postulante_id", nullable = false)
-    @NotNull(message = "El postulante no puede ser nulo")
+   @JoinColumn(name = "postulante_id", nullable = false)
+    @NotNull(message = "Debe Ingresar el Postulante")
     private Postulante postulante;
     
     @ManyToOne
-    @JoinColumn(name = "oferta_id", nullable = false)
-    @NotNull(message = "La oferta no puede ser nula")
+  @JoinColumn(name = "oferta_id", nullable = false)
+    @NotNull(message = "La oferta no puede estar vacia")
     private Oferta oferta;
     
     @Column(name = "fecha_pos", nullable = false)
     @NotNull(message = "La fecha de postulación es obligatoria")
     private LocalDateTime fechaPos;
     
-    // Constructor vacío (requerido por JPA)
-    public FechaPostulacion() {
+    
+    public Postulacion() {
     }
     
-    // Constructor con parámetros
-    public FechaPostulacion(Postulante postulante, Oferta oferta, LocalDateTime fechaPos) {
+    
+    public Postulacion(Postulante postulante, Oferta oferta, LocalDateTime fechaPos) {
         this.postulante = postulante;
         this.oferta = oferta;
         this.fechaPos = fechaPos;

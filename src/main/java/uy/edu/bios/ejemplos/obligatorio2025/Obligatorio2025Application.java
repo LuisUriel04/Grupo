@@ -12,4 +12,6 @@ public class Obligatorio2025Application {
 		SpringApplication.run(Obligatorio2025Application.class, args);
 	}
 
+
+	
 }

@@ -38,7 +38,7 @@ public class Postulante extends Usuario {
    
    
 @OneToMany(mappedBy = "postulante", cascade = CascadeType.ALL)
-private List<FechaPostulacion> postulaciones = new ArrayList<>();
+private List<Postulacion> postulaciones = new ArrayList<>();
 
 
    

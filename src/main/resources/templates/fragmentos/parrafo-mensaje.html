@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <p th:fragment="parrafo-mensaje" 
+       th:if="${mensaje}" 
+       th:text="${mensaje}"
+       class="mensaje">
+    </p>
+</body>
+</html>

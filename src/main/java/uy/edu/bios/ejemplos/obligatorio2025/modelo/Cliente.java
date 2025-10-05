@@ -12,6 +12,7 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -27,6 +28,7 @@ public class Cliente extends Usuario {
     @NotNull
     @Digits(integer = 8, fraction = 0, message = "El RUT debe tener exactamente 8 dígitos")
     @Column(unique = true) 
+   
     private Long rut;
 
     @Column

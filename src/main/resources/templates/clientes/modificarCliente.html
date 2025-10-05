@@ -1,0 +1,17 @@
+<body id="contenido" th:fragment="contenido">
+
+ <h1>Modificar Cliente</h1>
+
+ <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+ <th:block th:if="${cliente}">
+
+           <div th:replace="~{fragmentos/formulario-clientes::formulario-cliente(
+            textoBoton='Guardar Cambios',
+           deshabilitarClave=true,
+            foco='nombre')}"></div>
+           <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div>
+ </th:block>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!-- <!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html('BIOS WORK - Clientes', ~{::body})}">
+
+<body th:fragment="body">
+
+    <h1>Clientes</h1>
+
+    <form id="formularioBusqueda">
+        <div>
+            <input type="search" name="criterio" th:value="${param.criterio}" id="criterio" placeholder="RUT o Nombre"> 
+            <input type="submit" value="Buscar">
+        </div>
+    </form>
+
+    <p><a th:href="@{/clientes/agregar}" title="Agregar">Agregar Cliente</a></p>
+
+    
+    <table class="listado">
+        <thead>
+            <tr>
+                <th>RUT</th>
+                <th>NOMBRE</th>
+                <th>URL</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${clientes}">
+                <td th:text="${cliente.rut}"></td>
+                <td th:text="${cliente.nombre}"></td>
+                <td th:text="${cliente.url}"></td>
+                <td>
+                    <a th:href="@{/clientes/modificar(rut=${cliente.rut})}">Modificar</a> |
+                    <a th:href="@{/clientes/eliminar(rut=${cliente.rut})}" 
+                       onclick="return confirm('¿Seguro que quieres eliminar este cliente?');">Eliminar</a>
+                
+                       | <a th:href="@{/clientes/detalle/{rut}(rut=${cliente.rut})}">Detalle</a>
+                    </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Cantidad de clientes: <span th:text="${clientes.size()}"></span></p>
+
+</body>
+</html>
+ -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+ th:replace="~{fragmentos/plantilla-maestra::html('BIOS WORK - Clientes', ~{::body})}">
+
+<body th:fragment="body">
+
+<h1>Clientes</h1>
+
+ <form id="formularioBusqueda">
+ <div>
+ <input type="search" name="criterio" th:value="${param.criterio}" id="criterio" placeholder="RUT o Nombre"> 
+ <input type="submit" value="Buscar">
+ </div>
+ </form>
+
+ <p><a th:href="@{/clientes/agregar}" title="Agregar">Agregar Cliente</a></p>
+
+ <div th:replace="~{fragmentos/formulario-clientes::listado-clientes}"></div>
+
+ <p>Cantidad de clientes: <span th:text="${clientes.size()}"></span></p>
+
+</body>
+</html>
