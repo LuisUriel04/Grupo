@@ -20,7 +20,6 @@ import jakarta.persistence.OneToMany;
 
 
 
-
 @Entity
 @DiscriminatorValue("CLIENTE")
 public class Cliente extends Usuario {

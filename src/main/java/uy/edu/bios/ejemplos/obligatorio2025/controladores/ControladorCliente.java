@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
 
@@ -57,27 +58,36 @@ public class ControladorCliente {
         return "clientes/agregarCliente";
     }
 
-  @PostMapping("/agregar")
-public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, BindingResult result, Model model) {
+ @PostMapping("/agregar")
+public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, 
+    BindingResult result, 
+    Model model,
+    RedirectAttributes redirectAttributes) {  
+   
     
     if (result.hasErrors()) {
-        
         return "clientes/agregarCliente";
     }
 
     try {
         servicioClientes.agregar(cliente); 
         
-        model.addAttribute("mensaje", "Cliente agregado correctamente: " + cliente.getNombre());
+        // Uso de RedirectAttributes para pasar el mensaje después de la redirección
+        redirectAttributes.addFlashAttribute(
+            "mensaje", 
+            "Cliente agregado correctamente: " + cliente.getNombre()
+        );
+        
+        // Redirección al GET para implementar el patrón PRG
+        return "redirect:/clientes/agregar"; 
     
     } catch (ExcepcionBIOSWork e) {
         
+        // Si hay un error de negocio, se queda en la vista y se añade al Model
         model.addAttribute("mensaje", "Error al agregar cliente: " + e.getMessage());
         
         return "clientes/agregarCliente"; 
     }
-
-    return "clientes/agregarCliente";
 }
 
 @GetMapping("/detalle/{rut}")

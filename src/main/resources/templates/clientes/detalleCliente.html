@@ -1,46 +1,37 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
-    <head>
-        <title>BIOS WORK - Detalle de Cliente</title>
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+<head>
+    <title>BIOS WORK - Detalle de Cliente</title>
+</head>
+<body id="contenido" th:fragment="contenido">
     
-    <body id="contenido" th:fragment="contenido">
-        
-        <h1>Detalle de Cliente</h1>
+    <h1>Detalle de Cliente</h1>
 
-        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-        <th:block th:if="${cliente}">
-            <h2 th:text="${cliente.nombre}">Nombre del Cliente</h2>
+    <th:block th:if="${cliente}">
+        <h2 th:text="${cliente.nombre}">Nombre del Cliente</h2>
 
-            <ul>
-                <li><strong>RUT</strong>: <span th:text="${cliente.rut}"></span></li>
-                
-                <li><strong>Nombre/Razón Social</strong>: <span th:text="${cliente.nombre}"></span></li>
-                
-                <li><strong>Dirección</strong>: <span th:text="${cliente.direccion}"></span></li>
-                
-                <li><strong>Teléfono</strong>: <span th:text="${cliente.telefono}"></span></li>
-                
-                <li><strong>Email</strong>: <span th:text="${cliente.email}"></span></li>
-                
-                <li>
-                    <strong>Estado</strong>: 
-                    <span th:if="${cliente.bajaLogica}" class="texto-rojo">DADO DE BAJA</span>
-                    <span th:unless="${cliente.bajaLogica}" class="texto-verde">ACTIVO</span>
-                </li>
+        <ul>
+            <li><strong>RUT</strong>: <span th:text="${cliente.rut}"></span></li>
+            
+            <li><strong>Nombre/Razón Social</strong>: <span th:text="${cliente.nombre}"></span></li>
+            
+            <li><strong>URL</strong>: <span th:text="${cliente.url}"></span></li>
+            
             </ul>
 
-            <div class="acciones-entidad">
-                <a th:href="@{/clientes/modificar(rut=${cliente.rut})}" class="boton">
-                    <i class="icono icono-modificar"></i> Modificar
-                </a>
-                
-                <a th:href="@{/clientes}" class="boton">
-                    <i class="icono icono-volver"></i> Volver al listado
-                </a>
-            </div>
+        <div class="acciones-entidad">
+            <a th:href="@{/clientes/modificar(rut=${cliente.rut})}" class="boton">
+                <i class="icono icono-modificar"></i> Modificar
+            </a>
             
-        </th:block>
-    </body>
+            <a th:href="@{/clientes}" class="boton">
+                <i class="icono icono-volver"></i> Volver al listado
+            </a>
+        </div>
+        
+    </th:block>
+</body>
 </html>

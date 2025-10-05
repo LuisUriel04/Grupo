@@ -34,7 +34,9 @@ public class ServicioClientes implements IServicioClientes {
    @Override
 public Cliente buscar(Long rut) {
     
-    return repositorioClientes.findById(rut).orElse(null); 
+    //return repositorioClientes.findById(rut).orElse(null); 
+
+    return repositorioClientes.findByRut(rut).orElse(null); 
 }
 
 
