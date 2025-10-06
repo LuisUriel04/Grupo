@@ -21,16 +21,16 @@ public class Postulacion {
     
     @ManyToOne
    @JoinColumn(name = "postulante_id", nullable = false)
-    @NotNull(message = "Debe Ingresar el Postulante")
+    @NotNull
     private Postulante postulante;
     
     @ManyToOne
-  @JoinColumn(name = "oferta_id", nullable = false)
-    @NotNull(message = "La oferta no puede estar vacia")
+    @JoinColumn(name = "oferta_id", nullable = false)
+    @NotNull
     private Oferta oferta;
     
     @Column(name = "fecha_pos", nullable = false)
-    @NotNull(message = "La fecha de postulación es obligatoria")
+    @NotNull
     private LocalDateTime fechaPos;
     
     

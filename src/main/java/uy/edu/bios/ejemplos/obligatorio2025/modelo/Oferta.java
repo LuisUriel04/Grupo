@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,7 +18,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "ofertas")
@@ -28,13 +31,19 @@ public class Oferta {
     private Integer id;
    
     @NotNull
+    @Column(nullable = false)
     private LocalDate fechaPub;
     
     @NotNull
     @FutureOrPresent(message = "La fecha de cierre debe ser hoy o en el futuro.")
+    @Column(nullable = false)
     private LocalDate fechaCierre;
     
-    @NotNull
+    
+    
+    @NotBlank
+    @Size(max = 30)
+    @Column(nullable = false, length = 30)
     private String titulo;
    
     @ManyToOne 
@@ -44,6 +53,8 @@ public class Oferta {
     private Area area;
    
     @NotNull
+     @Size(max = 100)
+    @Column(nullable = false, length = 100)
     private String descripcion;
     
  @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
@@ -54,7 +65,7 @@ public class Oferta {
 private List<Postulacion> postulaciones = new ArrayList<>();
 
     
-    @ManyToOne
+@ManyToOne
 @JoinColumn(name = "cliente_id", nullable = false)
 private Cliente cliente;
 

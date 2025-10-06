@@ -4,12 +4,14 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
-
+import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+
 import java.util.List;
-import java.util.Set;
+
+
+import org.hibernate.validator.constraints.URL;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -33,11 +35,16 @@ public class Cliente extends Usuario {
     @Column(unique = true) 
    
     private Long rut;
-
-    @Column
+     
+    @NotBlank
+    @Size(max=30)
+    @Column(nullable = false, length = 30)
     private String nombre;
 
-    // La URL puede estar vacía o ser nula
+    @NotBlank
+    @Size(max = 50)
+    @URL
+    @Column(nullable = false, length = 50)
     private String url;
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -51,7 +58,7 @@ public class Cliente extends Usuario {
 
    
 
-    // Getters y setters
+    
 
     public Long getRut() {
         return rut;
