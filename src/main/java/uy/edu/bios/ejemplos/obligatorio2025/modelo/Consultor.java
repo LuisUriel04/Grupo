@@ -4,31 +4,39 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.DiscriminatorValue;
+
 import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToOne;
+
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 
 
 @Entity
-@DiscriminatorValue("CONSULTOR")
+@Table(name = "consultores")
 public class Consultor extends Usuario {
 
-    @OneToMany(mappedBy = "consultor", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Cliente> clientes = new ArrayList<>();
+   
+    @NotNull
+    @ManyToOne(optional=false)
 
+    private Cliente cliente;
+
+
+   
     public Consultor() {
         super();
     }
 
-    public Consultor(String usuario, String password) {
-        super(usuario, password);
+    public Consultor(String usuario, String password,Cliente cliente) {
+        super(usuario, password, true);
+         this.cliente = cliente;
     }
 
-    public List<Cliente> getClientes() {
-        return clientes;
+   
+  
     }
 
-    public void setClientes(List<Cliente> clientes) {
-        this.clientes = clientes;
-    }
-}
+
+
+

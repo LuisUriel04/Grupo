@@ -6,34 +6,41 @@ import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorValue;
+
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@DiscriminatorValue("POSTULANTE")
+@Table(name = "postulantes")
 public class Postulante extends Usuario {
     
   
-   @NotNull(message = "El CI no puede ser nulo")
- @Size(min = 7, max = 8, message = "El CI debe tener entre 7 y 8 dígitos.")
-  @Column(unique = true)
+   @NotBlank
+ @Size(max = 8)
+  @Column(nullable = false, length = 8)
    
    private String ci;
    
-    @NotNull(message = "El nombre completo no puede ser nulo")
+      @NotBlank
+      @Size(max = 50)
+      @Column(nullable = false, length = 50)
+   
     private String nombreComp;
    
-     @NotNull(message = "La fecha de nacimiento no puede ser nula")
-    @Past(message = "La fecha de nacimiento debe ser anterior a la fecha actual")
+     
+    @NotBlank
     private LocalDate fechaNac;
     
-    //@NotNull(message = "El departamento no puede estar vacio")
-    @Column(length = 50)
+      @NotBlank
+      @Size(max = 50)
+      @Column(nullable = false, length = 50)
+    
     private String departamento;
    
    
@@ -87,7 +94,7 @@ private List<Postulacion> postulaciones = new ArrayList<>();
             String departamento) {
         
         
-                super(usuario, password);
+                super(usuario, password, true);
         this.ci = ci;
         this.nombreComp = nombreComp;
         this.fechaNac = fechaNac;

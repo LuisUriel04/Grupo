@@ -3,28 +3,32 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 
 import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorValue;
+
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 
 
 
 @Entity
-@DiscriminatorValue("CLIENTE")
+@Table(name = "clientes")
 public class Cliente extends Usuario {
 
-    @NotNull
+    @NotBlank
     @Digits(integer = 8, fraction = 0, message = "El RUT debe tener exactamente 8 dígitos")
     @Column(unique = true) 
    
@@ -43,18 +47,9 @@ public class Cliente extends Usuario {
     @JoinColumn(name = "consultor_id") // Columna FK que une con Consultor
     private Consultor consultor;
 
-    // Constructor por defecto
-    public Cliente() { 
-        super();
-    }
+    
 
-    // Constructor con parámetros
-    public Cliente(String usuario, String password, Long rut, String nombre, String url) {
-        super(usuario, password);
-        this.rut = rut;
-        this.nombre = nombre;
-        this.url = url;
-    }
+   
 
     // Getters y setters
 
@@ -96,5 +91,27 @@ public class Cliente extends Usuario {
 
     public void setConsultor(Consultor consultor) {
         this.consultor = consultor;
+   
+   
     }
+
+       
+    public Cliente() { 
+        super();
+    }
+
+public Cliente(String usuario, String password, boolean activo,
+               Long rut, String nombre, String url, 
+               List<Oferta> ofertas, Consultor consultor) {
+    super(usuario, password, activo);
+    
+    this.rut = rut;
+    this.nombre = nombre;
+    this.url = url;
+    this.ofertas = ofertas;
+    this.consultor = consultor;
 }
+
+
+}
+

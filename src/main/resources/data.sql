@@ -9,25 +9,39 @@ INSERT INTO areas (nombre) VALUES
 ('Administración y Finanzas'),
 ('Logística y Operaciones');
 
--- 2. CONSULTORES
-INSERT INTO usuarios (usuario, password, tipo_usuario) VALUES
-('consultor1', 'hhh333', 'CONSULTOR'),
-('consultor2', 'iii444', 'CONSULTOR');
+INSERT INTO roles(nombre_rol)
+        VALUES
+            ('consultor'),
+            ('gerente'),
+            ('postulante'),
+            ('cliente');
 
 -- 3. CLIENTES
-INSERT INTO usuarios (usuario, password, tipo_usuario, rut, nombre, url, consultor_id) VALUES
-('empresa1', 'pass1234', 'CLIENTE', 12345678, 'Empresa Uno', 'http://empresa1.com', 'consultor1'),
-('empresa2', 'pass5678', 'CLIENTE', 87654321, 'Empresa Dos', 'http://empresa2.com', 'consultor1'),
-('techsol', 'pass123', 'CLIENTE', 11111111, 'Tech Solutions', 'http://techsol.com', 'consultor2'),
-('bioswork', 'pass456', 'CLIENTE', 22222222, 'Bios Work', 'http://bioswork.com', 'consultor2'),
-('retailmax', 'pass789', 'CLIENTE', 33333333, 'Retail Max', 'http://retailmax.com', 'consultor1');
 
--- 4. POSTULANTES
--- Correcto (con guión bajo)
-INSERT INTO usuarios (usuario, password, tipo_usuario, ci, nombre_comp, fecha_nac, departamento) VALUES
-('juanp', 'fff111', 'POSTULANTE', '45000001', 'Juan Pérez', '1995-05-15', 'Montevideo'),
-('anag', 'ggg222', 'POSTULANTE', '48000002', 'Ana Gómez', '1998-03-10', 'Canelones'),
-('anaitas', 'ggg223', 'POSTULANTE', '58000004', 'Anaita Sosa', '1994-05-20', 'Maldonado');
+ -- pepe pas 123456
+ -- bios  pass  bios12
+ -- retail pass retail
+ -- postulante1 pas 654321
+-- 1) Usuarios
+INSERT INTO usuarios (usuario, password, activo) VALUES
+('pepe', '$2a$12$ujtcH8azoAL5h1CWXhoJq.xiZBXWD9t0QM0GVlNaIVN1y95p0aBEq', 1),
+('bios', '$2a$12$.Gg88riDhMxqYR6u80YogOrpnqS1EmijSoDIYktEnzdBBLkxkmZ1e', 1),
+('retail', '$2a$12$ApiJ3AL1YfoZoK/jRsPI9Ox8C44o3H6IEA3BM5KiO8YzOx84jQgtS', 1);
+
+
+-- 2) Consultores
+INSERT INTO consultores (usuario) VALUES
+('pepe'),
+('bios'),
+('retail');
+
+-- 3) Clientes (FK hacia un consultor)
+INSERT INTO clientes (usuario, rut, nombre, url, consultor_id) VALUES
+('bios', 11111111, 'BiosWork', 'http://bioswork.com', 'bios');
+
+-- 4) Postulantes
+NSERT INTO postulantes (usuario, ci, nombre_comp, fecha_nac, departamento) VALUES
+('pepe', '45678901', 'Carlos López', '20/07/1986', 'Montevideo');
 
 -- 5. OFERTAS (nombres de columna corregidos)
 INSERT INTO ofertas (fecha_pub, fecha_cierre, titulo, area_nombre, descripcion, vacantes, cliente_id) VALUES

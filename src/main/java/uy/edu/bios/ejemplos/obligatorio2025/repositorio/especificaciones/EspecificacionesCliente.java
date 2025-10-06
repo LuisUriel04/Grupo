@@ -26,7 +26,7 @@ public class EspecificacionesCliente {
    return new Specification<Cliente>() {
     @Override
     public Predicate toPredicate(Root<Cliente> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        return criteriaBuilder.equal(root.get("rut"), rut);
+        return criteriaBuilder.equal(root.get("nombre"), rut);
     }
 };
 

@@ -1,13 +1,21 @@
 package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
-import jakarta.persistence.DiscriminatorColumn;
+import java.util.HashSet;
+import java.util.Set;
+
+import jakarta.persistence.Column;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+
 import jakarta.validation.constraints.Size;
-import jakarta.persistence.InheritanceType; 
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany; 
 
 
 
@@ -16,19 +24,29 @@ import jakarta.persistence.InheritanceType;
 @Entity
 @Table(name="usuarios")
 
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "tipo_usuario") 
+@Inheritance(strategy = InheritanceType.JOINED)
+//@DiscriminatorColumn(name = "tipo_usuario") 
  
  public class Usuario {
 
-@NotNull(message = "El usuario no puede ser nulo.")
+
    @Id 
+   @NotBlank
+   @Size(max=20)
 private String usuario;
     
-     @NotNull(message = "La contraseña no puede ser nula.")
-    @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres.")
+     @NotBlank
+    @Size(max = 100)
+    @Column(nullable = false, length = 100)
     private String password;
    
+
+     private boolean activo;
+
+    @ManyToMany
+    @JoinTable(joinColumns = { @JoinColumn(name = "usuario_nombre_usuario") }, inverseJoinColumns = { @JoinColumn(name = "rol_nombre_rol") })
+    private Set<Rol> roles;
+
    
     public String getUsuario() {
        
@@ -47,17 +65,37 @@ private String usuario;
         this.password = password;
     }
    
-    public Usuario() { // Constructor vacío
+
+public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public Set<Rol> getRoles() {
+        return this.roles;
+    }
+
+
+
+    public Usuario() { 
     
 }
-
-
-    public Usuario(String usuario, String password) {
-        
+    public Usuario(@NotBlank @Size(max = 20) String usuario, @NotBlank @Size(max = 30) String password,
+            boolean activo) {
         this.usuario = usuario;
-        
         this.password = password;
+        this.activo = activo;
+    
+       roles = new HashSet<>();
+    
     }
+    
+
+
+    
     
     
 }
