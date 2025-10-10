@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+ th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
 <head>
   <meta charset="UTF-8">
   <title>Consultores</title>
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body>
+<body id="contenido">
 <div class="contenedor">
   <h1>Consultores</h1>
 

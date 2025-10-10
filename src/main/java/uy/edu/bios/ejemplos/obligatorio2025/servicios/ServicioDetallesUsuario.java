@@ -100,11 +100,6 @@ public class ServicioDetallesUsuario implements UserDetailsService {
             // Usamos una colección vacía de GrantedAuthority ya que eliminaste la lógica de roles
             Collections.emptyList() 
         );
-   
-   
-      
-        
-
       }
 
    
