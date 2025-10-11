@@ -42,7 +42,7 @@ public class ConfiguaracionSeguridad {
 
 
 
-    @Bean
+    /* @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(autorize -> autorize
@@ -100,6 +100,6 @@ public class ConfiguaracionSeguridad {
             );
 
         return http.build();
-    }
+    } */
 
 } 

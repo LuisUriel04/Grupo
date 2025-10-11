@@ -57,15 +57,12 @@ public class ServicioDetallesUsuario implements UserDetailsService {
             true, true, true,      
             roles
         );
-<<<<<<< HEAD
-=======
       }
 
    
    
->>>>>>> edd01cac790047eb97a22b074aa4c49023b73908
     }
-}
+
 
 
  
