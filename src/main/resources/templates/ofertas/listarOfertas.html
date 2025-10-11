@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Listado de Ofertas</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body id="contenido">
+<div class="contenedor">
+  <h1>Ofertas</h1>
+
+  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+
+  <p>
+    <a th:href="@{/ofertas/fromAgregar}" class="btn btn-exito">Nueva Oferta</a>
+  </p>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Área</th>
+        <th>Publicación</th>
+        <th>Cierre</th>
+        <th>Vacantes</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="o : ${ofertas}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.titulo}"></td>
+        <td th:text="${o.area}"></td>
+        <td th:text="${o.fechaPub}"></td>
+        <td th:text="${o.fechaCierre}"></td>
+        <td th:text="${o.vacantes}"></td>
+        <td>
+          
+        <a th:href="@{/ofertas/{id}(id=${o.id})}" class="btn btn-primario">Ver</a>
+        <a th:href="@{/ofertas/modificar/{id}(id=${o.id})}" class="btn btn-alerta">Editar</a>
+        <a th:href="@{/ofertas/eliminar/{id}(id=${o.id})}" class="btn btn-peligro">Eliminar</a>
+        </td>
+      </tr>
+      <tr th:if="${ofertas == null or #lists.isEmpty(ofertas)}">
+        <td colspan="7">No hay ofertas cargadas.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -57,13 +57,13 @@ INSERT INTO usuarios_roles (usuario_nombre_usuario, rol_nombre_rol) VALUES
 ('cliente3', 'cliente'); 
 
 
--- 5. OFERTAS 
+-- 5. OFERTAS (¡Corregido!)
 INSERT INTO ofertas (fecha_pub, fecha_cierre, titulo, area_nombre, descripcion, vacantes, cliente_id) VALUES
-('2025-09-29', '2025-10-29', 'Desarrollador Java', 'Tecnología y Sistemas', 'Desarrollo de aplicaciones Java', 3, 'empresa1'),
-('2025-09-30', '2025-10-30', 'Analista de RRHH', 'Recursos Humanos', 'Gestión de personal y selección', 2, 'empresa2'),
-('2025-09-29', '2025-11-01', 'Community Manager', 'Marketing y Comunicación', 'Manejo de redes sociales', 1, 'techsol'),
-('2025-09-28', '2025-10-28', 'Contador Junior', 'Administración y Finanzas', 'Contabilidad y reportes financieros', 2, 'bioswork'),
-('2025-09-27', '2025-10-27', 'Coordinador Logístico', 'Logística y Operaciones', 'Supervisión de procesos logísticos', 1, 'retailmax');
+('2025-09-29', '2025-10-29', 'Desarrollador Java', 'Tecnología y Sistemas', 'Desarrollo de aplicaciones Java', 3, 'bios'),      -- Usar 'bios' (o 11111111 si usas rut)
+('2025-09-30', '2025-10-30', 'Analista de RRHH', 'Recursos Humanos', 'Gestión de personal y selección', 2, 'cliente2'),   -- Usar 'cliente2'
+('2025-09-29', '2025-11-01', 'Community Manager', 'Marketing y Comunicación', 'Manejo de redes sociales', 1, 'cliente3'),   -- Usar 'cliente3'
+('2025-09-28', '2025-10-28', 'Contador Junior', 'Administración y Finanzas', 'Contabilidad y reportes financieros', 2, 'bios'),      -- Ejemplo: usar 'bios' de nuevo
+('2025-09-27', '2025-10-27', 'Coordinador Logístico', 'Logística y Operaciones', 'Supervisión de procesos logísticos', 1, 'cliente2'); -- Ejemplo: usar 'cliente2' de nuevo
 
 -- 6. POSTULACIONES
 INSERT INTO fecha_postulacion (postulante_id, oferta_id, fecha_pos) VALUES
