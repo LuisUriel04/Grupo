@@ -1,14 +1,25 @@
 package uy.edu.bios.ejemplos.obligatorio2025.repositorio;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 
 public interface IRepositorioOfertas extends JpaRepository<Oferta,Integer>{
     
 List<Oferta> findByTituloContainingIgnoreCase(String titulo);
+
+List<Oferta> findByCliente(Cliente cliente);
+
+    // Listar todas las ofertas abiertas (fechaCierre >= hoy)
+    List<Oferta> findByFechaCierreGreaterThanEqual(LocalDate fecha);
+
+    // Listar ofertas por área
+    List<Oferta> findByAreaNombre(String nombreArea);
+
 
 
 }

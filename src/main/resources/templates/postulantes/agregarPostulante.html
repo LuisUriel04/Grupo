@@ -1,11 +1,46 @@
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Agregar Postulante</title>
 </head>
+
 <body>
-    
+<div id="contenido">
+
+    <h2>Registrar nuevo postulante</h2>
+
+    <!-- Mensajes de éxito o error -->
+    <div th:if="${mensaje}" style="color:green">
+        <p th:text="${mensaje}"></p>
+    </div>
+    <div th:if="${error}" style="color:red">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Formulario -->
+    <form th:action="@{/postulantes/agregar}" th:object="${postulante}" method="post" enctype="multipart/form-data">
+
+        <!-- Incluir campos desde fragmento -->
+        <div th:replace="~{fragmentos/formulario-postulantes :: camposPostulante}"></div>
+
+        <label>Archivo:</label><br>
+        <input type="file" name="archivo" required><br><br>
+
+        <button type="submit">Registrar</button>
+    </form>
+
+    <!-- Archivos subidos -->
+    <div th:if="${archivos}">
+        <h3>Archivos subidos:</h3>
+        <ul>
+            <li th:each="archivo : ${archivos}" th:text="${archivo}"></li>
+        </ul>
+    </div>
+
+</div>
 </body>
 </html>

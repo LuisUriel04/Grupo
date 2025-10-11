@@ -15,18 +15,18 @@ public class EspecificacionesCliente {
 
     Long rut;
 
-    // Intentamos convertir el texto a Long
+    
     try {
         rut = Long.parseLong(textoRut);
     } catch (NumberFormatException e) {
-        // Si no se puede convertir, retornamos null (no hacemos filtro)
+        
         return null;
     }
 
    return new Specification<Cliente>() {
     @Override
     public Predicate toPredicate(Root<Cliente> root, CriteriaQuery<?> query, CriteriaBuilder criteriaBuilder) {
-        return criteriaBuilder.equal(root.get("nombre"), rut);
+        return criteriaBuilder.equal(root.get("rut"), rut);
     }
 };
 

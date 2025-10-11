@@ -4,6 +4,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ import jakarta.persistence.Table;
 @Table(name = "clientes")
 public class Cliente extends Usuario {
 
-    @NotBlank
+    @NotNull
     @Digits(integer = 8, fraction = 0, message = "El RUT debe tener exactamente 8 dígitos")
     @Column(unique = true) 
    
@@ -41,10 +42,10 @@ public class Cliente extends Usuario {
     @Column(nullable = false, length = 30)
     private String nombre;
 
-    @NotBlank
-    @Size(max = 50)
-    @URL
-    @Column(nullable = false, length = 50)
+    
+    
+   
+      @Column(nullable = true, length = 50) 
     private String url;
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)

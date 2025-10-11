@@ -17,14 +17,18 @@ VALUES
     ('postulante'),
     ('cliente');
 
--- 1) Usuarios (Aseguramos que todos los usuarios existen en la tabla base)
+-- pepe pas 123456 consultor
+ -- bios  pass  bios12
+ -- retail pass retail consultor
+ -- postulante1 pass aaaaaa
+-- cliente 2 pass bbbbbb
 INSERT INTO usuarios (usuario, password, activo) VALUES
-('pepe', '$2a$12$ujtcH8azoAL5h1CWXhoJq.xiZBXWD9t0QM0GVlNaIVN1y95p0aBEq', 1),     -- Consultor 1
+('pepe', '$2a$12$0ZTGyHrobcJ9Z73nPPcInuMCsBL59Atmzr2u7HarCBgUFciPBIscC', 1),     -- Consultor rol gerente
 ('bios', '$2a$12$.Gg88riDhMxqYR6u80YogOrpnqS1EmijSoDIYktEnzdBBLkxkmZ1e', 1),     -- Cliente 1
 ('retail', '$2a$12$ApiJ3AL1YfoZoK/jRsPI9Ox8C44o3H6IEA3BM5KiO8YzOx84jQgtS', 1), -- Consultor 2
 ('postu1', '$2a$12$qTGWHgj5lOxKIR6XTqYMU.GC8Crv44B489ZlgKsF1lqdaUGEw2tlS', 1), -- Postulante 1
 ('cliente2', '$2a$12$v7dWXvBwksHc8VhY9bcPEeg7nHOJCxlbQDMeyxSSaorqeTdaT2GUq', 1), -- Cliente 2
-('cliente3', '$2a$12$q9S8XgQf2dD4W3nF6tL5W.h5Y7c2FfJ5L6L1J9K2L4D3Z2E1A0E', 1); -- Cliente 3 (Agregado para el ejemplo)
+('cliente3', '$2a$12$q9S8XgQf2dD4W3nF6tL5W.h5Y7c2FfJ5L6L1J9K2L4D3Z2E1A0E', 1); 
 
 -- 2) Consultores (Heredan de Usuarios)
 INSERT INTO consultores (usuario) VALUES
@@ -32,25 +36,25 @@ INSERT INTO consultores (usuario) VALUES
 ('retail'); 
 
 
--- 3) Clientes (Heredan de Usuarios y tienen FK a Consultor)
+--  Clientes (Heredan de Usuarios y tienen FK a Consultor)
 INSERT INTO clientes (usuario, rut, nombre, url, consultor_id) VALUES
 ('bios', 11111111, 'BiosWork', 'http://bioswork.com', 'pepe'),       -- Asignado a pepe
 ('cliente2', 22222222, 'TechCorp Ltda.', 'http://techcorp.com', 'pepe'),   -- Asignado a pepe
 ('cliente3', 33333333, 'Finanzas Global', 'http://finanzasglobal.com', 'retail'); -- Asignado a retail
 
--- 4) Postulantes (Heredan de Usuarios)
+-- Postulantes (Heredan de Usuarios)
 INSERT INTO postulantes (usuario, ci, nombre_comp, fecha_nac, departamento) VALUES
 ('postu1', '45678901', 'Carlos López', '1986-07-20', 'Montevideo');
--- Se eliminó la línea de 'pepe-post' para ser consistente con la tabla usuarios.
+
 
 -- 5) Asignación de Roles (Crucial)
 INSERT INTO usuarios_roles (usuario_nombre_usuario, rol_nombre_rol) VALUES
-('pepe', 'consultor'),
+('pepe', 'gerente'),
 ('bios', 'cliente'),
 ('retail', 'consultor'),
 ('postu1', 'postulante'),
 ('cliente2', 'cliente'),
-('cliente3', 'cliente'); -- ¡Asegúrate de agregar este nuevo cliente!
+('cliente3', 'cliente'); 
 
 
 -- 5. OFERTAS 

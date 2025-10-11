@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="camposPostulante">
+
+    <!-- templates/fragmentos/formulario-postulantes.html -->
+<div th:fragment="camposPostulante">
+
+
+    <!-- NUEVO: Usuario -->
+    <label>Usuario:</label><br>
+    <input type="text" th:field="*{usuario}" maxlength="20" required><br>
+    <div th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario}" style="color:red"></div><br>
+
+    <!-- NUEVO: Contraseña -->
+    <label>Contraseña:</label><br>
+    <input type="password" th:field="*{password}" maxlength="100" required><br>
+    <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></div><br>
+
+    <label>Cédula:</label><br>
+    <input type="text" th:field="*{ci}" maxlength="8" required><br>
+    <div th:if="${#fields.hasErrors('ci')}" th:errors="*{ci}" style="color:red"></div><br>
+
+    <label>Nombre completo:</label><br>
+    <input type="text" th:field="*{nombreComp}" maxlength="50" required><br>
+    <div th:if="${#fields.hasErrors('nombreComp')}" th:errors="*{nombreComp}" style="color:red"></div><br>
+
+    <label>Fecha de nacimiento:</label><br>
+    <input type="date" th:field="*{fechaNac}" required><br>
+    <div th:if="${#fields.hasErrors('fechaNac')}" th:errors="*{fechaNac}" style="color:red"></div><br>
+
+    <label>Departamento:</label><br>
+    <select th:field="*{departamento}" required>
+        <option value="">Seleccione...</option>
+        <option value="Artigas">Artigas</option>
+        <option value="Canelones">Canelones</option>
+        <option value="Cerro Largo">Cerro Largo</option>
+        <option value="Colonia">Colonia</option>
+        <option value="Durazno">Durazno</option>
+        <option value="Flores">Flores</option>
+        <option value="Florida">Florida</option>
+        <option value="Lavalleja">Lavalleja</option>
+        <option value="Maldonado">Maldonado</option>
+        <option value="Montevideo">Montevideo</option>
+        <option value="Paysandú">Paysandú</option>
+        <option value="Río Negro">Río Negro</option>
+        <option value="Rivera">Rivera</option>
+        <option value="Rocha">Rocha</option>
+        <option value="Salto">Salto</option>
+        <option value="San José">San José</option>
+        <option value="Soriano">Soriano</option>
+        <option value="Tacuarembó">Tacuarembó</option>
+        <option value="Treinta y Tres">Treinta y Tres</option>
+    </select><br>
+    <div th:if="${#fields.hasErrors('departamento')}" th:errors="*{departamento}" style="color:red"></div><br>
+
+    
+
+</div>
+
+</html>
+
+

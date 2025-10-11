@@ -1,38 +1,143 @@
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="html(titulo,contenido)">
+<!-- <!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="html(titulo,contenido)">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
     <title th:text="${titulo}">BIOS WORK</title>
+
+    
     <link rel="stylesheet" th:href="@{/CSS/estilos.css}" />
 </head>
+
 <body>
+    
     <header class="cabezal-principal">
         <h1>BIOS WORK</h1>
     </header>
-     
-     <nav class="navegacion-principal"> 
-        <ul>
-            <li><a th:href="@{/}">Inicio</a></li>
-            <li>
-                <a href="#">Mantenimiento</a>
-                <ul>
-                    <li><a th:href="@{/clientes}">Clientes</a></li>
-                    <li><a th:href="@{/consultores}">Consultores</a></li>
-                    <li><a th:href="@{/postulantes}">Postulantes</a></li>
-                    <li><a th:href="@{/ofertas}">Ofertas</a></li>
-                    <li><a th:href="@{/areas}">Áreas</a></li>
-                    <li><a th:href="@{/usuarios}">Usuarios</a></li>
-                </ul>
-            </li>
-        </ul>
-        <ul>
-            <li><a th:href="@{/login}">Ingresar</a></li>
-        </ul>
+
+   
+    <nav class="navegacion-principal">
+        <div class="menu-container">
+            
+            <ul class="menu-izquierda">
+                <li><a th:href="@{/}">Inicio</a></li>
+                <li>
+                    <a href="#">Mantenimiento</a>
+                    <ul>
+                        <li sec:authorize="hasAnyAuthority('gerente', 'consultor')">
+                            <a th:href="@{/clientes}">Clientes</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('gerente', 'consultor')">
+                            <a th:href="@{/consultores}">Consultores</a>
+                        </li>
+                        <li sec:authorize="hasAuthority('postulante')">
+                            <a th:href="@{/postulantes}">Postulantes</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('postulante', 'cliente', 'gerente', 'consultor')">
+                            <a th:href="@{/ofertas}">Ofertas</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('consultor', 'gerente')">
+                            <a th:href="@{/areas}">Áreas</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+           
+            <ul class="menu-derecha">
+                <li><a th:href="@{/ofertas}">Mi Oferta</a></li>
+                <li>
+                    <a th:href="@{/login}">Ingresar</a>
+                    <ul>
+                        <li><a th:href="@{/postulantes/agregar}">Registrar Postulante</a></li>
+
+
+
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </nav>
 
-    <!-- Aquí se inserta el contenido dinámico -->
+    
+    <div th:replace="${contenido}"></div>
+
+
+</body>
+
+</html>
+ -->
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="html(titulo, contenido)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título dinámico -->
+    <title th:text="${titulo}">BIOS WORK</title>
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" th:href="@{/CSS/estilos.css}" />
+</head>
+
+<body>
+    <!-- Encabezado principal -->
+    <header class="cabezal-principal">
+        <h1>BIOS WORK</h1>
+    </header>
+
+    <!-- Barra de navegación -->
+    <nav class="navegacion-principal">
+        <div class="menu-container">
+            <ul class="menu-izquierda">
+                <li><a th:href="@{/}">Inicio</a></li>
+                <li>
+                    <a href="#">Mantenimiento</a>
+                    <ul>
+                        <li sec:authorize="hasAnyAuthority('gerente', 'consultor')">
+                            <a th:href="@{/clientes}">Clientes</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('gerente', 'consultor')">
+                            <a th:href="@{/consultores}">Consultores</a>
+                        </li>
+                        <li sec:authorize="hasAuthority('postulante')">
+                            <a th:href="@{/postulantes}">Postulantes</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('postulante', 'cliente', 'gerente', 'consultor')">
+                            <a th:href="@{/ofertas}">Ofertas</a>
+                        </li>
+                        <li sec:authorize="hasAnyAuthority('consultor', 'gerente')">
+                            <a th:href="@{/areas}">Áreas</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul class="menu-derecha">
+                <li><a th:href="@{/ofertas}">Mi Oferta</a></li>
+                <li>
+                    <a th:href="@{/login}">Ingresar</a>
+                    <ul>
+                        <li><a th:href="@{/postulantes/agregar}">Registrar Postulante</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Aquí se inserta el contenido dinámico pasado desde la plantilla hija -->
     <div th:insert="${contenido}"></div>
 </body>
 </html>

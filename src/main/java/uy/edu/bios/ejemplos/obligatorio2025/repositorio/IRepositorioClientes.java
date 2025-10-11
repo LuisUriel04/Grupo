@@ -9,24 +9,34 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor; // Impo
 import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType;
 
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Usuario;
 
 
 public interface IRepositorioClientes extends JpaRepository<Cliente, String>, JpaSpecificationExecutor<Cliente> {
     
+     // BuscaMos por RUT
+    Optional<Cliente> findByRut(Long rut);
+
     
-     Optional<Cliente> findByRut(Long rut);
-        
-     @Override
-    @EntityGraph(type = EntityGraphType.LOAD, attributePaths ={"roles"})
+    /* @EntityGraph(type = EntityGraphType.LOAD, attributePaths = {"roles"})
+    Optional<Cliente> findByUsuario(String usuario);
+
     
-     List<Cliente> findAll(); 
-  
-     @EntityGraph(type = EntityGraphType.LOAD, attributePaths ={"roles"})
-     @Override
-   Optional<Cliente> findById(String id); 
+    @Override
+    @EntityGraph(type = EntityGraphType.LOAD, attributePaths = {"roles"})
+    List<Cliente> findAll();
+
     
+    @Override
+    @EntityGraph(type = EntityGraphType.LOAD, attributePaths = {"roles"})
+    Optional<Cliente> findById(String usuario); */
+
+// @EntityGraph(attributePaths = {"roles"})
+ //   Optional<Usuario> findByUsuario(String usuario);
+
+
+
 }
-      
   
 
 

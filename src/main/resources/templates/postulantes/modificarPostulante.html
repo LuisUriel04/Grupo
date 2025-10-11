@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+
+<head>
+    <title>Modificar Mi Perfil</title>
+</head>
+
+<body>
+<div id="contenido">
+    <h2>Modificar Perfil de Postulante</h2>
+    <form th:action="@{/postulantes/modificar}" th:object="${postulante}" method="post">
+
+        <input type="hidden" th:field="*{usuario}" />
+        <label>Usuario (No editable):</label><br>
+        <input type="text" th:value="*{usuario}" readonly><br><br>
+        
+        <label>Contraseña:</label><br>
+        <input type="password" th:field="*{password}" placeholder="Dejar en blanco para no cambiar"><br><br>
+
+        <div th:replace="~{fragmentos/formulario-postulantes :: camposPostulante}"></div>
+
+        <button type="submit">Guardar Cambios</button>
+    </form>
+    </div>
+</body>
+</html>

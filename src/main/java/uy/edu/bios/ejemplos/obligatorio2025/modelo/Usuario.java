@@ -83,7 +83,7 @@ public boolean isActivo() {
     public Usuario() { 
     
 }
-    public Usuario(@NotBlank @Size(max = 20) String usuario, @NotBlank @Size(max = 30) String password,
+    public Usuario(@NotBlank @Size(max = 20) String usuario, @NotBlank @Size(max = 100) String password,
             boolean activo) {
         this.usuario = usuario;
         this.password = password;

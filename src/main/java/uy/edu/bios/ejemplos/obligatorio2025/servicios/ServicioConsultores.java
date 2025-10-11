@@ -12,25 +12,21 @@ import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionYaExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Consultor;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioConsultores;
 
-@Service 
+@Service
 @Primary
-public class ServicioConsultores  implements IServiciosConsultores {
+public class ServicioConsultores implements IServiciosConsultores {
 
     @Autowired
-
     private IRepositorioConsultores repositorioConsultores;
-    
-    
+
     @Override
     public List<Consultor> Listar() {
-        
         return repositorioConsultores.findAll();
     }
 
     @Override
     public List<Consultor> Buscar(String usuario) {
-        
-       return repositorioConsultores.findByUsuarioContaining(usuario); 
+        return repositorioConsultores.findByUsuarioContaining(usuario);
     }
 
     @Override
@@ -40,48 +36,28 @@ public class ServicioConsultores  implements IServiciosConsultores {
 
     @Override
     public void agregar(Consultor consultor) throws ExcepcionBIOSWork {
-       
-       Consultor consultorExistente = repositorioConsultores.findById(consultor.getUsuario()).orElse(null);
-       
-        if(consultorExistente !=null){
-           
-            throw new ExcepcionYaExiste("El Consultor Ya existe.");
-
+        Consultor consultorExistente = repositorioConsultores.findById(consultor.getUsuario()).orElse(null);
+        if (consultorExistente != null) {
+            throw new ExcepcionYaExiste("El Consultor ya existe.");
         }
-   
         repositorioConsultores.save(consultor);
     }
 
     @Override
     public void modificar(Consultor consultor) throws ExcepcionBIOSWork {
-       
         Consultor consultorExistente = repositorioConsultores.findById(consultor.getUsuario()).orElse(null);
-   
-      if (consultorExistente ==null){
-
-     throw new ExcepcionNoExiste("El Consultor Ya existe.");
-
-      }
-
-       repositorioConsultores.save(consultor);
-    
-    
-    
+        if (consultorExistente == null) {
+            throw new ExcepcionNoExiste("El Consultor no existe.");
+        }
+        repositorioConsultores.save(consultor);
     }
 
     @Override
     public void eliminar(String usuario) throws ExcepcionBIOSWork {
-        
-    Consultor consultorExistente = repositorioConsultores.findById(usuario).orElse(null);
-   
-      if (consultorExistente ==null){
-
-     throw new ExcepcionNoExiste("El Consultor Ya existe.");
-  
-  
-  
+        Consultor consultorExistente = repositorioConsultores.findById(usuario).orElse(null);
+        if (consultorExistente == null) {
+            throw new ExcepcionNoExiste("El Consultor no existe.");
+        }
+        repositorioConsultores.deleteById(usuario);
     }
-    repositorioConsultores.deleteById(usuario);
-}
-
 }

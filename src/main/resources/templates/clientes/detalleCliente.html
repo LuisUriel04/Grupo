@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
       th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
 <head>
@@ -32,6 +32,41 @@
             </a>
         </div>
         
+    </th:block>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+<head>
+    <title>BIOS WORK - Detalle de Cliente</title>
+</head>
+<body id="contenido">
+    
+    <h1>Detalle de Cliente</h1>
+
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+    <th:block th:if="${cliente}">
+        
+        <h2>Información General</h2>
+
+        <ul class="detalle-cliente">
+            <li><strong>RUT</strong>: <span th:text="${cliente.rut}">00000000</span></li>
+            
+            <li><strong>Nombre/Razón Social</strong>: <span th:text="${cliente.nombre}">Nombre de prueba</span></li>
+            
+            <li><strong>URL</strong>: <span th:text="${cliente.url}">www.ejemplo.com</span></li>
+            
+            </ul>
+        
+        <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div>
+        
+    </th:block>
+    
+    <th:block th:unless="${cliente}">
+        <p style="color: red;">El cliente solicitado no pudo ser encontrado.</p>
     </th:block>
 </body>
 </html>

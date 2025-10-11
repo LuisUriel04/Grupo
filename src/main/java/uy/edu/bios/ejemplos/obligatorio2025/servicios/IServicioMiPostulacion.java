@@ -1,0 +1,30 @@
+package uy.edu.bios.ejemplos.obligatorio2025.servicios;
+
+import java.util.List;
+
+import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
+
+public interface IServicioMiPostulacion {
+    
+
+
+    Postulacion getPostulacion();
+
+    void anadirUnaOferta(Integer id);
+
+    void quitarUnaOferta(Integer id);
+
+    void quitarOferta(Integer id);
+
+    void vaciarOferta();
+
+    void postular(String ci) throws ExcepcionBIOSWork;
+
+    List<Oferta> getPostulacionesSeleccionadas();
+}
+
+
+
+

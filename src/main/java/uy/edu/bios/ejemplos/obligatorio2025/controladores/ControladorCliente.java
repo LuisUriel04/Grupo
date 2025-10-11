@@ -3,6 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -19,7 +20,9 @@ import org.springframework.validation.BindingResult;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Consultor;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioClientes;
+import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServiciosConsultores;
 
 
 @Controller
@@ -30,7 +33,8 @@ public class ControladorCliente {
     private IServicioClientes servicioClientes;
 
 
-     
+     @Autowired
+    private IServiciosConsultores servicioConsultores;
     
      @GetMapping
     public String mostrarIndex(String criterio, Model model) {
@@ -40,7 +44,7 @@ public class ControladorCliente {
 
         return "clientes/indexCliente";
             
-        //return "clientes/testCliente";
+       
     
     }
 
@@ -57,38 +61,45 @@ public class ControladorCliente {
         
         return "clientes/agregarCliente";
     }
-
- @PostMapping("/agregar")
-public String procesarFormulario( @ModelAttribute @Valid Cliente cliente, 
-    BindingResult result, 
+@PostMapping("/agregar")
+public String procesarFormulario(@ModelAttribute @Valid Cliente cliente,
+    BindingResult result,
     Model model,
-    RedirectAttributes redirectAttributes) {  
-   
-    
+    RedirectAttributes redirectAttributes) {
+
     if (result.hasErrors()) {
         return "clientes/agregarCliente";
     }
 
     try {
-        servicioClientes.agregar(cliente); 
+        String nombreUsuarioConsultor = SecurityContextHolder.getContext().getAuthentication().getName();
+
         
-        // Uso de RedirectAttributes para pasar el mensaje después de la redirección
+        Consultor consultor = servicioConsultores.obtener(nombreUsuarioConsultor);
+
+        if (consultor == null) {
+            throw new ExcepcionBIOSWork("Error de seguridad: Usuario logueado no encontrado como Consultor.");
+        }
+
+        cliente.setConsultor(consultor);
+
+        servicioClientes.agregar(cliente);
+
         redirectAttributes.addFlashAttribute(
-            "mensaje", 
+            "mensaje",
             "Cliente agregado correctamente: " + cliente.getNombre()
         );
-        
-        // Redirección al GET para implementar el patrón PRG
-        return "redirect:/clientes/agregar"; 
-    
+
+        return "redirect:/clientes/agregar";
+
     } catch (ExcepcionBIOSWork e) {
-        
-        // Si hay un error de negocio, se queda en la vista y se añade al Model
+
         model.addAttribute("mensaje", "Error al agregar cliente: " + e.getMessage());
-        
-        return "clientes/agregarCliente"; 
+
+        return "clientes/agregarCliente";
     }
 }
+ 
 
 @GetMapping("/detalle/{rut}")
 public String detalleCliente(@PathVariable("rut") Long rut, Model model) {
@@ -113,7 +124,7 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
        
         model.addAttribute("mensaje", "Cliente no encontrado");
         
-        return "redirect:/clientes";
+        return "redirect:/indexCliente";
     }
     model.addAttribute("cliente", cliente);
     
@@ -135,9 +146,9 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
         }
     }
 
-    // ELIMINAR CLIENTE
+    // ELIMINAR CLIENTE  @RequestParam("rut")
     @GetMapping("/eliminar")
-    public String eliminarCliente(@RequestParam("rut") Long rut, Model model) {
+    public String eliminarCliente( Long rut, Model model) {
         try {
             servicioClientes.eliminar(rut);
         } catch (ExcepcionBIOSWork e) {
@@ -145,4 +156,28 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
         }
         return "redirect:/clientes";
     }
+
+@PostMapping("/eliminar")
+    public String procesarEliminar(Long rut , Model model, RedirectAttributes attributes) {
+        try {
+            servicioClientes.eliminar(rut);
+
+            attributes.addFlashAttribute("mensaje", "Cliente eliminado con éxito.");
+
+            return "redirect:/clientes";
+       
+        } catch (ExcepcionBIOSWork e) {
+           
+            model.addAttribute("mensaje", "¡ERROR!!!! " + e.getMessage());
+
+            return "clientes/eliminar";
+        }
+
+  }
+
 }
+
+
+
+
+

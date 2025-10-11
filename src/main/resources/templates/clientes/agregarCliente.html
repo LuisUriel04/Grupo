@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
       th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
 <head>
@@ -9,13 +10,12 @@
 
     <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-   
     <div th:replace="~{fragmentos/formulario-clientes::formulario-cliente(
         textoBoton='Agregar Cliente', 
         deshabilitarClave=false, 
-        foco='usuario')}"></div>
+        foco='usuario',
+        urlAccion=@{/clientes/agregar})}"></div>
         
-    <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div>  
+    <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div> 	
 </body>
-</html> 
-
+</html>

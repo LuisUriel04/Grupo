@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<head>
+    <title>Mi Oferta Laboral</title>
+</head>
+<body th:remove="tag">
+    <div class="contenedor-centrado">
+        <h1 class="texto-centro">Mi Oferta Laboral</h1>
+
+        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+        <!-- Verificamos si hay una oferta cargada -->
+        <div th:if="${oferta != null}">
+            <table class="listado">
+                <tr>
+                    <th>TÍTULO</th>
+                    <th>ÁREA</th>
+                    <th>DESCRIPCIÓN</th>
+                    <th>VACANTES</th>
+                    <th>FECHA CIERRE</th>
+                    <th>ACCIONES</th>
+                </tr>
+                <tr>
+                    <td th:text="${oferta.titulo}"></td>
+                    <td th:text="${oferta.area.nombre}"></td>
+                    <td th:text="${oferta.descripcion}"></td>
+                    <td th:text="${oferta.vacantes}"></td>
+                    <td th:text="${oferta.fechaCierre}"></td>
+                    <td>
+                        <!-- Botón para postularse -->
+                        <form sec:authorize="hasAuthority('cliente')" th:action="@{/mioferta/postular}" method="post" class="en-linea">
+                            <input type="hidden" name="id" th:value="${oferta.id}" />
+                            <input type="submit" value="Postularme" />
+                        </form>
+                        <!-- Botón para quitar la oferta -->
+                        <form th:action="@{/mioferta/quitarOferta}" method="post" class="en-linea">
+                            <input type="hidden" name="id" th:value="${oferta.id}" />
+                            <input type="submit" value="Quitar Oferta" />
+                        </form>
+                        <!-- Botón para vaciar todas las ofertas -->
+                        <form th:action="@{/mioferta/vaciar}" method="post" class="en-linea">
+                            <input type="submit" value="Vaciar Todas" />
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Mensaje si no hay oferta cargada -->
+        <p th:unless="${oferta != null}">
+            No tenés ninguna oferta agregada. Visita <a th:href="@{/}">la lista de ofertas</a> para postularte.
+        </p>
+
+        <!-- Mensaje para usuarios no logueados -->
+        <p sec:authorize="isAnonymous()">
+            Ingresa a <a th:href="@{/login}">tu cuenta</a> para poder postularte a las ofertas.
+        </p>
+    </div>
+</body>
+</html>

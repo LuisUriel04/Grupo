@@ -1,17 +1,25 @@
-<body id="contenido" th:fragment="contenido">
 
- <h1>Modificar Cliente</h1>
 
- <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+<head>
+    <title>BIOS WORK - Modificar Cliente</title>
+</head>
+<body id="contenido">
+    <h1>Modificar Cliente</h1>
 
- <th:block th:if="${cliente}">
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-           <div th:replace="~{fragmentos/formulario-clientes::formulario-cliente(
+    <th:block th:if="${cliente}">
+        
+        <div th:replace="~{fragmentos/formulario-clientes::formulario-cliente(
             textoBoton='Guardar Cambios',
-           deshabilitarClave=true,
-            foco='nombre')}"></div>
-           <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div>
- </th:block>
-
+            deshabilitarClave=true, 
+            foco='nombre',
+            urlAccion=@{/clientes/modificar})}"></div>
+            
+        <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div> 
+    </th:block>
 </body>
 </html>

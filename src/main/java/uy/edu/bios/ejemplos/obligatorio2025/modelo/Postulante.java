@@ -12,8 +12,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
-
-
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -21,9 +22,10 @@ import jakarta.validation.constraints.Size;
 public class Postulante extends Usuario {
     
   
-   @NotBlank
- @Size(max = 8)
-  @Column(nullable = false, length = 8)
+@NotBlank
+@Size(min = 7, max = 8)
+@Pattern(regexp = "\\d+", message = "La cédula solo puede contener números")
+@Column(nullable = false, length = 8)
    
    private String ci;
    
@@ -34,7 +36,8 @@ public class Postulante extends Usuario {
     private String nombreComp;
    
      
-    @NotBlank
+   @NotNull
+   @PastOrPresent
     private LocalDate fechaNac;
     
       @NotBlank
@@ -43,6 +46,8 @@ public class Postulante extends Usuario {
     
     private String departamento;
    
+    private boolean tieneArchivo;
+
    
 @OneToMany(mappedBy = "postulante", cascade = CascadeType.ALL)
 private List<Postulacion> postulaciones = new ArrayList<>();
@@ -84,6 +89,18 @@ private List<Postulacion> postulaciones = new ArrayList<>();
   
     }
     
+public boolean getTieneImagen() {
+        return tieneArchivo;
+    }
+
+    public void setTieneImagen(boolean tieneArchivo) {
+        this.tieneArchivo = tieneArchivo;
+    }
+
+
+
+
+
      public Postulante() {
         super();
 }
@@ -91,7 +108,7 @@ private List<Postulacion> postulaciones = new ArrayList<>();
     
     
     public Postulante(String usuario, String password, String ci, String nombreComp, LocalDate fechaNac,
-            String departamento) {
+            String departamento,boolean tieneArchivo) {
         
         
                 super(usuario, password, true);
@@ -99,6 +116,7 @@ private List<Postulacion> postulaciones = new ArrayList<>();
         this.nombreComp = nombreComp;
         this.fechaNac = fechaNac;
         this.departamento = departamento;
+        this.tieneArchivo = tieneArchivo;
     }
 
 
