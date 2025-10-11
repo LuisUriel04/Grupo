@@ -32,14 +32,14 @@ public class ControladorConsultores {
     public String mostrarAgregar(@ModelAttribute Consultor consultor, Model model){
         model.addAttribute("consultores", serviciosConsultores.Listar());
 
-        return "consultores/agregarConsultor";
+        return "consultores/formAgregar";
     }
 
     @PostMapping("/agregar")
     public String procesarAgregar(@ModelAttribute @Valid Consultor consultor, BindingResult result, Model model){
         
         if (result.hasErrors()) {
-            return "consultores/agregarConsultor";
+            return "consultores/formAgregar";
         }
         try{
             serviciosConsultores.agregar(consultor);
@@ -48,7 +48,7 @@ public class ControladorConsultores {
             model.addAttribute("mensaje", "Error al agregar el consultor" + e.getMessage());
             return "consultores/agregarConsultor";
         }
-        return "consultores/agregarConsultor";
+        return "consultores/formAgregar";
     }
 
     @GetMapping("/{usuario}")
@@ -75,14 +75,14 @@ public class ControladorConsultores {
             model.addAttribute("mensaje", "Error, no se encontro un consultyor con el usuario: " + usuario);
         }
 
-        return "consultores/modificarConsultor";
+        return "consultores/formModificar";
     }
 
     @PostMapping("/modificar")
     public String procesarModificar(@ModelAttribute @Valid Consultor consultor,BindingResult result, Model model){
 
         if(result.hasErrors()){
-            return "consultores/modificarConsultor";
+            return "consultores/formModificar";
         }
 
         try{
@@ -92,9 +92,9 @@ public class ControladorConsultores {
         }catch(ExcepcionBIOSWork e){
 
             model.addAttribute("mensaje", "Error, no se pudo modificar al consultor: " + e.getMessage());
-            return "consultores/modificarConsultor";
+            return "consultores/formModificar";
         }
-        return "consultores/modificarConsultor";
+        return "consultores/formModificar";
     }
 
     @GetMapping("/eliminar")
@@ -107,7 +107,7 @@ public class ControladorConsultores {
             model.addAttribute("mensaje", "Error, no se encontro el consultor con el usuario: " + usuario);
         }
 
-        return "consultores/eliminarConsultor";
+        return "consultores/formEliminar";
     }
 
     @PostMapping("/eliminar")
@@ -120,7 +120,7 @@ public class ControladorConsultores {
             model.addAttribute("mensaje","Error, no se pudo eliminar al consultor: " + e.getMessage());
         }
 
-        return "consultores/eliminarConsultor";
+        return "consultores/formEliminar";
     }
 
 @GetMapping 
