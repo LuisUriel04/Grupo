@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" 
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Mi Cuenta', ~{::body})}">
+
+<head>
+    <title>Mi Cuenta</title>
+</head>
+<body th:remove="tag">
+    <h1 class="texto-centro">Mi Cuenta</h1>
+
+    <div th:if="${mensaje}" class="mensaje-exito texto-centro" style="color: green; font-weight: bold;" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="mensaje-error texto-centro" style="color: red; font-weight: bold;" th:text="${error}"></div>
+
+    <div class="contenedor-formulario">
+        <form th:action="@{/postulantes/modificar}" method="post" th:object="${postulante}">
+            
+            <input type="hidden" th:field="*{ci}" /> 
+            
+            <input type="hidden" name="contrasenaFalsa" th:value="${contrasenaFalsa}" />
+
+
+            <div class="campo-grupo">
+                <label for="usuario">Nombre de usuario:</label>
+                <input type="text" id="usuario" th:field="*{usuario}" readonly="readonly" />
+            </div>
+
+            <div class="campo-grupo">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" th:field="*{password}" value="" placeholder="******** (Dejar vacío para no cambiar)" />
+            </div>
+
+            <div class="campo-grupo">
+                <label for="repetirPass">Repetir Contraseña:</label>
+                <input type="password" id="repetirPass" th:field="*{repetirPass}" value="" placeholder="******** (Repetir nueva contraseña)" />
+            </div>
+
+            <div class="campo-grupo">
+                <label for="nombreComp">Nombre completo:</label>
+                <input type="text" id="nombreComp" th:field="*{nombreComp}" required />
+            </div>
+
+            <div class="campo-grupo">
+                <label for="fechaNac">Fecha de nacimiento:</label>
+                <input type="date" id="fechaNac" th:field="*{fechaNac}" required />
+            </div>
+            
+            <div class="campo-grupo">
+                <label for="departamento">Departamento:</label>
+                <input type="text" id="departamento" th:field="*{departamento}" required />
+                </div>
+            
+            <div class="campo-grupo">
+                <input type="submit" value="Modificar" class="btn btn-primario" />
+            </div>
+        </form>
+    </div>
+    
+    <hr style="margin: 40px auto; width: 50%;" />
+
+    <div class="texto-centro">
+        <h2>Eliminar Cuenta</h2>
+        <a th:href="@{/postulantes/eliminar}" class="btn btn-peligro">Eliminar Mi Cuenta</a>
+        <p class="nota">Esta acción eliminará su cuenta y todas sus postulaciones.</p>
+    </div>
+</body>
+</html>

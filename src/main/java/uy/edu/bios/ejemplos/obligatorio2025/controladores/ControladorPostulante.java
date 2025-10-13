@@ -3,9 +3,11 @@ package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 
 
 import java.io.File;
+import java.security.Principal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -51,14 +53,12 @@ private PasswordEncoder passwordEncoder;
 @GetMapping("/agregar")
 public String mostrarFormulario(Model model) {
     model.addAttribute("postulante", new Postulante(null, null, null, null, null, null, false));
-    // Mostrar archivos subidos en la carpeta de destino
+    
     File carpetaDestino = new File("C:/ArchivosSubidos");
     String[] archivos = carpetaDestino.list();
     model.addAttribute("archivos", archivos);
     return "postulantes/agregarPostulante";
 }
-
-
 @PostMapping("/agregar")
 public String procesarRegistro(
         @ModelAttribute @Valid Postulante postulante,
@@ -67,105 +67,180 @@ public String procesarRegistro(
         RedirectAttributes attributes,
         Model model) {
     
-    if (result.hasErrors()) {
-       
-        model.addAttribute("postulante", postulante);
-       
-        
+    // Función para recargar la lista de archivos, evitando repetirla
+    Runnable recargarArchivos = () -> {
         File carpetaDestino = new File("C:/ArchivosSubidos");
         String[] archivos = carpetaDestino.list();
         model.addAttribute("archivos", archivos);
-       
+    };
+
+    
+    if (result.hasErrors()) {
+        model.addAttribute("postulante", postulante);
+        recargarArchivos.run();
         return "postulantes/agregarPostulante";
     }
     
-    if (archivo == null || archivo.isEmpty()) {
-        // Re-agregar el postulante al modelo
-        model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "No se seleccionó ningún archivo (CV).");
-       
-        
-        File carpetaDestino = new File("C:/ArchivosSubidos");
-        String[] archivos = carpetaDestino.list();
-        model.addAttribute("archivos", archivos);
-       
-        return "postulantes/agregarPostulante";
-    }
-   
     
     try {
         
-        File carpetaDestino = new File("C:/ArchivosSubidos");
-        if (!carpetaDestino.exists()) {
-            carpetaDestino.mkdirs();
-        }
-        File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
-        archivo.transferTo(archivoDestino);
         
-       
-        postulante.setPassword(passwordEncoder.encode(postulante.getPassword())); //ENCRIPTA LA CONTRASEÑA
-       
+        if (postulante.getRepetirPass() == null || !postulante.getRepetirPass().equals(postulante.getPassword())) {
+             throw new ExcepcionBIOSWork("Las contraseñas ingresadas no coinciden.");
+        }
+        
+        
+        postulante.setPassword(passwordEncoder.encode(postulante.getPassword())); 
+        
+        String mensajeArchivo = "";
+        
+        
+        if (archivo != null && !archivo.isEmpty()) {
+            
+            File carpetaDestino = new File("C:/ArchivosSubidos");
+            if (!carpetaDestino.exists()) {
+                carpetaDestino.mkdirs();
+            }
+            File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
+            archivo.transferTo(archivoDestino);
+            
+            mensajeArchivo = " y archivo subido.";
+        } else {
+            mensajeArchivo = " (sin CV adjunto).";
+        }
+        
         
         servicioPostulantes.agregar(postulante);
-       
-        attributes.addFlashAttribute("mensaje", "Postulante " + postulante.getUsuario() + " registrado correctamente y archivo subido.");
-       
+        
+        attributes.addFlashAttribute("mensaje", 
+                "Postulante " + postulante.getUsuario() + " registrado correctamente" + mensajeArchivo);
+        
     } catch (ExcepcionBIOSWork e) {
-        
+        // Manejo de errores de negocio (contraseñas, CI duplicada, etc.)
         model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "Error al registrar el postulante: " + e.getMessage());
-       
+        model.addAttribute("error", "¡ERROR! " + e.getMessage()); // Mostrar el mensaje de error de la excepción
         
-        File carpetaDestino = new File("C:/ArchivosSubidos");
-        String[] archivos = carpetaDestino.list();
-        model.addAttribute("archivos", archivos);
-       
+        
+        
+        recargarArchivos.run();
+        
         return "postulantes/agregarPostulante";
-       
+        
     } catch (Exception e) {
-        
+        // Manejo de otros errores (I/O al subir archivo, etc.)
         model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "Error al subir el archivo: " + e.getMessage());
-       
+        model.addAttribute("error", "Error inesperado: " + e.getMessage());
         
-        File carpetaDestino = new File("C:/ArchivosSubidos");
-        String[] archivos = carpetaDestino.list();
-        model.addAttribute("archivos", archivos);
-       
+        recargarArchivos.run();
+        
         return "postulantes/agregarPostulante";
     }
-   
+    
     return "redirect:/postulantes/agregar";
 }
 
 
+@GetMapping("/perfil") 
+public String mostrarPerfil(Principal principal, Model model) {
+    try {
+        if (principal == null || principal instanceof AnonymousAuthenticationToken) {
+            // Utilizamos la excepción del proyecto para el control de negocio
+            throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder ver tu información."); 
+        }
 
- 
-// 1. Mostrar el formulario con los datos actuales
-/* @GetMapping("/perfil") // Usamos /perfil para la ruta de edición personal
-public String mostrarFormularioModificacion(Model model) {
-    // **NOTA:** Necesitas un mecanismo para obtener el usuario autenticado (e.g., Spring Security o una variable de sesión)
-    String usuarioAutenticado = "usuario_logueado"; // <-- Reemplazar con el usuario real
-    
-    Postulante postulante = servicioPostulantes.obtener(usuarioAutenticado); 
-    
-    model.addAttribute("postulante", postulante);
-    return "postulantes/modificarPostulante";
-} */
+        // 1. Obtener la CI/Usuario del logueado
+        String ciUsuario = principal.getName();
+        
+        // 2. Obtener el postulante
+        Postulante postulante = servicioPostulantes.obtener(ciUsuario);
+
+        model.addAttribute("postulante", postulante);
+        
+        // 3. Crear la "Contraseña Falsa" (el valor encriptado original)
+        // Esto permite que el formulario se envíe con un valor sin cambiar la password
+        model.addAttribute("contrasenaFalsa", postulante.getPassword());
+
+        return "postulantes/index"; // Vista para modificar y ver
+        
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+
+        // Si hay error (ej. Postulante no encontrado), mostramos el error en la vista
+        return "postulantes/index"; 
+    }
+}
 
 
 @PostMapping("/modificar")
-public String procesarModificacion(@ModelAttribute Postulante postulante, RedirectAttributes attributes) {
+public String procesarModificacion(
+        Principal principal,
+        @ModelAttribute @Valid Postulante postulanteModificado,
+        BindingResult result,
+        @RequestParam("contrasenaFalsa") String contrasenaFalsa, // Valor encriptado original de la BD
+        Model model,
+        RedirectAttributes attributes) {
+    
+   
+    if (result.hasErrors()) {
+        model.addAttribute("postulante", postulanteModificado);
+        
+        model.addAttribute("contrasenaFalsa", contrasenaFalsa); 
+        return "postulantes/index";
+    }
+
     try {
        
-        servicioPostulantes.modificar(postulante); 
-        attributes.addFlashAttribute("mensaje", "Perfil de " + postulante.getUsuario() + " actualizado correctamente.");
-    } catch (Exception e) {
-        attributes.addFlashAttribute("mensaje", "Error al actualizar el perfil: " + e.getMessage());
+        if (principal == null || principal instanceof AnonymousAuthenticationToken) {
+            throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder modificarla.");
+        }
+
+       
+        postulanteModificado.setUsuario(principal.getName()); 
+        
+        
+        if (postulanteModificado.getPassword() != null && !postulanteModificado.getPassword().isEmpty()) {
+            if (postulanteModificado.getRepetirPass() == null || !postulanteModificado.getRepetirPass().equals(postulanteModificado.getPassword())) {
+                
+                model.addAttribute("contrasenaFalsa", contrasenaFalsa); 
+                throw new ExcepcionBIOSWork("Las contraseñas no coinciden.");
+            }
+        }
+        
+        
+        if (postulanteModificado.getPassword().equals(contrasenaFalsa)) { 
+            
+            
+            postulanteModificado.setPassword(contrasenaFalsa);
+            
+        } else {
+            
+            postulanteModificado.setPassword(passwordEncoder.encode(postulanteModificado.getPassword()));
+        }
+
+        
+        servicioPostulantes.modificar(postulanteModificado);
+
+        attributes.addFlashAttribute("mensaje", "Perfil de " + postulanteModificado.getUsuario() + " actualizado correctamente.");
+
+       
+        return "redirect:/postulantes/perfil"; 
+        
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+        
+       
+        model.addAttribute("postulante", postulanteModificado);
+        model.addAttribute("contrasenaFalsa", contrasenaFalsa);
+        
+        return "postulantes/index";
     }
-    
-    return "redirect:/postulantes/perfil"; 
 }
+
+
+
+
+
+
 
 @GetMapping("/eliminar")
 public String mostrarConfirmacionEliminacion() {

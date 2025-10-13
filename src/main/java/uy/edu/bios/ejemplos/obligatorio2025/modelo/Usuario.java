@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.validation.constraints.NotBlank;
 
 import jakarta.validation.constraints.Size;
@@ -40,6 +41,9 @@ private String usuario;
     @Column(nullable = false, length = 100)
     private String password;
    
+       
+       @Transient // No se mapea a la base de datos
+    private String repetirPass;
 
      private boolean activo;
 
@@ -77,7 +81,13 @@ public boolean isActivo() {
     public Set<Rol> getRoles() {
         return this.roles;
     }
-
+ public String getRepetirPass() {
+        return repetirPass;
+    }
+ 
+    public void setRepetirPass(String repetirPass) {
+        this.repetirPass = repetirPass;
+    }
 
 
     public Usuario() { 

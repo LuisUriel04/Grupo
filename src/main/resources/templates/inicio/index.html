@@ -4,12 +4,34 @@
       th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Inicio', ~{::body})}">
 
 <head>
-    </head>
+    <title>Bios Work - Inicio</title>
+</head>
+<body th:remove="tag">
+    <h1 class="texto-centro">Ofertas Laborales</h1>
 
-<body>
-    <main class="contenido"> 
-        <h1>Bienvenido al sistema</h1>
-        <p>Esto es la página de inicio</p>
-    </main>
+    <p th:replace="~{fragmentos/parrafo-mensaje(clases = 'texto-centro')}"></p>
+
+    <div th:if="${ofertas != null and not #lists.isEmpty(ofertas)}" class="contenedor-ofertas">
+        <div th:each="o : ${ofertas}" class="oferta clearfix">
+            
+            <h2 th:text="${o.titulo}">Título de la Oferta</h2>
+            <p>
+                <strong th:text="${o.area.nombre}">Área: [Nombre del Área]</strong>
+            </p>
+            <p th:text="${o.descripcion}">Descripción de la oferta laboral...</p>
+            <p>Vacantes: <strong th:text="${o.vacantes}"></strong></p>
+            <p>Cierra: <strong th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}"></strong></p>
+           
+            <form th:action="@{/mioferta/anadirOferta}" method="post">
+           <input type="hidden" name="id" th:value="${o.id}" />
+            <input type="submit" value="Añadir Oferta" />
+           </form>
+            
+        </div>
+    </div>
+    
+    <div th:if="${ofertas == null or #lists.isEmpty(ofertas)}" class="texto-centro">
+        <p>En este momento no hay ofertas laborales disponibles.</p>
+    </div>
 </body>
 </html>

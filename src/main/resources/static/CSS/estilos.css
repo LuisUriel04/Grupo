@@ -260,4 +260,173 @@ img.imagen-logo {
     border: 1px solid #ccc; 
     border-radius: 8px; 
     box-shadow: 2px 2px 10px
+
+}
+
+/* ------------------------- */
+/* 1. LAYOUT Y TARJETAS */
+/* ------------------------- */
+
+/* Contenedor Flexbox (Mantenido) */
+.contenedor-ofertas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 25px; /* Aumentamos el espacio un poco */
+    padding: 20px;
+    background-color: #f4f7f6; /* Fondo general más suave */
+}
+
+/* Estilo de cada Tarjeta de Oferta */
+.oferta {
+    /* Define el ancho para 3 columnas (ajusta si quieres 2 o 4) */
+    flex: 0 0 calc(33.333% - 25px); 
+    
+    padding: 25px;
+    border: none; /* Quitamos el borde simple */
+    border-radius: 8px;
+    background-color: #ffffff; /* Fondo blanco */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para levantar la tarjeta */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transiciones suaves */
+}
+
+/* Efecto Hover (al pasar el ratón) */
+.oferta:hover {
+    transform: translateY(-5px); /* Se levanta 5px */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
+}
+
+/* ------------------------- */
+/* 2. TIPOGRAFÍA Y COLORES DENTRO DE LA TARJETA */
+/* ------------------------- */
+
+/* Contenedor Flexbox (Mantenido) */
+.contenedor-ofertas {
+    display: flex;       
+    flex-wrap: wrap;       
+    justify-content: start; 
+    gap: 25px;             /* Espacio entre ofertas */
+    padding: 20px;
+    background-color: #f4f7f6;
+}
+
+/* Oferta individual: Definimos el tamaño exacto para 3 columnas */
+.oferta {
+    /* 🔑 CLAVE: Ocupa un tercio del espacio menos el espacio de margen (gap) */
+    /* El 25px viene del 'gap' que definimos arriba */
+    flex: 0 0 calc(33.333% - 16.66px); /* Usamos 16.66px (2/3 de 25px) para compensar el gap total de la fila */
+    
+    /* Nota: Usar calc(33.333% - (2 * gap / 3)) es más preciso, 
+       pero calc(33.333% - 25px) también funciona bien y es más simple si el gap es pequeño. 
+       Para simplicidad y robustez, mantengamos el CSS anterior, pero el principio es ese: */
+    
+    flex: 0 0 calc(33.333% - 25px); /* Manteniendo el valor que ya funcionaba */
+    
+    /* Estilo de caja para cada oferta (mantenido) */
+    padding: 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffffff; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Asegúrate de que no haya @media queries que reescriban este ancho */
+}
+
+/* Efecto Hover (al pasar el ratón) */
+.oferta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------- */
+/* 2. TIPOGRAFÍA Y COLORES (Mantenido) */
+/* ------------------------- */
+
+/* ------------------------- */
+/* 1. LAYOUT Y TARJETAS (Ajustado para 3 columnas) */
+/* ------------------------- */
+
+/* Contenedor principal: Activa Flexbox y define el espacio entre elementos */
+.contenedor-ofertas {
+    display: flex;       
+    flex-wrap: wrap;       
+    justify-content: start; /* O 'space-between' si prefieres que se estiren hasta los bordes */
+    gap: 25px;             /* Espacio uniforme entre las ofertas */
+    padding: 20px;
+    background-color: #f4f7f6; /* Fondo general suave */
+}
+
+/* Estilo de cada Tarjeta de Oferta */
+.oferta {
+    /* 🔑 CLAVE: Ocupa un tercio del espacio menos una porción del 'gap' (25px) 
+       Esto asegura que 3 tarjetas + 2 gaps encajen dentro del 100% del ancho. */
+    flex: 0 0 calc(33.333% - 16.66px); /* 33.333% del ancho, ajustado para el espacio de 25px */
+    
+    padding: 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffffff; /* Fondo blanco */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto Hover (al pasar el ratón) */
+.oferta:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------- */
+/* 2. TIPOGRAFÍA Y COLORES (Tus estilos existentes) */
+/* ------------------------- */
+
+/* Título */
+.oferta h2 {
+    color: #007bff; 
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 8px;
+}
+
+/* Área */
+.oferta p:nth-child(2) {
+    color: #28a745;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Descripción */
+.oferta p:nth-child(3) {
+    color: #555;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+
+/* Vacantes y Cierre (Fechas/Números) */
+.oferta strong {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Estilo del Botón Postularme */
+.oferta .btn-primario {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.oferta .btn-primario:hover {
+    background-color: #138496;
 }

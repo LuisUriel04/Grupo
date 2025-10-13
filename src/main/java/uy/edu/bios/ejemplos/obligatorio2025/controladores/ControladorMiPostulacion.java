@@ -28,11 +28,12 @@ public class ControladorMiPostulacion {
         return "mi-oferta/index";
     }
 
-    @PostMapping("/anadirOferta")
-    public String agregarOferta(Integer id) {
-        servicioMiOferta.anadirUnaOferta(id);
-        return "redirect:/mioferta";
-    }
+   
+@PostMapping("/anadirOferta") 
+public String agregarOferta(Integer id) {
+    servicioMiOferta.anadirUnaOferta(id);
+    return "redirect:/mioferta";
+}
 
     @PostMapping("/quitarUnaOferta")
     public String quitarUnaOferta(Integer id) {
