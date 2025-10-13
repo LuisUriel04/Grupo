@@ -1,5 +1,6 @@
 package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.validation.Valid; // Nota: Usamos jakarta.validation.Valid (o javax.validation.Valid)
@@ -15,46 +16,56 @@ import org.springframework.validation.BindingResult;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
+import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioOfertas;
 
-@Controller
+
+
+ @Controller
 @RequestMapping("/ofertas")
 public class ControladorOferta {
 
     @Autowired
     private IServicioOfertas servicioOfertas;
 
-    @GetMapping({"", "/", "/listar", "/listaOfertas"})
-    public String listarOfertas(Model model){
-        List<Oferta> listaOfertas = servicioOfertas.Listar();
-        model.addAttribute("ofertas", listaOfertas);
-        return "ofertas/listaOfertas";
+    
+    @Autowired
+    private IServicioAreas servicioAreas; 
+
+    
+    private void cargarAreasEnModelo(Model model) {
+        
+        model.addAttribute("areasDisponibles", servicioAreas.listar()); 
     }
+
+    
 
     @GetMapping("/agregar")
     public String mostrarAgregar(@ModelAttribute Oferta oferta, Model model){
+        
+        cargarAreasEnModelo(model); 
         return "ofertas/formAgregar";
     }
 
     @PostMapping("/agregar")
     public String procesarAgregar(@ModelAttribute @Valid Oferta oferta, BindingResult result, Model model){
-        if (result.hasErrors()) return "ofertas/formAgregar";
+        if (result.hasErrors()) {
+            
+            cargarAreasEnModelo(model);
+            return "ofertas/formAgregar";
+        }
+        
         try{
+          
             servicioOfertas.agregar(oferta);
             model.addAttribute("mensaje", "Oferta agregada correctamente: " + oferta.getTitulo());
         } catch(ExcepcionBIOSWork e){
             model.addAttribute("mensaje", "Error al agregar la oferta: " + e.getMessage());
+            
+            cargarAreasEnModelo(model);
             return "ofertas/formAgregar";
         }
-        return "redirect:/ofertas"; // 👈 ahora existe /ofertas
-    }
-
-    @GetMapping("/{id}")
-    public String obtenerOferta(@PathVariable("id") Integer id, Model model){
-        Oferta oferta = servicioOfertas.obtener(id);
-        if(oferta != null) model.addAttribute("oferta", oferta);
-        else model.addAttribute("mensaje", "Error, no se encontró una oferta con el ID: " + id);
-        return "ofertas/detalles";
+        return "redirect:/ofertas";
     }
 
     @GetMapping("/modificar/{id}")
@@ -62,45 +73,54 @@ public class ControladorOferta {
         Oferta oferta = servicioOfertas.obtener(id);
         if(oferta == null){
             model.addAttribute("mensaje", "Error, no se encontró la oferta con el ID: " + id);
-            return "redirect:/ofertas"; // 👈 corregido
+            return "redirect:/ofertas";
         }
         model.addAttribute("oferta", oferta);
+        
+        cargarAreasEnModelo(model);
         return "ofertas/formModificar";
     }
 
     @PostMapping("/modificar")
     public String procesarModificar(@ModelAttribute @Valid Oferta oferta, BindingResult result, Model model){
-        if(result.hasErrors()) return "ofertas/formModificar";
+        if(result.hasErrors()) {
+           
+            cargarAreasEnModelo(model);
+            return "ofertas/formModificar";
+        }
+        
         try{
             servicioOfertas.modificar(oferta);
             model.addAttribute("mensaje", "La Oferta ID " + oferta.getId() + " fue modificada correctamente.");
         }catch(ExcepcionBIOSWork e){
             model.addAttribute("mensaje", "Error, no se pudo modificar la oferta: " + e.getMessage());
+            
+            cargarAreasEnModelo(model);
             return "ofertas/formModificar";
         }
-        return "redirect:/ofertas"; // 👈 corregido
+        return "redirect:/ofertas";
+   
     }
 
-    @GetMapping("/eliminar/{id}")
-    public String mostrarEliminar(@PathVariable("id") Integer id, Model model){
-        Oferta oferta = servicioOfertas.obtener(id);
-        if(oferta == null){
-            model.addAttribute("mensaje", "Error, no se encontró la oferta con el ID: " + id);
-            return "redirect:/ofertas"; // 👈 corregido
-        }
-        model.addAttribute("oferta", oferta);
-        return "ofertas/formEliminar";
-    }
 
-    @PostMapping("/eliminar/{id}")
-    public String procesarEliminar(@PathVariable("id") Integer id, Model model){
-        try{
-            servicioOfertas.eliminar(id);
-            model.addAttribute("mensaje", "Se eliminó la oferta con ID: " + id + " con éxito.");
-        }catch(ExcepcionBIOSWork e){
-            model.addAttribute("mensaje", "Error, no se pudo eliminar la oferta: " + e.getMessage());
-            return "ofertas/formEliminar";
-        }
-        return "redirect:/ofertas"; // 👈 o usa "ofertas/resultadoEliminar" si tenés esa vista
+
+@GetMapping({"", "/", "/listar", "/listaOfertas"})
+public String listarOfertas(Model model){
+   
+    try {
+        List<Oferta> listaOfertas = servicioOfertas.Listar();
+        model.addAttribute("ofertas", listaOfertas);
+        return "ofertas/listaOfertas"; 
+    } catch (Exception e) {
+        
+        model.addAttribute("mensaje", "Error al cargar las ofertas: " + e.getMessage());
+        model.addAttribute("ofertas", new ArrayList<Oferta>());
+        return "ofertas/listaOfertas";
     }
+}
+
+
+
+
+
 }
