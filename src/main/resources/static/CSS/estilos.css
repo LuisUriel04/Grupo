@@ -134,43 +134,68 @@ nav.navegacion-principal li a {
     text-decoration: none;
 }
 
-/* Hover de ítem principal */
+/* submenu principal */
 nav.navegacion-principal li:hover > a {
     background-color: tomato;
     transition: background-color 0.3s;
 }
-
-/* Submenú */
+/* Submenú: El contenedor UL, que es la lista desplegable */
 nav.navegacion-principal li ul {
     position: absolute;
-    top: 40px;
-    left: 0;
-    background-color: tomato;
+    display: block;
     visibility: hidden;
     opacity: 0;
-    min-width: 180px;
-    z-index: 999;
-    transition: visibility 0s, opacity .3s;
+    background-color: tomato;
+    transition: visibility 0s, opacity .33s;
+    
+    /* 🔑 CLAVE: REFUERZO DE ANCHURA */
+    width: max-content; /* Fuerza al submenú a expandirse al texto más largo */
+    min-width: 250px; /* Ancho mínimo de respaldo */
+    
+    /* Asegura que empiece debajo del LI y no tenga el margen/relleno de las listas */
+    top: 40px; 
+    left: 0; /* Asegura que se alinee a la izquierda del LI padre */
+    padding: 0; 
+    margin: 0;
+    list-style-type: none;
 }
 
+/* Regla para alinear el último submenú a la derecha (opcional, pero útil para "Ingresar") */
+nav.navegacion-principal ul ~ ul:last-child li ul {
+    left: auto;
+    right: 0px; 
+}
+
+/* Ítems del submenú: Los LI dentro del UL del submenú */
+nav.navegacion-principal li ul li {
+    float: none; /* Desactiva el float dentro del submenú para apilarlos verticalmente */
+    width: 100%; /* Asegura que ocupen todo el ancho del UL recién definido */
+}
+
+/* Enlaces del submenú (el texto "Registrar Postulante") */
+nav.navegacion-principal li ul li a {
+    /* Mantiene los estilos normales de los enlaces del menú */
+    display: block; 
+    padding: 10px 15px; /* Más padding para los sub-ítems */
+    line-height: normal;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap; /* CLAVE: Previene que el texto se rompa */
+}
+
+/* Hover de los ítems del submenú */
+nav.navegacion-principal li:hover li:hover a {
+    background-color: lightsalmon;
+}
+
+/* Hover del menú principal para mostrar el submenú */
 nav.navegacion-principal li:hover ul {
     visibility: visible;
     opacity: 1;
 }
 
-nav.navegacion-principal li ul li {
-    width: 100%;
-}
 
-nav.navegacion-principal li ul li a {
-    padding: 10px 15px;
-    line-height: normal;
-    white-space: nowrap;
-}
-
-nav.navegacion-principal li ul li a:hover {
-    background-color: lightsalmon;
-}
 
 /* -------------------- */
 /* CONTENIDO Y TABLAS */

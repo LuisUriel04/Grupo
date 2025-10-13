@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="fragmentos/plantilla-maestra::html('BIOS WORK - Inicio', ~{::body})">
+<html lang="es" 
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Inicio', ~{::body})}">
 
-<body th:fragment="body">
-    <h1>Bienvenido al sistema</h1>
-    <p>Esto es la página de inicio</p>
+<head>
+    </head>
+
+<body>
+    <main class="contenido"> 
+        <h1>Bienvenido al sistema</h1>
+        <p>Esto es la página de inicio</p>
+    </main>
 </body>
 </html>

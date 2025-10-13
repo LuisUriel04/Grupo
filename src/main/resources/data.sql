@@ -43,8 +43,9 @@ INSERT INTO clientes (usuario, rut, nombre, url, consultor_id) VALUES
 ('cliente3', 33333333, 'Finanzas Global', 'http://finanzasglobal.com', 'retail'); -- Asignado a retail
 
 -- Postulantes (Heredan de Usuarios)
-INSERT INTO postulantes (usuario, ci, nombre_comp, fecha_nac, departamento) VALUES
-('postu1', '45678901', 'Carlos López', '1986-07-20', 'Montevideo');
+
+INSERT INTO postulantes (usuario, ci, nombre_comp, fecha_nac, departamento, tiene_archivo) VALUES
+('postu1', '45678901', 'Carlos López', '1986-07-20', 'Montevideo', 0);
 
 
 -- 5) Asignación de Roles (Crucial)

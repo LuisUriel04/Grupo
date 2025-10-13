@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -36,6 +37,9 @@ public class ControladorCliente {
      @Autowired
     private IServiciosConsultores servicioConsultores;
     
+ 
+
+
      @GetMapping
     public String mostrarIndex(String criterio, Model model) {
         List<Cliente> clientes = servicioClientes.buscar(criterio);
@@ -48,57 +52,60 @@ public class ControladorCliente {
     
     }
 
-    
-    
-    
-    
-    
-    @GetMapping("/agregar")
-    public String mostrarFormulario(Model model) {
-      
-       
-        model.addAttribute("cliente", new Cliente());
-        
-        return "clientes/agregarCliente";
-    }
+    @Autowired
+private PasswordEncoder passwordEncoder;
+
+@GetMapping("/agregar")
+public String mostrarFormulario(Model model) {
+    model.addAttribute("cliente", new Cliente());
+    return "clientes/agregarCliente";
+}
+
 @PostMapping("/agregar")
-public String procesarFormulario(@ModelAttribute @Valid Cliente cliente,
-    BindingResult result,
-    Model model,
-    RedirectAttributes redirectAttributes) {
+public String procesarFormulario(
+        @ModelAttribute @Valid Cliente cliente,
+        BindingResult result,
+        Model model,
+        RedirectAttributes redirectAttributes) {
 
     if (result.hasErrors()) {
         return "clientes/agregarCliente";
     }
 
     try {
-        String nombreUsuarioConsultor = SecurityContextHolder.getContext().getAuthentication().getName();
+        String nombreUsuarioConsultor = SecurityContextHolder.getContext()
+                .getAuthentication()
+                .getName();
 
-        
         Consultor consultor = servicioConsultores.obtener(nombreUsuarioConsultor);
 
         if (consultor == null) {
             throw new ExcepcionBIOSWork("Error de seguridad: Usuario logueado no encontrado como Consultor.");
         }
 
+        
+        cliente.setPassword(passwordEncoder.encode(cliente.getPassword()));// encripta pass
+
         cliente.setConsultor(consultor);
 
         servicioClientes.agregar(cliente);
 
         redirectAttributes.addFlashAttribute(
-            "mensaje",
-            "Cliente agregado correctamente: " + cliente.getNombre()
+                "mensaje",
+                "Cliente agregado correctamente: " + cliente.getNombre()
         );
 
         return "redirect:/clientes/agregar";
 
     } catch (ExcepcionBIOSWork e) {
-
         model.addAttribute("mensaje", "Error al agregar cliente: " + e.getMessage());
-
         return "clientes/agregarCliente";
     }
-}
+
+    }
+    
+    
+   
  
 
 @GetMapping("/detalle/{rut}")

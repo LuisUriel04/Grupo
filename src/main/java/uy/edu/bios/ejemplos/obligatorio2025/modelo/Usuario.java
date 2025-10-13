@@ -45,7 +45,7 @@ private String usuario;
 
     @ManyToMany
     @JoinTable(joinColumns = { @JoinColumn(name = "usuario_nombre_usuario") }, inverseJoinColumns = { @JoinColumn(name = "rol_nombre_rol") })
-    private Set<Rol> roles;
+        private Set<Rol> roles = new HashSet<>(); 
 
    
     public String getUsuario() {

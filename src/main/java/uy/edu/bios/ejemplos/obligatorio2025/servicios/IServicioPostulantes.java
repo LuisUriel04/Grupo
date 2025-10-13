@@ -12,7 +12,7 @@ public interface IServicioPostulantes {
     void agregar(Postulante postulante) throws ExcepcionBIOSWork;
 
  Postulante obtener(String ci) throws ExcepcionBIOSWork;
-  Postulante buscarPorUsuario(String ci);
+  
   void modificar(Postulante postulante) throws ExcepcionBIOSWork;
 
   void eliminar(String ci) throws ExcepcionBIOSWork;

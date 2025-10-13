@@ -42,7 +42,7 @@ public class ConfiguaracionSeguridad {
 
 
 
-    /* @Bean
+     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(autorize -> autorize
@@ -50,7 +50,7 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/").permitAll()
                 .requestMatchers("/postulantes/agregar", "/postulantes/agregar/**").permitAll()
                 .requestMatchers("/postulantes/registro", "/postulantes/registro/**").permitAll()
-               .requestMatchers("/postulantes/**").permitAll() // opcional abrir todo el módulo de postulantes
+               .requestMatchers("/postulantes/**").permitAll() 
                 
                 .requestMatchers("/clientes/agregar", "/clientes/modificar", "/clientes/eliminar").hasAnyAuthority("gerente")
                 .requestMatchers("/clientes/**").hasAnyAuthority("consultor", "gerente")
@@ -100,6 +100,6 @@ public class ConfiguaracionSeguridad {
             );
 
         return http.build();
-    } */
+    } 
 
 } 
