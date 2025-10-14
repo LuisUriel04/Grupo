@@ -38,7 +38,17 @@ public class ControladorOferta {
         model.addAttribute("areasDisponibles", servicioAreas.listar()); 
     }
 
-    
+    @GetMapping("/detalle/{id}")
+public String detalleOferta(@PathVariable("id") Integer id, Model model) {
+    Oferta oferta = servicioOfertas.obtener(id);
+    if (oferta == null) {
+        model.addAttribute("error", "No se encontró la oferta seleccionada.");
+        return "redirect:/ofertas/listaOfertasPostulante";
+    }
+    model.addAttribute("oferta", oferta);
+    return "ofertas/detalle";
+}
+
 
     @GetMapping("/agregar")
     public String mostrarAgregar(@ModelAttribute Oferta oferta, Model model){

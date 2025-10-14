@@ -1,5 +1,6 @@
 package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -80,5 +81,28 @@ public class ServiciosOfertas implements IServicioOfertas {
         repositorioOfertas.deleteById(id);
 
     }
+
+    @Override
+public List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas) {
+    LocalDate hoy = LocalDate.now();
+
+    // Trae todas las ofertas con fechaCierre >= hoy
+   List<Oferta> vigentes = repositorioOfertas.findByFechaCierreGreaterThanEqual(hoy);
+
+
+    if (nombreUsuarioPostulante == null) {
+        return vigentes;
+    }
+
+    // Filtramos según si el postulante ya aplicó o no
+    return vigentes.stream()
+            .filter(oferta -> {
+                boolean postulado = oferta.getPostulaciones().stream()
+                        .anyMatch(p -> p.getPostulante().getUsuario().equals(nombreUsuarioPostulante));
+                return mostrarSoloNoPostuladas ? !postulado : postulado;
+            })
+            .toList();
+}
+
     
 }

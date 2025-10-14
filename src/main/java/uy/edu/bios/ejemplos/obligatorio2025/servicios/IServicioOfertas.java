@@ -47,4 +47,6 @@ public interface IServicioOfertas {
      * @throws ExcepcionBIOSWork Si ocurre un error de negocio o si la oferta no existe.
      */
     void eliminar(Integer id) throws ExcepcionBIOSWork;
+    List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas);
+
 }
