@@ -1,26 +1,14 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Agregar Área</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1>Agregar Área</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <form th:action="@{/areas/agregar}" th:object="${area}" method="post">
-    <div class="form-grupo">
-      <label for="nombre">Nombre del Área</label>
-      <input id="nombre" type="text" th:field="*{nombre}" class="form-control" placeholder="Ej: Desarrollo">
-    </div>
-
-    <button type="submit" class="btn btn-primario">Guardar</button>
-    <a th:href="@{/areas}" class="btn btn-peligro">Cancelar</a>
-  </form>
-</div>
+  <div th:replace="~{fragmentos/formulario-area('Guardar')}"></div>
 </body>
 </html>

@@ -1,28 +1,22 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Eliminar Área</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1>Eliminar Área</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${area != null}">
     <p>¿Seguro que deseas eliminar el área <strong th:text="${area.nombre}"></strong>?</p>
-
-    <form th:action="@{/areas/eliminar}" method="post">
-      <input type="hidden" name="nombre" th:value="${area.nombre}">
+    <form method="post" th:action="@{/areas/eliminar}">
+      <input type="hidden" name="nombre" th:value="${area.nombre}" />
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
       <button type="submit" class="btn btn-peligro">Eliminar</button>
       <a th:href="@{/areas}" class="btn btn-primario">Cancelar</a>
     </form>
   </div>
-
-  <a th:href="@{/areas}" class="btn btn-primario">Volver</a>
-</div>
 </body>
 </html>

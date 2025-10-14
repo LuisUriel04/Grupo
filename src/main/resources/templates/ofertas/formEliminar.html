@@ -1,26 +1,23 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Eliminar Oferta</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1>Eliminar Oferta</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${oferta != null}">
     <p>¿Confirmás eliminar la oferta <strong th:text="${oferta.titulo}"></strong> (ID <span th:text="${oferta.id}"></span>)?</p>
-
-    <form th:action="@{/ofertas/eliminar/{id}(id=${oferta.id})}" method="post">
+    <form method="post" th:action="@{/ofertas/eliminar}">
+      <input type="hidden" name="id" th:value="${oferta.id}" />
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
       <button type="submit" class="btn btn-peligro">Eliminar</button>
-      <a th:href="@{/ofertas/listar}" class="btn btn-primario">Cancelar</a>
+      <a th:href="@{/ofertas}" class="btn btn-primario">Cancelar</a>
     </form>
   </div>
-
-  <a th:href="@{/ofertas/listar}" class="btn btn-primario">Volver</a>
-</div>
 </body>
 </html>
+

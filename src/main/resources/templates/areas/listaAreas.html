@@ -1,28 +1,18 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
-  <title>Listado de Áreas</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+  <title>Áreas</title>
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1>Áreas</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <p>
-    <a th:href="@{/areas/agregar}" class="btn btn-exito">Agregar Área</a>
-  </p>
+  <p><a th:href="@{/areas/agregar}" class="btn btn-exito">Agregar Área</a></p>
 
   <table class="tabla">
-    <thead>
-      <tr>
-        <th>Nombre</th>
-        <th></th>
-      </tr>
-    </thead>
+    <thead><tr><th>Nombre</th><th></th></tr></thead>
     <tbody>
       <tr th:each="a : ${areas}">
         <td th:text="${a.nombre}"></td>
@@ -37,6 +27,5 @@
       </tr>
     </tbody>
   </table>
-</div>
 </body>
 </html>

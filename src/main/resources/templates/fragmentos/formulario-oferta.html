@@ -1,0 +1,65 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="formulario-oferta(textoBoton)"
+     th:with="deshabilitarClave=${deshabilitarClave} ?: false, foco=${foco} ?: 'titulo'">
+
+  <form method="post" th:object="${oferta}">
+    <!-- ID (solo visible si se usa) -->
+    <div class="form-grupo" th:if="*{id} != null">
+      <label for="id">ID</label>
+      <input id="id" type="number" th:field="*{id}" class="form-control" th:disabled="${true}" />
+      <p th:errors="*{id}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" th:field="*{titulo}" class="form-control" />
+      <p th:errors="*{titulo}" class="error"></p>
+    </div>
+
+    <!-- Área: bind a la PK nombre -->
+    <div class="form-grupo">
+      <label for="area.nombre">Área</label>
+      <select id="area.nombre" th:field="*{area.nombre}" class="form-control">
+        <option value="" disabled th:selected="*{area} == null">-- Seleccione --</option>
+        <option th:each="a : ${areas}" th:value="${a.nombre}" th:text="${a.nombre}"></option>
+      </select>
+      <p th:errors="*{area.nombre}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <label for="fechaPub">Fecha Publicación</label>
+      <input id="fechaPub" type="date" th:field="*{fechaPub}" class="form-control" />
+      <p th:errors="*{fechaPub}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <label for="fechaCierre">Fecha Cierre</label>
+      <input id="fechaCierre" type="date" th:field="*{fechaCierre}" class="form-control" />
+      <p th:errors="*{fechaCierre}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <label for="vacantes">Vacantes</label>
+      <input id="vacantes" type="number" min="1" th:field="*{vacantes}" class="form-control" />
+      <p th:errors="*{vacantes}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+      <p th:errors="*{descripcion}" class="error"></p>
+    </div>
+
+    <div class="form-grupo">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+      <input type="submit" th:value="${textoBoton}" class="btn btn-primario" />
+      <a th:href="@{/ofertas}" class="btn btn-peligro">Cancelar</a>
+    </div>
+  </form>
+
+  <script th:inline="javascript">
+    const focoId = /*[[${foco}]]*/ 'titulo';
+    const el = document.getElementById(focoId);
+    if (el) { el.focus(); el.select(); }
+  </script>
+</div>
