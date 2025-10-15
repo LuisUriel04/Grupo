@@ -42,7 +42,7 @@ public class ConfiguaracionSeguridad {
 
 
 
-     @Bean
+    /*  @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(autorize -> autorize
@@ -54,9 +54,16 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/mioferta/anadirOferta").authenticated() 
                 .requestMatchers("/clientes/agregar", "/clientes/modificar", "/clientes/eliminar").hasAnyAuthority("gerente")
                 .requestMatchers("/clientes/**").hasAnyAuthority("consultor", "gerente")
+<<<<<<< HEAD
                 .requestMatchers("/consultor/**").hasAnyAuthority("gerente","consultor")
                 .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
                 .requestMatchers("/ofertas/**").hasAnyAuthority("cliente")
+=======
+                .requestMatchers("/consultor/**").hasAnyAuthority("gerente")
+                .requestMatchers("/ofertas/postulantes/**").hasAnyAuthority("consultor", "gerente")
+                .requestMatchers("/ofertas/vigentes/**").hasAnyAuthority("postulante")
+                .requestMatchers("/ofertas/**").hasAnyAuthority("empleado", "gerente", "cliente")
+>>>>>>> 03a910bcd582454fdc6c68f7e796591e5b602a68
                 .requestMatchers("/mioferta/realizar").hasAnyAuthority("postulante")
                 .requestMatchers("/mioferta/**").access(new WebExpressionAuthorizationManager("isAnonymous() or hasAuthority('postulante')"))
                 //.requestMatchers("/micuenta/agregarPostulante").anonymous()
@@ -101,6 +108,6 @@ public class ConfiguaracionSeguridad {
             );
 
         return http.build();
-    } 
+    }  */
 
 } 

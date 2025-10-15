@@ -1,28 +1,15 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Modificar Área</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1>Modificar Área</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <form th:action="@{/areas/modificar}" th:object="${area}" method="post">
-    <div class="form-grupo">
-      <label for="nombre">Nombre del Área</label>
-      <input id="nombre" type="text" th:field="*{nombre}" class="form-control" readonly>
-    </div>
-
-    <!-- Si en el futuro el modelo tiene más campos, agregalos acá -->
-
-    <button type="submit" class="btn btn-primario">Guardar cambios</button>
-    <a th:href="@{/areas}" class="btn btn-peligro">Cancelar</a>
-  </form>
-</div>
+  <div th:with="deshabilitarClave=${true}"
+       th:replace="~{fragmentos/formulario-area('Guardar cambios')}"></div>
 </body>
 </html>

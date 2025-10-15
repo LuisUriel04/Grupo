@@ -1,29 +1,17 @@
-  <!DOCTYPE html>
-<html lang="es" 
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> 
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-    <meta charset="UTF-8">
-    <title>Nueva Oferta</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+  <title>Agregar Oferta</title>
 </head>
-<body id="contenido">
+<body th:remove="tag">
+  <h1>Agregar Oferta</h1>
 
-    <div sec:authorize="hasAuthority('cliente')" class="contenedor">
-    
-    </div>
-    <h1>Nueva Oferta</h1>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-    <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+  <!-- Requiere en el modelo: oferta (vacío) y areas (lista) -->
+  <div th:replace="~{fragmentos/formulario-oferta('Guardar')}"></div>
 
-    <form th:action="@{/ofertas/agregar}" th:object="${oferta}" method="post">
-        
-        <div th:replace="~{fragmentos/formulario-ofertas :: campos-oferta}"></div>
-        
-        <button type="submit" class="btn btn-primario">Guardar</button>
-        <a th:href="@{/ofertas/listar}" class="btn btn-peligro">Cancelar</a>
-    </form>
-</div>
-    
 </body>
 </html> 

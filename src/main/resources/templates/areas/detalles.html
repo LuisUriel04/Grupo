@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Detalle de Área</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body id="contenido">
-<div class="contenedor">
+<body th:remove="tag">
   <h1 th:text="'Área: ' + ${area != null ? area.nombre : 'Desconocida'}"></h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${area != null}">
     <p><strong>Nombre:</strong> <span th:text="${area.nombre}"></span></p>
@@ -21,7 +18,6 @@
     </p>
   </div>
 
-  <a th:href="@{/areas}" class="btn btn-primario">Volver</a>
-</div>
+  <p><a th:href="@{/areas}" class="btn btn-primario">Volver</a></p>
 </body>
 </html>

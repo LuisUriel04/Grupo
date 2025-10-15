@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ofertas</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-4">
+
+    <h2>Listado de Ofertas</h2>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Área</th>
+                <th>Vacantes</th>
+                <th>Fecha Cierre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="oferta : ${ofertas}">
+                <td th:text="${oferta.titulo}">Título</td>
+                <td th:text="${oferta.area.nombre}">Área</td>
+                <td th:text="${oferta.vacantes}">Vacantes</td>
+                <td th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}">Fecha</td>
+                <td>
+                    <a th:href="@{'/ofertas/' + ${oferta.id}}" class="btn btn-primary btn-sm">Ver Detalle</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

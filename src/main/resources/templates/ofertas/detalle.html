@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Detalle de ' + ${oferta.titulo}">Detalle de oferta</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-4">
+    <h2 th:text="${oferta.titulo}">Título de la oferta</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <p><strong>Área:</strong> <span th:text="${oferta.area.nombre}"></span></p>
+            <p><strong>Descripción:</strong></p>
+            <p th:text="${oferta.descripcion}"></p>
+            <p><strong>Vacantes:</strong> <span th:text="${oferta.vacantes}"></span></p>
+            <p><strong>Fecha de cierre:</strong> 
+               <span th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}"></span></p>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <form th:action="@{'/mioferta/anadirOferta'}" method="post" class="d-inline">
+            <input type="hidden" name="id" th:value="${oferta.id}">
+            <button type="submit" class="btn btn-success">Postularme</button>
+        </form>
+
+        <a href="/ofertas/listaOfertasPostulante" class="btn btn-secondary">Volver al listado</a>
+    </div>
+</body>
+</html>

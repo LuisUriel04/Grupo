@@ -1,30 +1,16 @@
- <!DOCTYPE html>
-<html lang="es" 
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> 
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-    <meta charset="UTF-8">
-    <title>Modificar Oferta</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+  <title>Modificar Oferta</title>
 </head>
-<body id="contenido">
+<body th:remove="tag">
+  <h1>Modificar Oferta</h1>
 
-    <div sec:authorize="hasAuthority('cliente')" class="contenedor">
-    
-    </div>
-    <h1>Modificar Oferta</h1>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-    <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
-
-    <form th:action="@{/ofertas/modificar}" th:object="${oferta}" method="post">
-        <input type="hidden" th:field="*{id}"/>
-
-        <div th:replace="~{fragmentos/formulario-ofertas :: campos-oferta}"></div>
-
-        <button type="submit" class="btn btn-primario">Guardar cambios</button>
-        <a th:href="@{/ofertas/listar}" class="btn btn-peligro">Cancelar</a>
-    </form>
-</div>
+  <div th:replace="~{fragmentos/formulario-oferta('Guardar cambios')}"></div>
 
 </body>
 </html>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <meta charset="UTF-8">
   <title>Detalle de Oferta</title>
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
+<<<<<<< HEAD:src/main/resources/templates/ofertas/_detalles.html
 <body id="contenido">
 <div sec:authorize="hasAuthority('cliente')" class="contenedor">
     
@@ -12,25 +12,29 @@
 
   <div class="contenedor">
   <h1 th:text="${oferta != null} ? ${oferta.titulo} : 'Oferta'">Oferta</h1>
+=======
+<body th:remove="tag">
+  <h1 th:text="${oferta != null ? oferta.titulo : 'Oferta'}"></h1>
+>>>>>>> 03a910bcd582454fdc6c68f7e796591e5b602a68:src/main/resources/templates/ofertas/detalles.html
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-peligro" th:text="${mensaje}"></div>
+  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${oferta != null}">
     <p><strong>ID:</strong> <span th:text="${oferta.id}"></span></p>
-    <p><strong>Área:</strong> <span th:text="${oferta.area}"></span></p>
-    <p><strong>Fecha Publicación:</strong> <span th:text="${oferta.fechaPub}"></span></p>
-    <p><strong>Fecha Cierre:</strong> <span th:text="${oferta.fechaCierre}"></span></p>
+    <p><strong>Área:</strong> <span th:text="${oferta.area != null ? oferta.area.nombre : '-'}"></span></p>
+    <p><strong>Publicación:</strong> <span th:text="${oferta.fechaPub}"></span></p>
+    <p><strong>Cierre:</strong> <span th:text="${oferta.fechaCierre}"></span></p>
     <p><strong>Vacantes:</strong> <span th:text="${oferta.vacantes}"></span></p>
     <p><strong>Descripción:</strong></p>
     <p th:text="${oferta.descripcion}"></p>
 
     <p>
-      <a th:href="@{/ofertas/modificar/{id}(id=${oferta.id})}" class="btn btn-alerta">Editar</a>
-      <a th:href="@{/ofertas/eliminar/{id}(id=${oferta.id})}" class="btn btn-peligro">Eliminar</a>
+      <a th:href="@{/ofertas/modificar(id=${oferta.id})}" class="btn btn-alerta">Editar</a>
+      <a th:href="@{/ofertas/eliminar(id=${oferta.id})}" class="btn btn-peligro">Eliminar</a>
     </p>
   </div>
 
-  <a th:href="@{/ofertas/listar}" class="btn btn-primario">Volver</a>
-</div>
+  <p><a th:href="@{/ofertas}" class="btn btn-primario">Volver</a></p>
 </body>
 </html>
+

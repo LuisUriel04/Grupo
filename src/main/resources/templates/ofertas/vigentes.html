@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra :: html('Ofertas Vigentes', ~{::body})}">
+
+<head>
+    <title>Ofertas Vigentes</title>
+</head>
+
+<body th:remove="tag">
+    <h1 class="texto-centro">Ofertas Vigentes</h1>
+
+    <div class="contenedor-filtros texto-centro">
+        <form th:action="@{/ofertas/vigentes}" method="get" class="form-filtros">
+            <input type="hidden" name="usuario" th:value="${usuario}" />
+
+            <label>Filtrar por:</label>
+            <select name="soloNoPostuladas">
+                <option th:value="false" th:selected="${!soloNoPostuladas}">Postuladas</option>
+                <option th:value="true" th:selected="${soloNoPostuladas}">Sin postular</option>
+            </select>
+
+            <button type="submit">Aplicar filtro</button>
+        </form>
+    </div>
+
+    <div th:if="${ofertas != null and !#lists.isEmpty(ofertas)}" class="contenedor-ofertas">
+        <div th:each="o : ${ofertas}" class="tarjeta-oferta">
+            <h2 th:text="${o.titulo}">Título de la Oferta</h2>
+            <p><strong>Área:</strong> <span th:text="${o.area.nombre}"></span></p>
+            <p><strong>Descripción:</strong> <span th:text="${o.descripcion}"></span></p>
+            <p><strong>Vacantes:</strong> <span th:text="${o.vacantes}"></span></p>
+            <p><strong>Fecha de cierre:</strong> 
+                <span th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}"></span>
+            </p>
+
+            <div class="acciones">
+                <a th:href="@{'/ofertas/' + ${o.id}}" class="boton">Ver Detalle</a>
+
+                <!-- Botones dinámicos según si el usuario está postulado -->
+                <form th:if="${!soloNoPostuladas}" th:action="@{/postulaciones/cancelar}" method="post" style="display:inline;">
+                    <input type="hidden" name="idOferta" th:value="${o.id}" />
+                    <button type="submit" class="boton-cancelar">Cancelar Postulación</button>
+                </form>
+
+                <form th:if="${soloNoPostuladas}" th:action="@{/postulaciones/postular}" method="post" style="display:inline;">
+                    <input type="hidden" name="idOferta" th:value="${o.id}" />
+                    <button type="submit" class="boton-postular">Postularme</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${ofertas == null or #lists.isEmpty(ofertas)}" class="texto-centro">
+        <p>No hay ofertas vigentes para mostrar.</p>
+    </div>
+</body>
+</html>
