@@ -23,7 +23,7 @@ public class ControladorInicio {
         
         try {
             
-            List<Oferta> ofertasDisponibles = servicioOfertas.Listar();
+            List<Oferta> ofertasDisponibles = servicioOfertas.buscar("");
             
             
             model.addAttribute("ofertas", ofertasDisponibles);

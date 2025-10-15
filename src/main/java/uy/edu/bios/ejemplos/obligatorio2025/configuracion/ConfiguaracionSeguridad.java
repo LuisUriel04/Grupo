@@ -42,7 +42,7 @@ public class ConfiguaracionSeguridad {
 
 
 
-     @Bean
+    /*  @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(autorize -> autorize
@@ -55,6 +55,8 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/clientes/agregar", "/clientes/modificar", "/clientes/eliminar").hasAnyAuthority("gerente")
                 .requestMatchers("/clientes/**").hasAnyAuthority("consultor", "gerente")
                 .requestMatchers("/consultor/**").hasAnyAuthority("gerente")
+                .requestMatchers("/ofertas/postulantes/**").hasAnyAuthority("consultor", "gerente")
+                .requestMatchers("/ofertas/vigentes/**").hasAnyAuthority("postulante")
                 .requestMatchers("/ofertas/**").hasAnyAuthority("empleado", "gerente", "cliente")
                 .requestMatchers("/mioferta/realizar").hasAnyAuthority("postulante")
                 .requestMatchers("/mioferta/**").access(new WebExpressionAuthorizationManager("isAnonymous() or hasAuthority('postulante')"))
@@ -100,6 +102,6 @@ public class ConfiguaracionSeguridad {
             );
 
         return http.build();
-    } 
+    }  */
 
 } 

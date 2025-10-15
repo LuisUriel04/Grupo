@@ -4,49 +4,32 @@ import java.util.List;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 
 public interface IServicioOfertas {
 
-    /**
-     * Lista todas las ofertas disponibles.
-     * @return Una lista de objetos Oferta.
-     */
-    List<Oferta> Listar();
+    // Listar todas las ofertas
+    List<Oferta> listar();
 
-    /**
-     * Busca ofertas por un criterio (ej. título, área).
-     * @param criterio El criterio de búsqueda.
-     * @return Una lista de ofertas que coinciden con el criterio.
-     */
-    List<Oferta> Buscar(String criterio);
+    // Buscar ofertas por criterio (ej: título)
+    List<Oferta> buscar(String criterio);
 
-    /**
-     * Obtiene una oferta específica por su identificador.
-     * @param id El ID de la oferta a obtener.
-     * @return El objeto Oferta o null si no se encuentra.
-     */
+    // Obtener una oferta por ID
     Oferta obtener(Integer id);
 
-    /**
-     * Agrega una nueva oferta.
-     * @param oferta El objeto Oferta a agregar.
-     * @throws ExcepcionBIOSWork Si ocurre un error de negocio o validación.
-     */
+    // Agregar una nueva oferta
     void agregar(Oferta oferta) throws ExcepcionBIOSWork;
 
-    /**
-     * Modifica una oferta existente.
-     * @param oferta El objeto Oferta con los datos modificados.
-     * @throws ExcepcionBIOSWork Si ocurre un error de negocio o si la oferta no existe.
-     */
+    // Modificar una oferta existente
     void modificar(Oferta oferta) throws ExcepcionBIOSWork;
 
-    /**
-     * Elimina una oferta por su identificador.
-     * @param id El ID de la oferta a eliminar.
-     * @throws ExcepcionBIOSWork Si ocurre un error de negocio o si la oferta no existe.
-     */
+    // Eliminar una oferta por ID
     void eliminar(Integer id) throws ExcepcionBIOSWork;
-    List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas);
 
+    // Listar las postulaciones de una oferta (vista del cliente)
+    List<Postulacion> listarPostulacionesPorOferta(Integer idOferta) throws ExcepcionBIOSWork;
+
+    // Listar ofertas vigentes por postulante (vista del postulante)
+    List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas)
+            throws ExcepcionBIOSWork;
 }
