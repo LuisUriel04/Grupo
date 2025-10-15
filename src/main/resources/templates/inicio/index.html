@@ -11,6 +11,29 @@
 
     <p th:replace="~{fragmentos/parrafo-mensaje(clases = 'texto-centro')}"></p>
 
+   <div class="contenedor-filtro" style="margin-bottom: 20px; text-align: center;">
+    <form th:action="@{/}" method="get"> 
+        
+        <label for="nombre">Filtrar por Área:</label>
+        
+        <select id="nombre" name="nombre" onchange="this.form.submit()">
+            
+            <option value="0" 
+                    th:selected="${areaSeleccionada == null or areaSeleccionada == '0'}">
+                -- Mostrar Todas --
+            </option>
+            
+            <option th:each="area : ${areasDisponibles}" 
+                    th:value="${area.nombre}" 
+                    th:text="${area.nombre}"
+                    th:selected="${areaSeleccionada != null and area.nombre == areaSeleccionada}">
+                Nombre del Área
+            </option>
+            
+        </select>
+        
+    </form>
+</div>
     <div th:if="${ofertas != null and not #lists.isEmpty(ofertas)}" class="contenedor-ofertas">
         <div th:each="o : ${ofertas}" class="oferta clearfix">
             
@@ -21,7 +44,7 @@
             <p th:text="${o.descripcion}">Descripción de la oferta laboral...</p>
             <p>Vacantes: <strong th:text="${o.vacantes}"></strong></p>
             <p>Cierra: <strong th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}"></strong></p>
-           
+            
             <form th:action="@{/mioferta/anadirOferta}" method="post">
            <input type="hidden" name="id" th:value="${o.id}" />
             <input type="submit" value="Añadir Oferta" />

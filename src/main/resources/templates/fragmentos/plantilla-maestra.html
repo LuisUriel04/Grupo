@@ -23,51 +23,55 @@
     <nav class="navegacion-principal">
         <div class="menu-container">
 
-            <!-- MENÚ IZQUIERDA -->
+            <!-- MENÚ IZQUIERDO -->
             <ul class="menu-izquierda">
                 <li><a th:href="@{/}">Inicio</a></li>
 
+                <!-- Solo gerente o consultor -->
                 <li sec:authorize="hasAnyAuthority('gerente','consultor')">
                     <a href="#">Mantenimiento</a>
                     <ul>
                         <li><a th:href="@{/clientes}">Clientes</a></li>
                         <li><a th:href="@{/consultores}">Consultores</a></li>
-                        <li><a th:href="@{/ofertas}">Ofertas</a></li>
                         <li><a th:href="@{/areas}">Áreas</a></li>
                     </ul>
                 </li>
+
+                <!-- Solo clientes -->
+                <li sec:authorize="hasAuthority('cliente')">
+                    <a th:href="@{/ofertas}">Ofertas</a>
+                </li>
             </ul>
 
-            <!-- MENÚ DERECHA -->
+            <!-- MENÚ DERECHO -->
             <ul class="menu-derecha">
-                <!-- Mi Oferta: siempre visible -->
-           
-                <li>
-            <a th:href="@{/mioferta}">Mi Oferta</a> 
-               </li>
+                <!-- Mi Oferta (visible solo para usuarios autenticados) -->
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{/mioferta}">Mi Oferta</a>
+                </li>
 
-                <!-- Registrar Postulante: siempre visible -->
+                <!-- Registro Postulante (visible siempre) -->
                 <li>
                     <a th:href="@{/postulantes/agregar}">Registro Postulante</a>
                 </li>
 
-                <!-- Ingresar: solo si NO está logueado -->
+                <!-- Ingresar (solo anónimo) -->
                 <li sec:authorize="isAnonymous()">
                     <a th:href="@{/login}">Ingresar</a>
                 </li>
 
+                <!-- Usuario autenticado -->
                 <li sec:authorize="isAuthenticated()">
-              <a href="#">
-                   👤 <span sec:authentication="name"></span>
-    </a>
-    <ul>
-        <li sec:authorize="hasAuthority('postulante')">
-            <a th:href="@{/postulantes/perfil}">Mi Cuenta</a>
-        </li>
-        <li><a th:href="@{/logout}">Salir</a></li>
-    </ul>
-</li>
-                
+                    <a href="#">
+                        👤 <span sec:authentication="name"></span>
+                    </a>
+                    <ul>
+                        <li sec:authorize="hasAuthority('postulante')">
+                            <a th:href="@{/postulantes/perfil}">Mi Cuenta</a>
+                        </li>
+                        <li><a th:href="@{/logout}">Salir</a></li>
+                    </ul>
+                </li>
             </ul>
 
         </div>

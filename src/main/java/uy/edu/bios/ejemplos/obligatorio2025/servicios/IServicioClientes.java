@@ -15,7 +15,8 @@ void modificar(Cliente cliente) throws ExcepcionBIOSWork;
 Cliente buscar(Long rut); 
 void eliminar(Long rut) throws ExcepcionBIOSWork; // si no tiene ofertas -> baja física
 void bajaLogica(Long rut) throws ExcepcionBIOSWork; // si tiene ofertas -> baja lógica    
-    
+   Cliente obtenerPorUsuario(String usuario);
+ 
 
 
 

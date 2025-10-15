@@ -9,7 +9,15 @@
 .texto-centro { text-align: center; }
 .texto-derecha { text-align: right; }
 
-.error { color: red; }
+
+
+.error { 
+    color: red; 
+    font-size: 0.9em; 
+    font-weight: bold;
+    display: block; 
+    margin-top: 5px; 
+}
 
 body {
     margin: 0;
@@ -52,14 +60,27 @@ fieldset {
     border: 1px solid gray;
 }
 
+
+
+/*****************************************************************************************
+
+/* Ancho Listas DESPLEGABLES*/
 input[type=text], input[type=password], input[type=number], input[type=date],
-input[type=email], input[type=tel], input[type=search], input[type=submit], select {
-    padding: 3px;
+input[type=email], input[type=tel], input[type=search], select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+    
+    
+    
+    max-width: 400px; 
+    width: 100%; 
+    
+    box-sizing: border-box;
 }
 
-input[type=checkbox], input[type=radio] {
-    accent-color: firebrick;
-}
+/************************************************************
 
 form.en-linea {
     display: inline-block;
@@ -139,7 +160,7 @@ nav.navegacion-principal li:hover > a {
     background-color: tomato;
     transition: background-color 0.3s;
 }
-/* Submenú: El contenedor UL, que es la lista desplegable */
+/* Submenú */
 nav.navegacion-principal li ul {
     position: absolute;
     display: block;
@@ -148,43 +169,43 @@ nav.navegacion-principal li ul {
     background-color: tomato;
     transition: visibility 0s, opacity .33s;
     
-    /* 🔑 CLAVE: REFUERZO DE ANCHURA */
-    width: max-content; /* Fuerza al submenú a expandirse al texto más largo */
-    min-width: 250px; /* Ancho mínimo de respaldo */
     
-    /* Asegura que empiece debajo del LI y no tenga el margen/relleno de las listas */
+    width: max-content; 
+    min-width: 250px; 
+    
+    
     top: 40px; 
-    left: 0; /* Asegura que se alinee a la izquierda del LI padre */
+    left: 0; 
     padding: 0; 
     margin: 0;
     list-style-type: none;
 }
 
-/* Regla para alinear el último submenú a la derecha (opcional, pero útil para "Ingresar") */
+
 nav.navegacion-principal ul ~ ul:last-child li ul {
     left: auto;
     right: 0px; 
 }
 
-/* Ítems del submenú: Los LI dentro del UL del submenú */
+
 nav.navegacion-principal li ul li {
-    float: none; /* Desactiva el float dentro del submenú para apilarlos verticalmente */
-    width: 100%; /* Asegura que ocupen todo el ancho del UL recién definido */
+    float: none; 
+    width: 100%; 
 }
 
-/* Enlaces del submenú (el texto "Registrar Postulante") */
+
 nav.navegacion-principal li ul li a {
-    /* Mantiene los estilos normales de los enlaces del menú */
+    
     display: block; 
-    padding: 10px 15px; /* Más padding para los sub-ítems */
+    padding: 10px 15px; 
     line-height: normal;
     color: white;
     font-weight: bold;
     text-decoration: none;
-    white-space: nowrap; /* CLAVE: Previene que el texto se rompa */
+    white-space: nowrap; 
 }
 
-/* Hover de los ítems del submenú */
+/* Hover ítems del submenú */
 nav.navegacion-principal li:hover li:hover a {
     background-color: lightsalmon;
 }
@@ -267,40 +288,38 @@ img.imagen-logo {
 /* 1. LAYOUT Y TARJETAS */
 /* ------------------------- */
 
-/* Contenedor Flexbox (Mantenido) */
+
 .contenedor-ofertas {
     display: flex;
     flex-wrap: wrap;
     justify-content: start;
-    gap: 25px; /* Aumentamos el espacio un poco */
+    gap: 25px; 
     padding: 20px;
-    background-color: #f4f7f6; /* Fondo general más suave */
+    background-color: #f4f7f6; 
 }
 
-/* Estilo de cada Tarjeta de Oferta */
+
 .oferta {
-    /* Define el ancho para 3 columnas (ajusta si quieres 2 o 4) */
+    
     flex: 0 0 calc(33.333% - 25px); 
     
     padding: 25px;
-    border: none; /* Quitamos el borde simple */
+    border: none; 
     border-radius: 8px;
     background-color: #ffffff; /* Fondo blanco */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para levantar la tarjeta */
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transiciones suaves */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
 }
 
 /* Efecto Hover (al pasar el ratón) */
 .oferta:hover {
-    transform: translateY(-5px); /* Se levanta 5px */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
 }
 
-/* ------------------------- */
-/* 2. TIPOGRAFÍA Y COLORES DENTRO DE LA TARJETA */
-/* ------------------------- */
 
-/* Contenedor Flexbox (Mantenido) */
+
+/* Contenedor Flexbox  */
 .contenedor-ofertas {
     display: flex;       
     flex-wrap: wrap;       
@@ -310,19 +329,16 @@ img.imagen-logo {
     background-color: #f4f7f6;
 }
 
-/* Oferta individual: Definimos el tamaño exacto para 3 columnas */
+
 .oferta {
-    /* 🔑 CLAVE: Ocupa un tercio del espacio menos el espacio de margen (gap) */
-    /* El 25px viene del 'gap' que definimos arriba */
-    flex: 0 0 calc(33.333% - 16.66px); /* Usamos 16.66px (2/3 de 25px) para compensar el gap total de la fila */
     
-    /* Nota: Usar calc(33.333% - (2 * gap / 3)) es más preciso, 
-       pero calc(33.333% - 25px) también funciona bien y es más simple si el gap es pequeño. 
-       Para simplicidad y robustez, mantengamos el CSS anterior, pero el principio es ese: */
+    flex: 0 0 calc(33.333% - 16.66px); 
     
-    flex: 0 0 calc(33.333% - 25px); /* Manteniendo el valor que ya funcionaba */
     
-    /* Estilo de caja para cada oferta (mantenido) */
+    
+    flex: 0 0 calc(33.333% - 25px); 
+    
+    /* Estilo de caja para cada oferta  */
     padding: 25px;
     border: none;
     border-radius: 8px;
@@ -330,7 +346,7 @@ img.imagen-logo {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     
-    /* Asegúrate de que no haya @media queries que reescriban este ancho */
+    
 }
 
 /* Efecto Hover (al pasar el ratón) */
@@ -339,49 +355,36 @@ img.imagen-logo {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* ------------------------- */
-/* 2. TIPOGRAFÍA Y COLORES (Mantenido) */
-/* ------------------------- */
 
-/* ------------------------- */
-/* 1. LAYOUT Y TARJETAS (Ajustado para 3 columnas) */
-/* ------------------------- */
-
-/* Contenedor principal: Activa Flexbox y define el espacio entre elementos */
 .contenedor-ofertas {
     display: flex;       
     flex-wrap: wrap;       
-    justify-content: start; /* O 'space-between' si prefieres que se estiren hasta los bordes */
-    gap: 25px;             /* Espacio uniforme entre las ofertas */
+    justify-content: start; 
+    gap: 25px;             
     padding: 20px;
-    background-color: #f4f7f6; /* Fondo general suave */
+    background-color: #f4f7f6; 
 }
 
-/* Estilo de cada Tarjeta de Oferta */
+
 .oferta {
-    /* 🔑 CLAVE: Ocupa un tercio del espacio menos una porción del 'gap' (25px) 
-       Esto asegura que 3 tarjetas + 2 gaps encajen dentro del 100% del ancho. */
-    flex: 0 0 calc(33.333% - 16.66px); /* 33.333% del ancho, ajustado para el espacio de 25px */
+    
+    flex: 0 0 calc(33.333% - 16.66px); 
     
     padding: 25px;
     border: none;
     border-radius: 8px;
-    background-color: #ffffff; /* Fondo blanco */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    background-color: #ffffff; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Efecto Hover (al pasar el ratón) */
+
 .oferta:hover {
     transform: translateY(-5px); 
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* ------------------------- */
-/* 2. TIPOGRAFÍA Y COLORES (Tus estilos existentes) */
-/* ------------------------- */
 
-/* Título */
 .oferta h2 {
     color: #007bff; 
     font-size: 1.4em;

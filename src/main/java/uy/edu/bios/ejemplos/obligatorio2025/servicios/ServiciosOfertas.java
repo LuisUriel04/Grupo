@@ -45,21 +45,29 @@ public class ServiciosOfertas implements IServicioOfertas {
         return repositorioOfertas.findById(id).orElse(null);
     }
 
-    @Override
-    public void agregar(Oferta oferta) throws ExcepcionBIOSWork {
-        
-     Oferta ofertaExistente = repositorioOfertas.findById(oferta.getId()).orElse(null);
-       
-        if(ofertaExistente !=null){
-           
-            throw new ExcepcionYaExiste("La Oferta de Trabajo Ya existe.");
-
-        }
+  @Override
+public void agregar(Oferta oferta) throws ExcepcionBIOSWork {
    
-
-
-
+   
+    if (oferta.getId() != null) { // verificamos si el id de ofer existe
+        Oferta ofertaExistente = repositorioOfertas.findById(oferta.getId()).orElse(null);
+        
+        if (ofertaExistente != null) {
+             throw new ExcepcionYaExiste("La Oferta de Trabajo Ya existe.");
+        }
     }
+    
+    repositorioOfertas.save(oferta);
+}
+
+@Override
+public List<Oferta> ListarPorArea(String nombre) {
+    
+    return repositorioOfertas.findByAreaNombre(nombre);
+}
+
+
+    
 
     @Override
     public void modificar(Oferta oferta) throws ExcepcionBIOSWork {
@@ -80,5 +88,8 @@ public class ServiciosOfertas implements IServicioOfertas {
         repositorioOfertas.deleteById(id);
 
     }
-    
+    @Override
+    public List<Oferta> listarPorCliente(String usuario) {
+        return repositorioOfertas.findByClienteUsuario(usuario); 
+}
 }

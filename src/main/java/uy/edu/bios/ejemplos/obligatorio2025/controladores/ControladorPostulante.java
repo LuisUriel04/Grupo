@@ -3,6 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 
 
 import java.io.File;
+import java.io.IOException;
 import java.security.Principal;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -64,79 +66,56 @@ public String procesarRegistro(
         @ModelAttribute @Valid Postulante postulante,
         BindingResult result,
         @RequestParam(value = "archivo", required = false) MultipartFile archivo,
-        RedirectAttributes attributes,
-        Model model) {
-    
-    // Función para recargar la lista de archivos, evitando repetirla
-    Runnable recargarArchivos = () -> {
-        File carpetaDestino = new File("C:/ArchivosSubidos");
-        String[] archivos = carpetaDestino.list();
-        model.addAttribute("archivos", archivos);
-    };
+        Model model,
+        RedirectAttributes attributes) {
 
-    
+    // Recargar archivos ya existentes (sin crear carpeta)
+    File carpetaDestino = new File("C:/ArchivosSubidos");
+    String[] archivos = carpetaDestino.exists() ? carpetaDestino.list() : new String[0];
+    model.addAttribute("archivos", archivos);
+
     if (result.hasErrors()) {
         model.addAttribute("postulante", postulante);
-        recargarArchivos.run();
         return "postulantes/agregarPostulante";
     }
-    
-    
+
     try {
-        
-        
         if (postulante.getRepetirPass() == null || !postulante.getRepetirPass().equals(postulante.getPassword())) {
-             throw new ExcepcionBIOSWork("Las contraseñas ingresadas no coinciden.");
+            throw new ExcepcionBIOSWork("Las contraseñas ingresadas no coinciden.");
         }
-        
-        
-        postulante.setPassword(passwordEncoder.encode(postulante.getPassword())); 
-        
+
+        postulante.setPassword(passwordEncoder.encode(postulante.getPassword()));
+
         String mensajeArchivo = "";
-        
-        
+
         if (archivo != null && !archivo.isEmpty()) {
-            
-            File carpetaDestino = new File("C:/ArchivosSubidos");
-            if (!carpetaDestino.exists()) {
-                carpetaDestino.mkdirs();
+            if (carpetaDestino.exists()) {
+                File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
+                archivo.transferTo(archivoDestino);
+                mensajeArchivo = " y archivo subido.";
+            } else {
+                mensajeArchivo = " (no se encontró la carpeta para guardar el archivo).";
             }
-            File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
-            archivo.transferTo(archivoDestino);
-            
-            mensajeArchivo = " y archivo subido.";
         } else {
             mensajeArchivo = " (sin CV adjunto).";
         }
-        
-        
+
         servicioPostulantes.agregar(postulante);
-        
-        attributes.addFlashAttribute("mensaje", 
+
+        attributes.addFlashAttribute("mensaje",
                 "Postulante " + postulante.getUsuario() + " registrado correctamente" + mensajeArchivo);
-        
+
+        return "redirect:/postulantes/agregar";
+
     } catch (ExcepcionBIOSWork e) {
-        // Manejo de errores de negocio (contraseñas, CI duplicada, etc.)
         model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "¡ERROR! " + e.getMessage()); // Mostrar el mensaje de error de la excepción
-        
-        
-        
-        recargarArchivos.run();
-        
+        model.addAttribute("error", "¡ERROR! " + e.getMessage());
         return "postulantes/agregarPostulante";
-        
-    } catch (Exception e) {
-        // Manejo de otros errores (I/O al subir archivo, etc.)
-        model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "Error inesperado: " + e.getMessage());
-        
-        recargarArchivos.run();
-        
-        return "postulantes/agregarPostulante";
+
+    } catch (MaxUploadSizeExceededException | IOException e) {
+        attributes.addFlashAttribute("mensaje", "Postulante registrado. ¡ADVERTENCIA! No se pudo subir el archivo.");
+        return "redirect:/postulantes/agregar";
     }
-    
-    return "redirect:/postulantes/agregar";
 }
 
 
@@ -144,11 +123,11 @@ public String procesarRegistro(
 public String mostrarPerfil(Principal principal, Model model) {
     try {
         if (principal == null || principal instanceof AnonymousAuthenticationToken) {
-            // Utilizamos la excepción del proyecto para el control de negocio
+         
             throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder ver tu información."); 
         }
 
-        // 1. Obtener la CI/Usuario del logueado
+      
         String ciUsuario = principal.getName();
         
         // 2. Obtener el postulante
@@ -156,16 +135,15 @@ public String mostrarPerfil(Principal principal, Model model) {
 
         model.addAttribute("postulante", postulante);
         
-        // 3. Crear la "Contraseña Falsa" (el valor encriptado original)
-        // Esto permite que el formulario se envíe con un valor sin cambiar la password
+        
         model.addAttribute("contrasenaFalsa", postulante.getPassword());
 
-        return "postulantes/index"; // Vista para modificar y ver
+        return "postulantes/index"; // vista modificar y ver el postulantee
         
     } catch (ExcepcionBIOSWork e) {
         model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
 
-        // Si hay error (ej. Postulante no encontrado), mostramos el error en la vista
+        
         return "postulantes/index"; 
     }
 }

@@ -20,6 +20,6 @@ List<Oferta> findByCliente(Cliente cliente);
     // Listar ofertas por área
     List<Oferta> findByAreaNombre(String nombreArea);
 
-
+List<Oferta> findByClienteUsuario(String usuario);
 
 }

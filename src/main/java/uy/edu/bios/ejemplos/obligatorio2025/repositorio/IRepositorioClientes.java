@@ -17,7 +17,8 @@ public interface IRepositorioClientes extends JpaRepository<Cliente, String>, Jp
      // BuscaMos por RUT
     Optional<Cliente> findByRut(Long rut);
 
-    
+    Optional<Cliente> findByUsuario(String usuario);
+
     /* @EntityGraph(type = EntityGraphType.LOAD, attributePaths = {"roles"})
     Optional<Cliente> findByUsuario(String usuario);
 

@@ -6,7 +6,8 @@
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body id="contenido">
-<div class="contenedor">
+<div sec:authorize="hasRole('cliente')" class="contenedor"></div>
+  <div class="contenedor">
   <h1>Resultado</h1>
 
   <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>

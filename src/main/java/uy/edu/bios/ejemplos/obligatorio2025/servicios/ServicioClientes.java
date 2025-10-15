@@ -3,7 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Primary;
+
 import org.springframework.stereotype.Service;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
@@ -88,5 +88,11 @@ public void eliminar(Long rut) throws ExcepcionBIOSWork {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'bajaLogica'");
     }
-    
+   
+    @Override
+public Cliente obtenerPorUsuario(String usuario) {
+    return repositorioClientes.findByUsuario(usuario).orElse(null);
+}
+
+
 }

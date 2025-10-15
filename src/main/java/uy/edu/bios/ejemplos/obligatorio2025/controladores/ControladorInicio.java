@@ -6,39 +6,48 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
+import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioOfertas;
 
 @Controller
 @RequestMapping("/")
 public class ControladorInicio {
 
-    // 🔑 CLAVE: Inyectar el servicio para obtener la lista de ofertas
     @Autowired
     private IServicioOfertas servicioOfertas; 
+    
+    @Autowired 
+    private IServicioAreas servicioAreas; 
 
     @GetMapping
-    public String mostrarInicio(Model model) {
+    public String mostrarInicio(@RequestParam(required = false) String nombre, Model model) {
         
-        try {
+        List<Oferta> ofertasDisponibles;
+        
+        
+        if (nombre != null && !nombre.isEmpty() && !nombre.equals("0")) { 
             
-            List<Oferta> ofertasDisponibles = servicioOfertas.Listar();
             
+            ofertasDisponibles = servicioOfertas.ListarPorArea(nombre); 
             
-            model.addAttribute("ofertas", ofertasDisponibles);
-            
+        } else {
            
-            return "inicio/index"; 
-            
-        } catch (Exception e) {
-            
-            model.addAttribute("mensaje", "Error al cargar las ofertas: " + e.getMessage());
-            model.addAttribute("ofertas", new java.util.ArrayList<Oferta>());
-              return "inicio/index";
+            ofertasDisponibles = servicioOfertas.Listar();
         }
+
+        
+        model.addAttribute("ofertas", ofertasDisponibles);
+        
+        
+        model.addAttribute("areasDisponibles", servicioAreas.listar()); 
+        
+        
+        model.addAttribute("areaSeleccionada", nombre != null ? nombre : "0"); 
+        
+     
+        return "inicio/index";
     }
-
 }
-
-

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-import org.hibernate.validator.constraints.URL;
+
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
