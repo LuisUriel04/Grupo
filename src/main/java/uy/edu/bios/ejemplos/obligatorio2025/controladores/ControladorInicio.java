@@ -25,23 +25,17 @@ public class ControladorInicio {
     @GetMapping
     public String mostrarInicio(@RequestParam(required = false) String nombre, Model model) {
         
-<<<<<<< HEAD
         List<Oferta> ofertasDisponibles;
         
         
         if (nombre != null && !nombre.isEmpty() && !nombre.equals("0")) { 
-=======
-        try {
-            
-            List<Oferta> ofertasDisponibles = servicioOfertas.buscar("");
->>>>>>> 03a910bcd582454fdc6c68f7e796591e5b602a68
             
             
-            ofertasDisponibles = servicioOfertas.ListarPorArea(nombre); 
+            ofertasDisponibles = servicioOfertas.listarPorArea(nombre); 
             
         } else {
            
-            ofertasDisponibles = servicioOfertas.Listar();
+            ofertasDisponibles = servicioOfertas.listar();
         }
 
         
@@ -57,3 +51,4 @@ public class ControladorInicio {
         return "inicio/index";
     }
 }
+

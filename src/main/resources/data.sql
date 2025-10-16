@@ -63,18 +63,19 @@ INSERT INTO usuarios_roles (usuario_nombre_usuario, rol_nombre_rol) VALUES
 
 
 -- 8. OFERTAS 
+-- 8. OFERTAS (solo la fecha, sin hora)
 INSERT INTO ofertas (id, fecha_pub, fecha_cierre, titulo, area_nombre, descripcion, vacantes, cliente_id) VALUES
-(1, '2025-09-29', '2025-10-29', 'Desarrollador Java', 'Tecnología y Sistemas', 'Desarrollo de aplicaciones Java', 3, 'bios'),    
-(2, '2025-09-30', '2025-10-30', 'Analista de RRHH', 'Recursos Humanos', 'Gestión de personal y selección', 2, 'cliente2'),  
-(3, '2025-09-29', '2025-11-01', 'Community Manager', 'Marketing y Comunicación', 'Manejo de redes sociales', 1, 'cliente3'),  
-(4, '2025-09-28', '2025-10-28', 'Contador Junior', 'Administración y Finanzas', 'Contabilidad y reportes financieros', 2, 'bios'),      
-(5, '2025-09-27', '2025-10-27', 'Coordinador Logístico', 'Logística y Operaciones', 'Supervisión de procesos logísticos', 1, 'cliente2');
--- 9. POSTULACIONES
+(1, CURRENT_DATE, '2025-12-29', 'Desarrollador Java', 'Tecnología y Sistemas', 'Desarrollo de aplicaciones Java', 3, 'bios'),    
+(2, CURRENT_DATE, '2025-12-30', 'Analista de RRHH', 'Recursos Humanos', 'Gestión de personal y selección', 2, 'cliente2'),  
+(3, CURRENT_DATE, '2025-12-01', 'Community Manager', 'Marketing y Comunicación', 'Manejo de redes sociales', 1, 'cliente3'),  
+(4, CURRENT_DATE, '2025-12-28', 'Contador Junior', 'Administración y Finanzas', 'Contabilidad y reportes financieros', 2, 'bios'),      
+(5, CURRENT_DATE, '2025-12-27', 'Coordinador Logístico', 'Logística y Operaciones', 'Supervisión de procesos logísticos', 1, 'cliente2');
+
+-- 9. POSTULACIONES (solo la fecha de postulación, sin hora)
 INSERT INTO fecha_postulacion (postulante_id, oferta_id, fecha_pos) VALUES
-('postu1', 1, '2025-09-29 10:30:00'),
-('ana', 1, '2025-09-29 11:45:00'),
-('juan', 2, '2025-09-30 09:15:00'),
-('jose', 3, '2025-09-29 14:20:00');+++
-
-
+('postu1', 1, CURRENT_TIMESTAMP);
+/* --('ana', 1, CURRENT_TIMESTAMP),
+('juan', 2, CURRENT_TIMESTAMP),
+('jose', 3, CURRENT_TIMESTAMP);
+ */
 SET FOREIGN_KEY_CHECKS = 1;

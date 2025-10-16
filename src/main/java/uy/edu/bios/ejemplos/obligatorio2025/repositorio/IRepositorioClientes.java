@@ -1,15 +1,15 @@
 package uy.edu.bios.ejemplos.obligatorio2025.repositorio;
 
-import java.util.List;
+
 import java.util.Optional;
 
-import org.springframework.data.jpa.repository.EntityGraph;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor; // Importación correcta
-import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType;
+
 
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
-import uy.edu.bios.ejemplos.obligatorio2025.modelo.Usuario;
+
 
 
 public interface IRepositorioClientes extends JpaRepository<Cliente, String>, JpaSpecificationExecutor<Cliente> {
