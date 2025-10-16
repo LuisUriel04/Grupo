@@ -51,7 +51,31 @@ public class ControladorOfertas {
         return "ofertas/formAgregar";
     }
 
+// En ControladorOfertas.java
 
+@GetMapping("/detalle/{id}")
+public String verDetalle(@PathVariable("id") Integer id, Model model) {
+    try {
+        
+        Oferta oferta = servicioOfertas.obtener(id);
+
+        if (oferta == null) {
+            
+            return "redirect:/ofertas"; 
+        }
+
+        
+        model.addAttribute("oferta", oferta);
+
+       
+        return "ofertas/detalle"; 
+        
+    } catch (Exception e) {
+       
+        model.addAttribute("error", "Error al cargar el detalle de la oferta.");
+        return "redirect:/ofertas";
+    }
+}
 
 
 
@@ -188,24 +212,7 @@ public String listarOfertas(@RequestParam(required = false) String nombre, Model
     }
 }
 
-// NUEVO: LISTAR OFERTAS VIGENTES POR POSTULANTE
-// ----------------------------------------------------------
-/* @GetMapping("/vigentes")
-public String mostrarVigentes(@RequestParam(required = false) String usuario,
-                              @RequestParam(required = false) String soloNoPostuladas,
-                              Model model) {
-    try {
-        boolean filtroSoloNoPostuladas = "true".equalsIgnoreCase(soloNoPostuladas);
-        List<Oferta> ofertas = servicioOfertas.listarVigentesPorPostulante(usuario, filtroSoloNoPostuladas);
 
-        model.addAttribute("ofertas", ofertas);
-        model.addAttribute("usuario", usuario);
-        model.addAttribute("soloNoPostuladas", filtroSoloNoPostuladas);
-    } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-    }
-    return "ofertas/vigentes";
-} */
 
 // NUEVO: LISTAR OFERTAS VIGENTES POR POSTULANTE
 // ----------------------------------------------------------
@@ -238,21 +245,7 @@ public String mostrarVigentes(@RequestParam(required = false) String soloNoPostu
     return "ofertas/vigentes"; 
 }
 
-// NUEVO: LISTAR POSTULANTES DE UNA OFERTA
-// ----------------------------------------------------------
-/* @GetMapping("/postulantes/{idOferta}")
-public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
-    try {
-        List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta);
-        model.addAttribute("postulaciones", postulaciones);
-    } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-    }
-    return "ofertas/listaPostulantesOferta";
-} */
 
-// NUEVO: LISTAR POSTULANTES DE UNA OFERTA
-// ----------------------------------------------------------
 @GetMapping("/postulantes/{idOferta}")
 public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
     try {
@@ -264,7 +257,7 @@ public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
     } catch (ExcepcionBIOSWork e) {
         model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
     }
-    return "ofertas/listaPostulantesOferta"; // 👈 La plantilla que debe existir
+    return "ofertas/listaPostulantesOferta";
 }
 
 

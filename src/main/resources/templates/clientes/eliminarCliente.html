@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" 
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+<head>
+    <title>BIOS WORK - Eliminar Cliente</title>
+</head>
+<body id="contenido">
+    
+    <h1 class="titulo-rojo">⚠️ Confirmar Eliminación de Cliente</h1>
+
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+    <div th:if="${cliente != null}" class="contenedor-confirmacion">
+        
+        <p class="texto-centro">
+            ¿Estás seguro de que deseas **eliminar** permanentemente al cliente:
+            <br>
+            <strong style="font-size: 1.2em;" th:text="${cliente.nombre}">Nombre del Cliente</strong> (RUT <span th:text="${cliente.rut}">RUT del cliente</span>)?
+        </p>
+        
+        <p class="texto-rojo texto-centro">
+            **Esta acción es irreversible.**
+        </p>
+
+        <form th:object="${cliente}" method="post" th:action="@{/clientes/eliminar}" class="formulario-confirmacion texto-centro" style="margin-top: 30px;">
+            
+            <input type="hidden" name="rut" th:value="*{rut}" /> 
+            
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            
+            <button type="submit" class="btn btn-peligro btn-grande">
+                Confirmar y Eliminar
+            </button>
+            
+            <a th:href="@{/clientes}" class="btn btn-primario btn-pequeno" style="margin-left: 15px;">
+                Cancelar
+            </a>
+            
+        </form>
+        
+    </div>
+    
+    <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div>
+</body>
+</html>

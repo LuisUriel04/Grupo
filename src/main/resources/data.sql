@@ -2,7 +2,6 @@ SET FOREIGN_KEY_CHECKS = 0;
 
 
 
-
 -- 1. AREAS
 INSERT INTO areas (nombre) VALUES
 ('Tecnología y Sistemas'),
@@ -73,9 +72,10 @@ INSERT INTO ofertas (id, fecha_pub, fecha_cierre, titulo, area_nombre, descripci
 
 -- 9. POSTULACIONES (solo la fecha de postulación, sin hora)
 INSERT INTO fecha_postulacion (postulante_id, oferta_id, fecha_pos) VALUES
-('postu1', 1, CURRENT_TIMESTAMP);
-/* --('ana', 1, CURRENT_TIMESTAMP),
+('postu1', 1, CURRENT_TIMESTAMP),
+('ana', 1, CURRENT_TIMESTAMP),
 ('juan', 2, CURRENT_TIMESTAMP),
 ('jose', 3, CURRENT_TIMESTAMP);
- */
+
 SET FOREIGN_KEY_CHECKS = 1;
+

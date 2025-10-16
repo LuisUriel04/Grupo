@@ -23,7 +23,15 @@ public interface IServicioMiPostulacion {
     void postular(String ci) throws ExcepcionBIOSWork;
 
     List<Oferta> getPostulacionesSeleccionadas();
+
+    List<Oferta> getOfertasPostuladas(String usuario);
+
+   
+
+
 }
+
+
 
 
 

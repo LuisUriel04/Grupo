@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,11 +32,31 @@ public class ServicioMiPostulacion implements IServicioMiPostulacion {
     @Autowired
     private IRepositorioLineasPostulacion repositorioLineaPostulacion;
 
-    private List<Oferta> postulacionesSeleccionadas; // "carrito" de postulaciones
+   // private List<Oferta> postulacionesSeleccionadas; 
+   private List<Oferta> postulacionesSeleccionadas = new ArrayList<>();
 
+   
+
+
+  @Override
+public List<Oferta> getOfertasPostuladas(String nombreUsuario) {
+   
+    Postulante postulante = repositorioPostulantes.findById(nombreUsuario)
+
+        .orElseThrow(() -> new RuntimeException("Postulante no encontrado con ID: " + nombreUsuario)); 
+
+    List<Postulacion> postulaciones = repositorioLineaPostulacion.findByPostulante(postulante); 
+    
+  
+    return postulaciones.stream()
+                .map(Postulacion::getOferta)
+                .collect(Collectors.toList());
+}
+   
+   
     public ServicioMiPostulacion() {
         postulacionesSeleccionadas = new ArrayList<>();
-    }
+    } 
 
     @Override
     public Postulacion getPostulacion() {
@@ -53,9 +74,10 @@ public class ServicioMiPostulacion implements IServicioMiPostulacion {
             if (postulacionesSeleccionadas.size() >= 3) return; // máximo 3
 
             postulacionesSeleccionadas.add(oferta);
-        });
-    }
+        }); 
+     } 
 
+    
     @Override
     public void quitarUnaOferta(Integer id) {
         postulacionesSeleccionadas.removeIf(oferta -> oferta.getId().equals(id));
@@ -103,13 +125,16 @@ public class ServicioMiPostulacion implements IServicioMiPostulacion {
             repositorioLineaPostulacion.save(postulacion);
         }
 
-        vaciarOferta(); // limpiar "carrito"
+        vaciarOferta(); 
     }
 
-    @Override
+     @Override
     public List<Oferta> getPostulacionesSeleccionadas() {
         return postulacionesSeleccionadas;
-    }
+    } 
+
+
+
 }
 
 

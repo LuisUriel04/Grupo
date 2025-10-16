@@ -40,7 +40,7 @@ public class ConfiguaracionSeguridad {
 
 
 
-    /*  @Bean
+      @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(autorize -> autorize
@@ -52,11 +52,14 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/mioferta/anadirOferta").authenticated() 
                 .requestMatchers("/clientes/agregar", "/clientes/modificar", "/clientes/eliminar").hasAnyAuthority("gerente")
                 .requestMatchers("/clientes/**").hasAnyAuthority("consultor", "gerente")
+                .requestMatchers("/ofertas/vigentes").hasAnyAuthority("consultor", "gerente")
+                .requestMatchers("/ofertas/postulantes").hasAnyAuthority("consultor", "gerente")
                 .requestMatchers("/consultor/**").hasAnyAuthority("gerente","consultor")
-                .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
-                .requestMatchers("/ofertas/**").hasAnyAuthority("cliente")
+               // .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
+                //.requestMatchers("/ofertas/**").hasAnyAuthority("cliente")
                 .requestMatchers("/mioferta/realizar").hasAnyAuthority("postulante")
-                .requestMatchers("/mioferta/**").access(new WebExpressionAuthorizationManager("isAnonymous() or hasAuthority('postulante')"))
+               .requestMatchers("/mioferta").hasAnyAuthority("postulante")
+                // .requestMatchers("/mioferta/**").access(new WebExpressionAuthorizationManager("isAnonymous() or hasAuthority('postulante')"))
                 //.requestMatchers("/micuenta/agregarPostulante").anonymous()
                // .requestMatchers("/micuenta/**").hasAnyAuthority("cliente")
                 .requestMatchers("/error").permitAll()
@@ -99,6 +102,6 @@ public class ConfiguaracionSeguridad {
             );
 
         return http.build();
-    }  */
+    }  
 ////////////////////////////////VERSION NUEVA -------------<<<
 } 

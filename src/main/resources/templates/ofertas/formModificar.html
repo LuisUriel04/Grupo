@@ -10,7 +10,7 @@
 
   <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <div th:replace="~{fragmentos/formulario-oferta('Guardar cambios')}"></div>
+  <div th:replace="~{fragmentos/formulario-oferta :: formulario-oferta(textoBoton='Guardar cambios')}"></div> 
 
 </body>
 </html>

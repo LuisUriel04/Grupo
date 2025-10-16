@@ -153,16 +153,16 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
         }
     }
 
-    // ELIMINAR CLIENTE  @RequestParam("rut")
-    @GetMapping("/eliminar")
+    
+     @GetMapping("/eliminar")
     public String eliminarCliente( Long rut, Model model) {
         try {
             servicioClientes.eliminar(rut);
         } catch (ExcepcionBIOSWork e) {
             model.addAttribute("mensaje", "Error al eliminar cliente: " + e.getMessage());
         }
-        return "redirect:/clientes";
-    }
+        return "redirect:/detalleCliente";
+    } 
 
 @PostMapping("/eliminar")
     public String procesarEliminar(Long rut , Model model, RedirectAttributes attributes) {
@@ -177,14 +177,12 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
            
             model.addAttribute("mensaje", "¡ERROR!!!! " + e.getMessage());
 
-            return "clientes/eliminar";
+            return "clientes/eliminarCliente";
         }
 
   }
 
 }
-
-
 
 
 

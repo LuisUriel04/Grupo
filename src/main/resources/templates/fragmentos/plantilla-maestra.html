@@ -23,59 +23,52 @@
     <nav class="navegacion-principal">
         <div class="menu-container">
 
-            <!-- MENÚ IZQUIERDO -->
+            
             <ul class="menu-izquierda">
-                <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/}">Inicio</a></li>
 
-                <!-- Solo gerente o consultor -->
-                <li sec:authorize="hasAnyAuthority('gerente','consultor')">
-                    <a href="#">Mantenimiento</a>
-                    <ul>
-                        <li><a th:href="@{/clientes}">Clientes</a></li>
-                        <li><a th:href="@{/consultores}">Consultores</a></li>
-                        <li><a th:href="@{/areas}">Áreas</a></li>
-                      <li><a class="nav-link" th:href="@{/ofertas/postulantes/1}">Ver Postulantes</a></li>
-                      <li><a class="nav-link" th:href="@{/ofertas/vigentes}">Ofertas Vigentes</a></li>
+    <li sec:authorize="hasAnyAuthority('gerente','consultor')">
+        <a href="#">Mantenimiento</a>
+        <ul>
+            <li><a th:href="@{/clientes}">Clientes</a></li>
+            <li><a th:href="@{/consultores}">Consultores</a></li>
+            <li><a th:href="@{/areas}">Áreas</a></li>
+            <li><a class="nav-link" th:href="@{/ofertas/postulantes}">Ver Postulantes</a></li> 
+            <li><a class="nav-link" th:href="@{/ofertas/vigentes}">Ofertas Vigentes</a></li>
+        </ul>
+    </li>
 
-                    </ul>
-                </li>
+    <li sec:authorize="hasAuthority('cliente')">
+        <a th:href="@{/ofertas}">Ofertas</a>
+    </li>
+</ul>
 
-                <!-- Solo clientes -->
-                <li sec:authorize="hasAuthority('cliente')">
-                    <a th:href="@{/ofertas}">Ofertas</a>
-                </li>
-            </ul>
+<ul class="menu-derecha">
+    
+    <li sec:authorize="hasAuthority('postulante')"> 
+        <a th:href="@{/mioferta}">Mi Oferta</a>
+    </li>
 
-            <!-- MENÚ DERECHO -->
-            <ul class="menu-derecha">
-                <!-- Mi Oferta (visible solo para usuarios autenticados) -->
-                <li sec:authorize="isAuthenticated()">
-                    <a th:href="@{/mioferta}">Mi Oferta</a>
-                </li>
+    <li sec:authorize="isAnonymous()">
+        <a th:href="@{/postulantes/agregar}">Registro Postulante</a>
+    </li>
 
-                <!-- Registro Postulante (visible siempre) -->
-                <li>
-                    <a th:href="@{/postulantes/agregar}">Registro Postulante</a>
-                </li>
+    <li sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Ingresar</a>
+    </li>
 
-                <!-- Ingresar (solo anónimo) -->
-                <li sec:authorize="isAnonymous()">
-                    <a th:href="@{/login}">Ingresar</a>
-                </li>
-
-                <!-- Usuario autenticado -->
-                <li sec:authorize="isAuthenticated()">
-                    <a href="#">
-                        👤 <span sec:authentication="name"></span>
-                    </a>
-                    <ul>
-                        <li sec:authorize="hasAuthority('postulante')">
-                            <a th:href="@{/postulantes/perfil}">Mi Cuenta</a>
-                        </li>
-                        <li><a th:href="@{/logout}">Salir</a></li>
-                    </ul>
-                </li>
-            </ul>
+    <li sec:authorize="isAuthenticated()">
+        <a href="#">
+            👤 <span sec:authentication="name"></span>
+        </a>
+        <ul>
+            <li sec:authorize="hasAuthority('postulante')">
+                <a th:href="@{/postulantes/perfil}">Mi Cuenta</a>
+            </li>
+            <li><a th:href="@{/logout}">Salir</a></li>
+        </ul>
+    </li>
+</ul>
 
         </div>
     </nav>

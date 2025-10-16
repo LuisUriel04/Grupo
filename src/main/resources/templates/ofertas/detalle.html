@@ -1,31 +1,43 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
     <meta charset="UTF-8">
     <title th:text="'Detalle de ' + ${oferta.titulo}">Detalle de oferta</title>
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
 </head>
-<body class="container mt-4">
-    <h2 th:text="${oferta.titulo}">Título de la oferta</h2>
+<body class="container mt-4"> 
+    <h2 th:text="${oferta.titulo}" class="mb-4">Título de la oferta</h2>
 
-    <div class="card mt-3">
-        <div class="card-body">
-            <p><strong>Área:</strong> <span th:text="${oferta.area.nombre}"></span></p>
-            <p><strong>Descripción:</strong></p>
-            <p th:text="${oferta.descripcion}"></p>
-            <p><strong>Vacantes:</strong> <span th:text="${oferta.vacantes}"></span></p>
-            <p><strong>Fecha de cierre:</strong> 
-               <span th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}"></span></p>
+    <div class="card p-4 shadow-sm"> 
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Área:</strong> <span th:text="${oferta.area.nombre}"></span></p>
+                <p><strong>Vacantes:</strong> <span th:text="${oferta.vacantes}"></span></p>
+                <p><strong>Fecha de Cierre:</strong> 
+                   <span th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}"></span>
+                </p>
+            </div>
+            
+            <div class="col-md-6 border-start ps-4">
+                 <h4>Descripción:</h4>
+                 <p th:text="${oferta.descripcion}" style="white-space: pre-wrap;"></p>
+            </div>
         </div>
     </div>
-
+    
     <div class="mt-4">
-        <form th:action="@{'/mioferta/anadirOferta'}" method="post" class="d-inline">
-            <input type="hidden" name="id" th:value="${oferta.id}">
-            <button type="submit" class="btn btn-success">Postularme</button>
-        </form>
-
-        <a href="/ofertas/listaOfertasPostulante" class="btn btn-secondary">Volver al listado</a>
+        <a th:href="@{/ofertas}" class="btn btn-secondary">Volver a la lista</a>
+        
+        <span sec:authorize="hasAuthority('cliente')">
+            <a th:href="@{'/ofertas/modificar/' + ${oferta.id}}" class="btn btn-warning">Modificar</a>
+        </span>
+        
+        <span sec:authorize="hasAuthority('postulante')">
+            <a th:href="@{'/postulaciones/postular/' + ${oferta.id}}" class="btn btn-success">Postularme</a>
+        </span>
     </div>
+    
 </body>
 </html>
