@@ -57,6 +57,11 @@ public class ControladorPostulante {
     @Autowired
 private PasswordEncoder passwordEncoder;
 
+
+
+
+
+
 @GetMapping("/agregar")
 public String mostrarFormulario(Model model) {
     model.addAttribute("postulante", new Postulante(null, null, null, null, null, null, false));
@@ -65,12 +70,12 @@ public String mostrarFormulario(Model model) {
     String[] archivos = carpetaDestino.list();
     model.addAttribute("archivos", archivos);
     return "postulantes/agregarPostulante";
-}
+}  // @RequestParam(value = "archivo", required = false)
 @PostMapping("/agregar")
 public String procesarRegistro(
         @ModelAttribute @Valid Postulante postulante,
         BindingResult result,
-        @RequestParam(value = "archivo", required = false) MultipartFile archivo,
+        MultipartFile archivo,
         Model model,
         RedirectAttributes attributes) {
 

@@ -33,13 +33,14 @@
             <li><a th:href="@{/clientes}">Clientes</a></li>
             <li><a th:href="@{/consultores}">Consultores</a></li>
             <li><a th:href="@{/areas}">Áreas</a></li>
-            <li><a class="nav-link" th:href="@{/ofertas/postulantes}">Ver Postulantes</a></li> 
-            <li><a class="nav-link" th:href="@{/ofertas/vigentes}">Ofertas Vigentes</a></li>
+            
+            
         </ul>
     </li>
 
     <li sec:authorize="hasAuthority('cliente')">
         <a th:href="@{/ofertas}">Ofertas</a>
+   
     </li>
 </ul>
 

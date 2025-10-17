@@ -1,5 +1,7 @@
 package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -7,7 +9,7 @@ import org.springframework.stereotype.Service;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionNoExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionYaExiste;
-
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Rol;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Usuario;
@@ -90,6 +92,10 @@ public void modificar(Postulante postulante) throws ExcepcionBIOSWork {
        
         repositorioPostulantes.delete(postulanteAEliminar);
     }
+
+
+
+
 }
        
        

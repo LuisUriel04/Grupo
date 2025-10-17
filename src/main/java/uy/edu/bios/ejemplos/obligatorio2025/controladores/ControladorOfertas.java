@@ -4,6 +4,7 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import jakarta.validation.Valid; // Nota: Usamos jakarta.validation.Valid (o javax.validation.Valid)
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioClientes;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioOfertas;
@@ -245,8 +247,8 @@ public String mostrarVigentes(@RequestParam(required = false) String soloNoPostu
     return "ofertas/vigentes"; 
 }
 
-
-@GetMapping("/postulantes/{idOferta}")
+ 
+ @GetMapping("/postulantes/{idOferta}") 
 public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
     try {
         // Esto asume que servicioOfertas.listarPostulacionesPorOferta devuelve una List<Postulacion>
@@ -258,7 +260,6 @@ public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
         model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
     }
     return "ofertas/listaPostulantesOferta";
-}
-
+} 
 
 }

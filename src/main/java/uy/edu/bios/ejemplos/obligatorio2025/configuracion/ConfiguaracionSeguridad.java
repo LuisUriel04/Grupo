@@ -55,7 +55,9 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/ofertas/vigentes").hasAnyAuthority("consultor", "gerente")
                 .requestMatchers("/ofertas/postulantes").hasAnyAuthority("consultor", "gerente")
                 .requestMatchers("/consultor/**").hasAnyAuthority("gerente","consultor")
-               // .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
+               .requestMatchers("/mioferta/**").hasAnyAuthority("cliente")
+               
+                // .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
                 //.requestMatchers("/ofertas/**").hasAnyAuthority("cliente")
                 .requestMatchers("/mioferta/realizar").hasAnyAuthority("postulante")
                .requestMatchers("/mioferta").hasAnyAuthority("postulante")
