@@ -30,7 +30,11 @@ public class ControladorMiPostulacion {
         return "mi-oferta/index";
     }
    
-@PostMapping("/anadirOferta") 
+
+          
+
+
+    @PostMapping("/anadirOferta") 
 public String agregarOferta(Integer id) {
     servicioMiOferta.anadirUnaOferta(id);
     return "redirect:/mioferta";
@@ -59,19 +63,19 @@ public String realizar(Principal principal, Model model, RedirectAttributes attr
         servicioMiOferta.postular(principal.getName());
         attributes.addFlashAttribute("mensaje", "Tu postulación fue realizada con éxito.");
 
-        // CAMBIO CLAVE: Redirige a la página principal, que es segura.
-        return "redirect:/";
-    } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
         
-        // Si hay error, vuelve al carrito, asegurando que el modelo tenga la lista
-        model.addAttribute("ofertasSeleccionadas", servicioMiOferta.getPostulacionesSeleccionadas()); 
+                      return "redirect:/";
+    } catch (ExcepcionBIOSWork e) {
+                 model.addAttribute("mensaje", "¡!ERROR!!!! " + e.getMessage());
+        
+       
+      //  model.addAttribute("ofertasSeleccionadas", servicioMiOferta.getPostulacionesSeleccionadas()); 
         return "mi-oferta/index";
     }
 }
     
     
-    
+    // VERRRRRRRRRRR
     @GetMapping("/postuladas")
     public String mostrarOfertasPostuladas(Model model) {
        

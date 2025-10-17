@@ -9,7 +9,10 @@ import java.security.Principal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -20,6 +23,8 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.ui.Model;
@@ -212,38 +217,49 @@ public String procesarModificacion(
         
         return "postulantes/index";
     }
+   
+    }
+  
+    @GetMapping("/eliminar")
+public String mostrarEliminarCuenta() {
+    return "postulantes/eliminarPostulante"; // la vista HTML para confirmar eliminación
 }
 
-
-
-
-
-
-
-@GetMapping("/eliminar")
-public String mostrarConfirmacionEliminacion() {
-    
-    return "postulantes/confirmarEliminacion"; 
-}
-
-
-@PostMapping("/eliminar/confirmar")
-public String eliminarCuenta(RedirectAttributes attributes) {
-    
-    String usuarioAutenticado = "usuario_logueado"; 
-    
+@PostMapping("/eliminar")
+public String procesarEliminarCuenta(HttpServletRequest request, Model model, RedirectAttributes attributes) {
     try {
-        
-        servicioPostulantes.eliminar(usuarioAutenticado); 
-        
-        attributes.addFlashAttribute("mensaje", "Tu cuenta ha sido eliminada exitosamente.");
-        
-        // Cierra la sesión y redirige a la página principal o de login
-        return "redirect:/login?logout"; 
-    } catch (Exception e) {
-        attributes.addFlashAttribute("error", "Error al eliminar la cuenta: " + e.getMessage());
-        return "redirect:/postulantes/perfil"; 
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || authentication instanceof AnonymousAuthenticationToken) {
+            throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder eliminarla.");
+        }
+
+        // Llamamos al servicio para eliminar al postulante por su nombre de usuario
+        servicioPostulantes.eliminar(authentication.getName());
+
+        // Cerramos sesión
+        new SecurityContextLogoutHandler().logout(request, null, null);
+        SecurityContextHolder.getContext().setAuthentication(null);
+
+        attributes.addFlashAttribute("mensaje", "Cuenta eliminada con éxito.");
+        return "redirect:/"; // redirige al home
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+        return "postulantes/eliminarPostulante";
     }
 }
 
-}
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

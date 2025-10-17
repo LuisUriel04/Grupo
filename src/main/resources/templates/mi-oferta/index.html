@@ -1,62 +1,74 @@
 <!DOCTYPE html>
-<html lang="es" 
+<html lang="es"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Mi Oferta', ~{::body})}">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 
 <head>
-    <title>Mi Postulación</title>
+    <title>BIOS WORK - Mi Oferta</title>
 </head>
+
 <body th:remove="tag">
-    <h1 class="texto-centro">Mis Ofertas Seleccionadas para Postular</h1>
+    <div class="contenedor-centrado">
+        <h1 class="texto-centro">Mi Postulación</h1>
 
-    <div th:if="${mensaje}" 
-         th:class="${mensaje.contains('ERROR') ? 'mensaje-error' : 'mensaje-exito'}">
-        <p th:text="${mensaje}" class="texto-centro"></p>
-    </div>
+        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-    <div class="contenedor-ofertas">
-        
+        <!-- CLAVE 1: Usar la variable correcta del controlador: ofertasSeleccionadas -->
         <div th:if="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}">
-            
-            <div th:each="o : ${ofertasSeleccionadas}" class="oferta clearfix">
-                
-                <h2><span th:text="${o.titulo}">Título de la Oferta</span></h2>
-                <p>
-                    Área: <strong th:text="${o.area.nombre}">Área: [Nombre del Área]</strong>
-                </p>
-                <p th:text="${o.descripcion}">Descripción de la oferta laboral...</p>
-                <p>Vacantes: <strong th:text="${o.vacantes}"></strong></p>
-                <p>Cierre: <strong th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}"></strong></p>
+            <table class="listado">
+                <tr>
+                    <th>TÍTULO</th>
+                    <th>DESCRIPCIÓN</th>
+                    <th>ÁREA</th>
+                    <th>CIERRE</th>
+                    <th>ACCIÓN</th>
+                </tr>
 
-                <form th:action="@{/mioferta/quitarUnaOferta}" method="post">
-                    <input type="hidden" name="id" th:value="${o.id}" /> 
-                    <input type="submit" value="Quitar" class="btn btn-peligro" />
+                <!-- Iterar sobre la lista de ofertas -->
+                <tr th:each="o : ${ofertasSeleccionadas}">
+                    <td th:text="${o.titulo}" class="texto-centro"></td>
+                    <td th:text="${o.descripcion}"></td>
+                    <td th:text="${o.area.nombre}" class="texto-centro"></td>
+                    <td th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}" class="texto-centro"></td>
+                    <td>
+                        <!-- Formulario para quitar una oferta -->
+                        <form th:action="@{/mioferta/quitarUnaOferta}" method="post" class="en-linea">
+                            <input type="hidden" name="id" th:value="${o.id}" />
+                            <input type="submit" value="Quitar" class="btn btn-peligro btn-pequeno" />
+                        </form>
+                    </td>
+                </tr>
+            </table>
+
+            <p>Añadí más ofertas haciendo <a th:href="@{/}">clic aquí</a>.</p>
+
+            <div style="margin-top: 20px;">
+                <!-- Botón para vaciar la selección completa -->
+                <form th:action="@{/mioferta/vaciar}" method="post" class="en-linea">
+                    <input type="submit" value="Vaciar Selección" class="btn btn-alerta" />
                 </form>
-                
-            </div>
-        </div>
-        
-    </div>
-    
-    <div class="acciones-postulacion texto-centro" style="margin-top: 30px; clear: both;">
 
-        <div th:if="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}">
-            
-            <form th:action="@{/mioferta/postular}" method="post" style="display: inline-block; margin-right: 20px;">
-                <input type="submit" value="CONFIRMAR POSTULACIÓN" class="btn btn-exito btn-grande" />
-            </form>
-            
-            <form th:action="@{/mioferta/vaciar}" method="post" style="display: inline-block;">
-                <input type="submit" value="Vaciar Selección" class="btn btn-alerta btn-pequeno" />
-            </form>
-            
+                <!-- CLAVE 3: Botón para realizar la postulación -->
+                <form sec:authorize="hasAuthority('postulante')"
+                      th:action="@{/mioferta/postular}"
+                      method="post"
+                      class="en-linea"
+                      style="margin-left: 15px;">
+                    <input type="submit" value="Realizar Postulación" class="btn btn-exito btn-grande" />
+                </form>
+            </div>
+
+            <p sec:authorize="isAnonymous()" style="margin-top: 20px;">
+                Ingresá a <a th:href="@{/login}">tu cuenta</a> para realizar el pedido...
+            </p>
         </div>
-        
-        <div th:unless="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}" class="texto-centro">
-            <h2 style="color: #6c757d; margin-top: 40px;">No has seleccionado ninguna oferta.</h2>
-            <p>Visita la <a th:href="@{/}" class="btn btn-primario">página de inicio</a> para postularte.</p>
-        </div>
-        
+
+        <!-- CLAVE 4: Mensaje de lista vacía -->
+        <p th:unless="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}"
+           style="margin-top: 30px;">
+           Todavía no añadiste Ofertas. Hacé <a th:href="@{/}">clic aquí</a> para comenzar.
+        </p>
     </div>
 </body>
 </html>

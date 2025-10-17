@@ -103,5 +103,5 @@ public class ConfiguaracionSeguridad {
 
         return http.build();
     }  
-////////////////////////////////VERSION NUEVA -------------<<<
+//////////////////17/10/2025
 } 
