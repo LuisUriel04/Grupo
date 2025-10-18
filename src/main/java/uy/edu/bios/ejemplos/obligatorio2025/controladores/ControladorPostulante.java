@@ -58,19 +58,25 @@ public class ControladorPostulante {
 private PasswordEncoder passwordEncoder;
 
 
-
-
-
-
 @GetMapping("/agregar")
 public String mostrarFormulario(Model model) {
-    model.addAttribute("postulante", new Postulante(null, null, null, null, null, null, false));
+    
+    model.addAttribute("postulante", new Postulante()); 
+    
+   
     
     File carpetaDestino = new File("C:/ArchivosSubidos");
     String[] archivos = carpetaDestino.list();
     model.addAttribute("archivos", archivos);
     return "postulantes/agregarPostulante";
-}  // @RequestParam(value = "archivo", required = false)
+}
+
+
+
+
+
+
+
 @PostMapping("/agregar")
 public String procesarRegistro(
         @ModelAttribute @Valid Postulante postulante,
@@ -102,11 +108,17 @@ public String procesarRegistro(
             if (carpetaDestino.exists()) {
                 File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
                 archivo.transferTo(archivoDestino);
-                mensajeArchivo = " y archivo subido.";
+              
+              postulante.setTieneArchivo(true);
+                
+              mensajeArchivo = " y archivo subido.";
+           
             } else {
+              
                 mensajeArchivo = " (no se encontró la carpeta para guardar el archivo).";
             }
         } else {
+           
             mensajeArchivo = " (sin CV adjunto).";
         }
 

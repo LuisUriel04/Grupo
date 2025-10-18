@@ -89,11 +89,11 @@ private List<Postulacion> postulaciones = new ArrayList<>();
   
     }
     
-public boolean getTieneImagen() {
+public boolean getTieneArchivo() {
         return tieneArchivo;
     }
 
-    public void setTieneImagen(boolean tieneArchivo) {
+    public void setTieneArchivo(boolean tieneArchivo) {
         this.tieneArchivo = tieneArchivo;
     }
 

@@ -37,7 +37,7 @@ public interface IServicioOfertas {
     List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas)
             throws ExcepcionBIOSWork;
 
-
+//void postularseAOferta(Integer idOferta) throws ExcepcionBIOSWork;
 
 
 }

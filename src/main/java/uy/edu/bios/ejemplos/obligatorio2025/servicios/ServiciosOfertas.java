@@ -17,7 +17,7 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioLineasPostulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioOfertas;
-import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioPostulantes;
+
 
 
 @Service
@@ -139,4 +139,36 @@ public List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, 
             .collect(Collectors.toList());
 }
 
+
+/* @Override
+    @Transactional // ¡Fundamental para la consistencia de los datos!
+    public void postularseAOferta(Integer idOferta) throws ExcepcionBIOSWork {
+        
+        // 1. Busca la oferta por su ID. Si no la encuentra, lanza una excepción.
+        Oferta oferta = repositorioOfertas.findById(idOferta)
+                .orElseThrow(() -> new ExcepcionNoExiste("La oferta a la que intentas postularte no existe."));
+
+        // 2. Verifica que todavía queden vacantes.
+        if (oferta.getVacantes() <= 0) {
+            throw new ExcepcionBIOSWork("Lo sentimos, ya no quedan vacantes disponibles para esta oferta.");
+        }
+
+        // 3. Disminuye el contador de vacantes.
+        oferta.setVacantes(oferta.getVacantes() - 1);
+
+        // 4. Guarda la oferta con el número de vacantes actualizado.
+        repositorioOfertas.save(oferta);
+        
+        // ---
+        // NOTA IMPORTANTE: En este punto, también deberías registrar la postulación.
+        // Por ejemplo, creando una nueva instancia de 'Postulacion', asignándole
+        // el usuario que está logueado y la oferta actual, y guardándola con
+        // 'repositorioLineaPostulacion.save(nuevaPostulacion);'
+        // ---
+    } */
+    
+    // ... resto de tus métodos ...
 }
+
+
+

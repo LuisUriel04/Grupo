@@ -12,7 +12,7 @@ public interface IServicioMiPostulacion {
 
     Postulacion getPostulacion();
 
-    void anadirUnaOferta(Integer id);
+    void anadirUnaOferta(Integer id)throws ExcepcionBIOSWork;
 
     void quitarUnaOferta(Integer id);
 

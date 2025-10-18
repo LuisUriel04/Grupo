@@ -1,4 +1,14 @@
-SET FOREIGN_KEY_CHECKS = 0;
+
+
+
+
+CREATE PROCEDURE IF NOT EXISTS cargar_datos_iniciales()
+BEGIN
+    IF NOT EXISTS (
+        SELECT *
+        FROM logs
+    ) THEN
+
 
 
 
@@ -61,8 +71,8 @@ INSERT INTO usuarios_roles (usuario_nombre_usuario, rol_nombre_rol) VALUES
 ('cliente3', 'cliente'); 
 
 
+
 -- 8. OFERTAS 
--- 8. OFERTAS (solo la fecha, sin hora)
 INSERT INTO ofertas (id, fecha_pub, fecha_cierre, titulo, area_nombre, descripcion, vacantes, cliente_id) VALUES
 (1, CURRENT_DATE, '2025-12-29', 'Desarrollador Java', 'Tecnología y Sistemas', 'Desarrollo de aplicaciones Java', 3, 'bios'),    
 (2, CURRENT_DATE, '2025-12-30', 'Analista de RRHH', 'Recursos Humanos', 'Gestión de personal y selección', 2, 'cliente2'),  
@@ -70,12 +80,23 @@ INSERT INTO ofertas (id, fecha_pub, fecha_cierre, titulo, area_nombre, descripci
 (4, CURRENT_DATE, '2025-12-28', 'Contador Junior', 'Administración y Finanzas', 'Contabilidad y reportes financieros', 2, 'bios'),      
 (5, CURRENT_DATE, '2025-12-27', 'Coordinador Logístico', 'Logística y Operaciones', 'Supervisión de procesos logísticos', 1, 'cliente2');
 
--- 9. POSTULACIONES (solo la fecha de postulación, sin hora)
+-- 9. POSTULACIONES 
 INSERT INTO fecha_postulacion (postulante_id, oferta_id, fecha_pos) VALUES
-('postu1', 1, CURRENT_TIMESTAMP),
-('ana', 1, CURRENT_TIMESTAMP),
-('juan', 2, CURRENT_TIMESTAMP),
-('jose', 3, CURRENT_TIMESTAMP);
+('postu1', 1, CURRENT_TIMESTAMP);
+--('ana', 1, CURRENT_TIMESTAMP),
+--('juan', 2, CURRENT_TIMESTAMP),
+--('jose', 3, CURRENT_TIMESTAMP);
 
-SET FOREIGN_KEY_CHECKS = 1;
+
+
+        INSERT INTO logs(fecha_hora, mensaje)
+        VALUES (NOW(), 'Datos iniciales cargados.');
+    END IF;
+END^;
+
+CALL cargar_datos_iniciales()^;
+
+--SET FOREIGN_KEY_CHECKS = 0;
+
+--SET FOREIGN_KEY_CHECKS = 1;
 

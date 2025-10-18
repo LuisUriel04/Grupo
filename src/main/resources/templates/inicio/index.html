@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es" 
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Inicio', ~{::body})}">
@@ -9,6 +9,9 @@
 <body th:remove="tag">
     <h1 class="texto-centro">Ofertas Laborales</h1>
 
+    <div th:if="${error}" class="error texto-centro" style="margin-bottom: 20px;">
+        <p th:text="${error}" style="color: red; font-weight: bold;"></p>
+    </div>
     <p th:replace="~{fragmentos/parrafo-mensaje(clases = 'texto-centro')}"></p>
 
    <div class="contenedor-filtro" style="margin-bottom: 20px; text-align: center;">
@@ -57,4 +60,40 @@
         <p>En este momento no hay ofertas laborales disponibles.</p>
     </div>
 </body>
-</html>
+</html> 
+
+<!-- <!DOCTYPE html>
+<html lang="es" 
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Inicio', ~{::body})}">
+
+<head>
+    <title>Bios Work - Inicio</title>
+</head>
+<body th:remove="tag">
+    <h1 class="texto-centro">Ofertas Laborales</h1>
+
+    <p th:replace="~{fragmentos/parrafo-mensaje(clases = 'texto-centro')}"></p>
+
+    <div class="contenedor-filtro" style="margin-bottom: 20px; text-align: center;">
+        <form th:action="@{/}" method="get"> 
+            <label for="nombre">Filtrar por Área:</label>
+            <select id="nombre" name="nombre" onchange="this.form.submit()">
+                <option value="0" 
+                        th:selected="${areaSeleccionada == null or areaSeleccionada == '0'}">
+                    -- Mostrar Todas --
+                </option>
+                <option th:each="area : ${areasDisponibles}" 
+                        th:value="${area.nombre}" 
+                        th:text="${area.nombre}"
+                        th:selected="${areaSeleccionada != null and area.nombre == areaSeleccionada}">
+                    Nombre del Área
+                </option>
+            </select>
+        </form>
+    </div>
+
+    <div th:if="${ofertas != null and not #lists.isEmpty(ofertas)}" class="contenedor-ofertas">
+        <div th:each="o : ${ofertas}" class="oferta clearfix">
+            <h2
+ -->
