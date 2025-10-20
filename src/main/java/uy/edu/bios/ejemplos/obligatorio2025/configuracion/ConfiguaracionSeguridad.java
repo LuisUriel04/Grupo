@@ -16,7 +16,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.access.expression.WebExpressionAuthorizationManager;
+
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.logout.SimpleUrlLogoutSuccessHandler;
 import org.springframework.security.core.Authentication; 
@@ -52,11 +52,11 @@ public class ConfiguaracionSeguridad {
                 .requestMatchers("/mioferta/anadirOferta").authenticated() 
                 .requestMatchers("/clientes/agregar", "/clientes/modificar", "/clientes/eliminar").hasAnyAuthority("gerente")
                 .requestMatchers("/clientes/**").hasAnyAuthority("consultor", "gerente")
-                .requestMatchers("/ofertas/vigentes").hasAnyAuthority("consultor", "gerente")
+                .requestMatchers("/ofertas/vigentes").permitAll() 
                 .requestMatchers("/ofertas/postulantes").hasAnyAuthority("consultor", "gerente")
                 .requestMatchers("/consultor/**").hasAnyAuthority("gerente","consultor")
                .requestMatchers("/mioferta/**").hasAnyAuthority("postulante")
-               
+                
                 // .requestMatchers("/ofertas/agregar").hasAnyAuthority("cliente")
                 //.requestMatchers("/ofertas/**").hasAnyAuthority("cliente")
                 .requestMatchers("/mioferta/realizar").hasAnyAuthority("postulante")

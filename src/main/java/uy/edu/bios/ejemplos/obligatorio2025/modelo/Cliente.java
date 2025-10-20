@@ -48,7 +48,9 @@ public class Cliente extends Usuario {
       @Column(nullable = true, length = 50) 
     private String url;
 
-    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
+
+       
+    @OneToMany(mappedBy = "cliente")
     private List<Oferta> ofertas = new ArrayList<>();
 
     @ManyToOne

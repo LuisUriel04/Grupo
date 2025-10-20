@@ -3,15 +3,14 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 <head>
-  <title>Agregar Oferta</title>
+    <title>Agregar Oferta</title>
 </head>
 <body th:remove="tag">
-  <h1>Agregar Oferta</h1>
+    <h1>Agregar Oferta</h1>
 
-  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <!-- Requiere en el modelo: oferta (vacío) y areas (lista) -->
-  <div th:replace="~{fragmentos/formulario-oferta('Guardar')}"></div>
-
+    <div th:replace="~{fragmentos/formulario-oferta(textoBoton='Guardar')}"></div>
 </body>
-</html> 
+</html>
+

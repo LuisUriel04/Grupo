@@ -3,12 +3,14 @@ package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
+import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBajaLogica;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionNoExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionYaExiste;
+
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Rol;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioClientes;
@@ -70,25 +72,28 @@ public class ServicioClientes implements IServicioClientes {
 
         repositorioClientes.save(cliente);
     }
-
-
-  @Override
-public void eliminar(Long rut) throws ExcepcionBIOSWork {
-    Cliente clienteExistente = repositorioClientes.findByRut(rut).orElse(null);
+ 
+@Override
+public void eliminar(String usuario) throws ExcepcionBIOSWork {
+    Cliente clienteExistente = repositorioClientes.findById(usuario).orElse(null);
 
     if (clienteExistente == null) {
-        throw new ExcepcionNoExiste("El cliente con RUT " + rut + " no existe y no se puede eliminar.");
+        throw new ExcepcionNoExiste("El Cliente a eliminar no existe.");
     }
 
-    repositorioClientes.delete(clienteExistente);
+    try {
+        repositorioClientes.deleteById(usuario);
+    } catch (DataIntegrityViolationException e) {
+        throw new ExcepcionBajaLogica("El Cliente ya tiene ofertas publicadas.");
+    }
 }
 
-    @Override
-    public void bajaLogica(Long rut) throws ExcepcionBIOSWork {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'bajaLogica'");
-    }
-   
+ 
+
+
+
+
+    
     @Override
 public Cliente obtenerPorUsuario(String usuario) {
     return repositorioClientes.findByUsuario(usuario).orElse(null);

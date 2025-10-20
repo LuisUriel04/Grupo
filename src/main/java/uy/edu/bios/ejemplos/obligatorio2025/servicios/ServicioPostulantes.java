@@ -92,57 +92,38 @@ public void modificar(Postulante postulante) throws ExcepcionBIOSWork {
     repositorioPostulantes.save(postulante);
 }
        
-      /*  @Override
-    public void eliminar(String ci) throws ExcepcionBIOSWork {
-        
      
-        Postulante postulanteAEliminar = repositorioPostulantes.findById(ci)
-            .orElseThrow(() -> new ExcepcionBIOSWork("No se puede eliminar, el Postulante con CI " + ci + " no existe."));
-            
-       
-        repositorioPostulantes.delete(postulanteAEliminar);
-    }
-
- */
-// Archivo: ServicioPostulantes.java
 
 @Override
-@Transactional // La transacción asegura que TODO se revierta si algo falla.
+@Transactional 
 public void eliminar(String ci) throws ExcepcionBIOSWork {
     
-    // 1. Buscar al postulante (y validar su existencia)
+    
     Postulante postulanteAEliminar = repositorioPostulantes.findById(ci)
         .orElseThrow(() -> new ExcepcionBIOSWork("No se puede eliminar, el Postulante con CI " + ci + " no existe."));
     
-    // -------------------------------------------------------------------------
-    // PASO 2: REVERTIR LAS VACANTES DE TODAS SUS POSTULACIONES
-    // -------------------------------------------------------------------------
     
-    // Obtener todas las postulaciones del postulante
+    
+    
     List<Postulacion> postulaciones = repositorioLineaPostulacion.findByPostulante(postulanteAEliminar);
     
     for (Postulacion post : postulaciones) {
-        // Obtenemos la oferta asociada a la postulación
+       
         Oferta oferta = post.getOferta();
         
         if (oferta != null) {
-            // Revertir la vacante: la incrementamos en 1
+           
             oferta.setVacantes(oferta.getVacantes() + 1);
             
-            // Guardamos la OFERTA actualizada en la base de datos
+            
             repositorioOfertas.save(oferta); 
         }
     }
     
-    // -------------------------------------------------------------------------
-    // PASO 3: LIMPIEZA Y ELIMINACIÓN FINAL
-    // -------------------------------------------------------------------------
     
-    // Es buena práctica eliminar explícitamente las postulaciones
-    // (a menos que uses una eliminación en cascada muy estricta en JPA)
     repositorioLineaPostulacion.deleteAll(postulaciones);
     
-    // Finalmente, eliminar al postulante.
+    
     repositorioPostulantes.delete(postulanteAEliminar);
 }
 

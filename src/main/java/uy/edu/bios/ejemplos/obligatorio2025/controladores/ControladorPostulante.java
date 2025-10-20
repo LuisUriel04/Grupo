@@ -23,7 +23,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import jakarta.servlet.ServletException;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
@@ -71,12 +71,6 @@ public String mostrarFormulario(Model model) {
     return "postulantes/agregarPostulante";
 }
 
-
-
-
-
-
-
 @PostMapping("/agregar")
 public String procesarRegistro(
         @ModelAttribute @Valid Postulante postulante,
@@ -85,7 +79,7 @@ public String procesarRegistro(
         Model model,
         RedirectAttributes attributes) {
 
-    // Recargar archivos ya existentes (sin crear carpeta)
+    
     File carpetaDestino = new File("C:/ArchivosSubidos");
     String[] archivos = carpetaDestino.exists() ? carpetaDestino.list() : new String[0];
     model.addAttribute("archivos", archivos);
@@ -152,7 +146,7 @@ public String mostrarPerfil(Principal principal, Model model) {
       
         String ciUsuario = principal.getName();
         
-        // 2. Obtener el postulante
+       
         Postulante postulante = servicioPostulantes.obtener(ciUsuario);
 
         model.addAttribute("postulante", postulante);
@@ -160,7 +154,7 @@ public String mostrarPerfil(Principal principal, Model model) {
         
         model.addAttribute("contrasenaFalsa", postulante.getPassword());
 
-        return "postulantes/index"; // vista modificar y ver el postulantee
+        return "postulantes/index"; 
         
     } catch (ExcepcionBIOSWork e) {
         model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
@@ -176,7 +170,7 @@ public String procesarModificacion(
         Principal principal,
         @ModelAttribute @Valid Postulante postulanteModificado,
         BindingResult result,
-        @RequestParam("contrasenaFalsa") String contrasenaFalsa, // Valor encriptado original de la BD
+        @RequestParam("contrasenaFalsa") String contrasenaFalsa, 
         Model model,
         RedirectAttributes attributes) {
     
@@ -239,7 +233,7 @@ public String procesarModificacion(
   
     @GetMapping("/eliminar")
 public String mostrarEliminarCuenta() {
-    return "postulantes/eliminarPostulante"; // la vista HTML para confirmar eliminación
+    return "postulantes/eliminarPostulante"; 
 }
 
 @PostMapping("/eliminar")
@@ -251,10 +245,10 @@ public String procesarEliminarCuenta(HttpServletRequest request, Model model, Re
             throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder eliminarla.");
         }
 
-        // Llamamos al servicio para eliminar al postulante por su nombre de usuario
+        
         servicioPostulantes.eliminar(authentication.getName());
 
-        // Cerramos sesión
+        
         new SecurityContextLogoutHandler().logout(request, null, null);
         SecurityContextHolder.getContext().setAuthentication(null);
 
@@ -267,6 +261,12 @@ public String procesarEliminarCuenta(HttpServletRequest request, Model model, Re
 }
 
   }
+
+
+
+
+
+
   
   
   

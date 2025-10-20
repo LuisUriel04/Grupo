@@ -28,17 +28,18 @@ public class Oferta {
     @Column(nullable = false, length = 30)
     private String titulo;
    
-    @ManyToOne 
+    @ManyToOne
     @NotNull
-    @JoinColumn(name = "area_nombre", referencedColumnName = "nombre", nullable = false) 
-    private Area area;
+    @JoinColumn(name = "area_id", referencedColumnName = "id", nullable = false)
+     private Area area;
+    
    
     
     @NotBlank 
     @Size(max = 100)
     @Column(nullable = false, length = 100)
     private String descripcion;
-    
+    @NotNull
     @Min(value = 1, message = "El número de vacantes debe ser al menos 1.")
     private Integer vacantes;
     

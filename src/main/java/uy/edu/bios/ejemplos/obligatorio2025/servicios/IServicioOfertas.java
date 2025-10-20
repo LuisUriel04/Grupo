@@ -34,11 +34,15 @@ public interface IServicioOfertas {
     List<Postulacion> listarPostulacionesPorOferta(Integer idOferta) throws ExcepcionBIOSWork;
 
     // Listar ofertas vigentes por postulante (vista del postulante)
-    List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas)
-            throws ExcepcionBIOSWork;
+    /* List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas)
+            throws ExcepcionBIOSWork; */
 
 //void postularseAOferta(Integer idOferta) throws ExcepcionBIOSWork;
+List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, 
+                                          boolean mostrarSoloNoPostuladas, 
+                                          String nombreArea) throws ExcepcionBIOSWork;
 
 
+      
 }
 

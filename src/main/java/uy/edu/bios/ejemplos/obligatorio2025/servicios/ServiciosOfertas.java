@@ -27,23 +27,27 @@ public class ServiciosOfertas implements IServicioOfertas {
     @Autowired
     private IRepositorioOfertas repositorioOfertas;
 
+    
  @Autowired
     private IRepositorioLineasPostulacion repositorioLineaPostulacion;
     
     @Override
     public List<Oferta> listar() {
-        return repositorioOfertas.findAll();
-    }
+ 
+            LocalDate hoy = LocalDate.now();  return repositorioOfertas.findByFechaCierreGreaterThanEqual(hoy); 
+         }
 
     
     @Override
     public List<Oferta> buscar(String textoABuscar) {
+       
         return repositorioOfertas.findByTituloContainingIgnoreCase(textoABuscar);
     }
 
     
     @Override
     public Oferta obtener(Integer id) {
+       
         return repositorioOfertas.findById(id).orElse(null);
     }
 
@@ -55,7 +59,7 @@ public class ServiciosOfertas implements IServicioOfertas {
 public void agregar(Oferta oferta) throws ExcepcionBIOSWork {
    
    
-    if (oferta.getId() != null) { // verificamos si el id de ofer existe
+    if (oferta.getId() != null) { 
         Oferta ofertaExistente = repositorioOfertas.findById(oferta.getId()).orElse(null);
         
         if (ofertaExistente != null) {
@@ -72,14 +76,7 @@ public List<Oferta> listarPorArea(String nombre) {
     return repositorioOfertas.findByAreaNombre(nombre);
 }
 
-
-
-    
-
-   
-   
-  
-    @Override
+ @Override
     public void modificar(Oferta oferta) throws ExcepcionBIOSWork {
         if (!repositorioOfertas.existsById(oferta.getId())) {
             throw new ExcepcionNoExiste("La oferta a modificar no existe.");
@@ -114,61 +111,73 @@ public List<Postulacion> listarPostulacionesPorOferta(Integer idOferta) throws E
             .collect(Collectors.toList());
 }
 
-@Override
-public List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, boolean mostrarSoloNoPostuladas)
+
+
+
+@Override //18/10
+public List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante, 
+                                                boolean mostrarSoloNoPostuladas, 
+                                                String nombreArea)
         throws ExcepcionBIOSWork {
 
+    List<Oferta> ofertasBase;
     LocalDate hoy = LocalDate.now();
 
-    // Obtiene todas las ofertas vigentes
-    List<Oferta> vigentes = repositorioOfertas.findByFechaCierreGreaterThanEqual(hoy);
+    
+    
+    
+    if (!mostrarSoloNoPostuladas && nombreUsuarioPostulante != null && !nombreUsuarioPostulante.isBlank()) {
+        
+        
+        if (nombreArea != null && !nombreArea.equals("0")) {
+           
+            ofertasBase = repositorioOfertas.findByAreaNombre(nombreArea);
+        } else {
+           
+            ofertasBase = repositorioOfertas.findAll(); 
+        }
 
-    // Si no se pasa un nombre de usuario, se retornan todas las ofertas vigentes
-    if (nombreUsuarioPostulante == null || nombreUsuarioPostulante.isBlank()) {
-        return vigentes;
+    } else { 
+        
+        
+       
+        if (nombreArea != null && !nombreArea.equals("0")) {
+            ofertasBase = repositorioOfertas.findByFechaCierreGreaterThanEqualAndArea_Nombre(hoy, nombreArea);
+        } else {
+            ofertasBase = repositorioOfertas.findByFechaCierreGreaterThanEqual(hoy);
+        }
     }
 
-    // Filtra las ofertas basándose en si el postulante ya se ha postulado o no
-    return vigentes.stream()
+   
+    if (nombreUsuarioPostulante == null || nombreUsuarioPostulante.isBlank()) {
+        return ofertasBase;
+    }
+
+    
+    return ofertasBase.stream()
             .filter(oferta -> {
+                
                 boolean postulado = oferta.getPostulaciones().stream()
                         .anyMatch(p -> p.getPostulante() != null &&
                                        p.getPostulante().getUsuario().equals(nombreUsuarioPostulante));
+
+                // Retorna la oferta si cumple con el criterio de 'mostrarSoloNoPostuladas'
                 return mostrarSoloNoPostuladas ? !postulado : postulado;
             })
             .collect(Collectors.toList());
 }
 
 
-/* @Override
-    @Transactional // ¡Fundamental para la consistencia de los datos!
-    public void postularseAOferta(Integer idOferta) throws ExcepcionBIOSWork {
-        
-        // 1. Busca la oferta por su ID. Si no la encuentra, lanza una excepción.
-        Oferta oferta = repositorioOfertas.findById(idOferta)
-                .orElseThrow(() -> new ExcepcionNoExiste("La oferta a la que intentas postularte no existe."));
-
-        // 2. Verifica que todavía queden vacantes.
-        if (oferta.getVacantes() <= 0) {
-            throw new ExcepcionBIOSWork("Lo sentimos, ya no quedan vacantes disponibles para esta oferta.");
-        }
-
-        // 3. Disminuye el contador de vacantes.
-        oferta.setVacantes(oferta.getVacantes() - 1);
-
-        // 4. Guarda la oferta con el número de vacantes actualizado.
-        repositorioOfertas.save(oferta);
-        
-        // ---
-        // NOTA IMPORTANTE: En este punto, también deberías registrar la postulación.
-        // Por ejemplo, creando una nueva instancia de 'Postulacion', asignándole
-        // el usuario que está logueado y la oferta actual, y guardándola con
-        // 'repositorioLineaPostulacion.save(nuevaPostulacion);'
-        // ---
-    } */
-    
-    // ... resto de tus métodos ...
 }
+
+
+    
+
+   
+   
+  
+   
+
 
 
 

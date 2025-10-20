@@ -155,9 +155,9 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
 
     
      @GetMapping("/eliminar")
-    public String eliminarCliente( Long rut, Model model) {
+    public String eliminarCliente( String usuario, Model model) {
         try {
-            servicioClientes.eliminar(rut);
+            servicioClientes.eliminar(usuario);
         } catch (ExcepcionBIOSWork e) {
             model.addAttribute("mensaje", "Error al eliminar cliente: " + e.getMessage());
         }
@@ -165,24 +165,20 @@ public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model
     } 
 
 @PostMapping("/eliminar")
-    public String procesarEliminar(Long rut , Model model, RedirectAttributes attributes) {
-        try {
-            servicioClientes.eliminar(rut);
-
-            attributes.addFlashAttribute("mensaje", "Cliente eliminado con éxito.");
-
-            return "redirect:/clientes";
-       
-        } catch (ExcepcionBIOSWork e) {
-           
-            model.addAttribute("mensaje", "¡ERROR!!!! " + e.getMessage());
-
-            return "clientes/eliminarCliente";
-        }
-
-  }
-
+public String procesarEliminar(@RequestParam("usuario") String usuario,
+                               Model model,
+                               RedirectAttributes attributes) {
+    try {
+        servicioClientes.eliminar(usuario);
+        attributes.addFlashAttribute("mensaje", "Cliente eliminado con éxito.");
+        return "redirect:/clientes";
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR!!!! " + e.getMessage());
+        return "clientes/eliminarCliente";
+    }
 }
 
 
 
+
+}

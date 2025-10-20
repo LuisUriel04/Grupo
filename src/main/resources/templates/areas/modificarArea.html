@@ -5,11 +5,10 @@
   <title>Modificar Área</title>
 </head>
 <body th:remove="tag">
-  <h1>Modificar Área</h1>
+  <h1>Modificar Área Existente</h1> 
 
   <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
-  <div th:with="deshabilitarClave=${true}"
-       th:replace="~{fragmentos/formulario-area('Guardar cambios')}"></div>
+    <div th:replace="~{fragmentos/formulario-areas :: formulario-areas('Actualizar', @{/areas/modificar}, true)}"></div>
 </body>
 </html>

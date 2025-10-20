@@ -9,17 +9,20 @@
 <body th:remove="tag">
     <h1 class="texto-centro">Ofertas Vigentes</h1>
 
+    <div class="texto-centro" style="margin-bottom: 20px;">
+        <a th:href="@{/}" class="boton-principal">Volver a la Página Principal</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" class="mensaje-exito texto-centro"></p>
+    <p th:if="${error}" th:text="${error}" class="mensaje-error texto-centro"></p>
+
     <div class="contenedor-filtros texto-centro">
         <form th:action="@{/ofertas/vigentes}" method="get" class="form-filtros">
-            <input type="hidden" name="usuario" th:value="${usuario}" />
-
             <label>Filtrar por:</label>
-            <select name="soloNoPostuladas">
-                <option th:value="false" th:selected="${!soloNoPostuladas}">Postuladas</option>
-                <option th:value="true" th:selected="${soloNoPostuladas}">Sin postular</option>
+            <select name="soloNoPostuladas" onchange="this.form.submit()">
+                <option th:value="false" th:selected="${!(soloNoPostuladas ?: false)}">Postuladas</option>
+                <option th:value="true" th:selected="${soloNoPostuladas ?: false}">Sin postular</option>
             </select>
-
-            <button type="submit">Aplicar filtro</button>
+            <button type="submit" style="display: none;">Aplicar filtro</button>
         </form>
     </div>
 
@@ -34,17 +37,13 @@
             </p>
 
             <div class="acciones">
-                <a th:href="@{'/ofertas/' + ${o.id}}" class="boton">Ver Detalle</a>
-
-                <!-- Botones dinámicos según si el usuario está postulado -->
-                <form th:if="${!soloNoPostuladas}" th:action="@{/postulaciones/cancelar}" method="post" style="display:inline;">
+                <form th:if="${!soloNoPostuladas}" th:action="@{/mioferta/cancelar}" method="post" style="display:inline;">
                     <input type="hidden" name="idOferta" th:value="${o.id}" />
                     <button type="submit" class="boton-cancelar">Cancelar Postulación</button>
                 </form>
-
                 <form th:if="${soloNoPostuladas}" th:action="@{/postulaciones/postular}" method="post" style="display:inline;">
                     <input type="hidden" name="idOferta" th:value="${o.id}" />
-                    <button type="submit" class="boton-postular">Postularme</button>
+                  
                 </form>
             </div>
         </div>

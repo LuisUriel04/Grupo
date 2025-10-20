@@ -14,17 +14,22 @@ public interface IServicioMiPostulacion {
 
     void anadirUnaOferta(Integer id)throws ExcepcionBIOSWork;
 
+    
+
     void quitarUnaOferta(Integer id);
 
     void quitarOferta(Integer id);
-
+    
     void vaciarOferta();
 
     void postular(String ci) throws ExcepcionBIOSWork;
-
+    
     List<Oferta> getPostulacionesSeleccionadas();
 
     List<Oferta> getOfertasPostuladas(String usuario);
+   
+
+    void cancelarPostulacion(String nombreUsuario, Integer idOferta) throws ExcepcionBIOSWork;
 
    
 

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
@@ -8,20 +9,35 @@
   <h1>Áreas</h1>
 
   <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
-
-  <p><a th:href="@{/areas/agregar}" class="btn btn-exito">Agregar Área</a></p>
+  <p th:if="${mensaje}" th:text="${mensaje}" class="alerta"></p>
+  <p>
+    <a th:href="@{/areas/agregar}" class="btn btn-exito">Agregar Área</a>
+  </p>
 
   <table class="tabla">
-    <thead><tr><th>Nombre</th><th></th></tr></thead>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
     <tbody>
       <tr th:each="a : ${areas}">
-        <td th:text="${a.nombre}"></td>
-        <td>
-          <a th:href="@{/areas/{nombre}(nombre=${a.nombre})}" class="btn btn-primario">Ver</a>
-          <a th:href="@{/areas/modificar(nombre=${a.nombre})}" class="btn btn-alerta">Editar</a>
-          <a th:href="@{/areas/eliminar(nombre=${a.nombre})}" class="btn btn-peligro">Eliminar</a>
-        </td>
-      </tr>
+    <td th:text="${a.nombre}"></td>
+    <td>
+        <a th:href="@{/areas/{id}(id=${a.id})}" class="btn btn-primario">Ver</a>
+        <a th:href="@{/areas/modificar/{id}(id=${a.id})}" class="btn btn-alerta">Editar</a>
+
+        <!-- FORMULARIO POST PARA ELIMINAR -->
+        <form th:action="@{/areas/eliminar}" method="post" style="display:inline">
+            <input type="hidden" name="id" th:value="${a.id}" />
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit" class="btn btn-peligro">Eliminar</button>
+        </form>
+    </td>
+</tr>
+
+
       <tr th:if="${areas == null or #lists.isEmpty(areas)}">
         <td colspan="2">No hay áreas registradas.</td>
       </tr>

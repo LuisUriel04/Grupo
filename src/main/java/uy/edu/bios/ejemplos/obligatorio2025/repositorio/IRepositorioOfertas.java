@@ -14,13 +14,15 @@ List<Oferta> findByTituloContainingIgnoreCase(String titulo);
 
 List<Oferta> findByCliente(Cliente cliente);
 
-    // Listar todas las ofertas abiertas (fechaCierre >= hoy)
+    
     List<Oferta> findByFechaCierreGreaterThanEqual(LocalDate fecha);
 
     // Listar ofertas por área
     List<Oferta> findByAreaNombre(String nombreArea);
 
 List<Oferta> findByClienteUsuario(String usuario);
+
+List<Oferta> findByFechaCierreGreaterThanEqualAndArea_Nombre(LocalDate fecha, String nombreArea);// agregado 18/10
 
 
 }

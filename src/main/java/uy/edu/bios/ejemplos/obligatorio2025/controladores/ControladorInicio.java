@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+
 
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
@@ -23,20 +23,10 @@ public class ControladorInicio {
     private IServicioAreas servicioAreas; 
 
     @GetMapping
-    public String mostrarInicio(@RequestParam(required = false) String nombre, Model model) {
-        
-        List<Oferta> ofertasDisponibles;
+    public String mostrarInicio(Model model) {
         
         
-        if (nombre != null && !nombre.isEmpty() && !nombre.equals("0")) { 
-            
-            
-            ofertasDisponibles = servicioOfertas.listarPorArea(nombre); 
-            
-        } else {
-           
-            ofertasDisponibles = servicioOfertas.listar();
-        }
+        List<Oferta> ofertasDisponibles = servicioOfertas.listar();
 
         
         model.addAttribute("ofertas", ofertasDisponibles);
@@ -45,10 +35,6 @@ public class ControladorInicio {
         model.addAttribute("areasDisponibles", servicioAreas.listar()); 
         
         
-        model.addAttribute("areaSeleccionada", nombre != null ? nombre : "0"); 
-        
-     
         return "inicio/index";
     }
 }
-

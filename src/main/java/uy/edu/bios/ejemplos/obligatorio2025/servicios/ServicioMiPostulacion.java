@@ -1,14 +1,20 @@
 package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+
 import org.springframework.web.context.annotation.SessionScope;
+
 
 import jakarta.transaction.Transactional;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
@@ -33,7 +39,9 @@ public class ServicioMiPostulacion implements IServicioMiPostulacion {
     @Autowired
     private IRepositorioLineasPostulacion repositorioLineaPostulacion;
 
-   // private List<Oferta> postulacionesSeleccionadas; 
+   
+
+   
    private List<Oferta> postulacionesSeleccionadas = new ArrayList<>();
 
    
@@ -65,51 +73,38 @@ public List<Oferta> getOfertasPostuladas(String nombreUsuario) {
         return new Postulacion(null, postulacionesSeleccionadas.get(0), null);
     }
 
-    /* @Override
-    public void anadirUnaOferta(Integer id) {
-        repositorioOfertas.findById(id).ifPresent(oferta -> {
-            LocalDate hoy = LocalDate.now();
-
-            if (oferta.getFechaCierre().isBefore(hoy)) return; // oferta vencida
-            if (postulacionesSeleccionadas.contains(oferta)) return; // ya agregada
-            if (postulacionesSeleccionadas.size() >= 3) return; // máximo 3
-
-            postulacionesSeleccionadas.add(oferta);
-        }); 
-     } 
- */
+    
 
  @Override
 public void anadirUnaOferta(Integer id) throws ExcepcionBIOSWork { 
     
-    // 1. Buscar la oferta (usamos orElseThrow para lanzar ExcepcionBIOSWork si no existe)
+    
     Oferta oferta = repositorioOfertas.findById(id)
         .orElseThrow(() -> new ExcepcionBIOSWork("La oferta con ID " + id + " no existe."));
 
     LocalDate hoy = LocalDate.now();
 
-    // 2. VALIDACIÓN 1: OFERTA VENCIDA
+    
     if (oferta.getFechaCierre().isBefore(hoy)) {
         throw new ExcepcionBIOSWork("La oferta '" + oferta.getTitulo() + "' ya venció. No se puede añadir.");
     } 
     
-    // 3. VALIDACIÓN CRÍTICA: VACANTES DISPONIBLES
+    
     if (oferta.getVacantes() <= 0) {
-        // Lanzamos la excepción si no hay vacantes (Vacantes: 0)
+        
         throw new ExcepcionBIOSWork("La oferta '" + oferta.getTitulo() + "' ya no tiene vacantes disponibles. No se puede añadir.");
     }
     
-    // 4. VALIDACIÓN 3: LÍMITE MÁXIMO (3)
+    
     if (postulacionesSeleccionadas.size() >= 3) {
         throw new ExcepcionBIOSWork("Ya tienes el límite de 3 ofertas seleccionadas. Quita una para añadir otra.");
     }
     
-    // 5. VALIDACIÓN 4: YA AGREGADA
     if (postulacionesSeleccionadas.contains(oferta)) {
         return; 
     }
 
-    // 6. Agregar la oferta si todas las validaciones pasan
+    
     postulacionesSeleccionadas.add(oferta);
 }
     
@@ -134,7 +129,7 @@ public void anadirUnaOferta(Integer id) throws ExcepcionBIOSWork {
 
 
 
-@Override /// CLOUDDDD
+ @Override 
 @Transactional
 public void postular(String ci) throws ExcepcionBIOSWork {
     if (postulacionesSeleccionadas.isEmpty()) {
@@ -171,21 +166,21 @@ public void postular(String ci) throws ExcepcionBIOSWork {
         }
     }
     
-    // FASE 2: PROCESAMIENTO (solo si todo validó OK)
+   
     for (Oferta ofertaEnLista : postulacionesSeleccionadas) {
         Oferta ofertaAProcesar = repositorioOfertas.findById(ofertaEnLista.getId()).get();
 
-        // 1. Crear y guardar la Postulación
+       
        Postulacion postulacion = new Postulacion(postulante, ofertaAProcesar, LocalDateTime.now());
         repositorioLineaPostulacion.save(postulacion);
         
-        // 2. DESCONTAR VACANTE (UNA SOLA VEZ)
+        
         ofertaAProcesar.setVacantes(ofertaAProcesar.getVacantes() - 1);
         repositorioOfertas.save(ofertaAProcesar);
     }
 
     vaciarOferta(); 
-}
+} 
 
 
 
@@ -195,7 +190,37 @@ public void postular(String ci) throws ExcepcionBIOSWork {
     } 
 
 
+ @Override 
+@Transactional 
+public void cancelarPostulacion(String nombreUsuario, Integer idOferta) throws ExcepcionBIOSWork {
+   
+    
+    Postulante postulante = repositorioPostulantes.findById(nombreUsuario)
+            .orElseThrow(() -> new ExcepcionBIOSWork("Postulante no encontrado."));
+
+    
+    Oferta oferta = repositorioOfertas.findById(idOferta)
+            .orElseThrow(() -> new ExcepcionBIOSWork("La oferta con ID " + idOferta + " no existe."));
+
+   
+    Optional<Postulacion> optPostulacion = repositorioLineaPostulacion
+            .findByPostulanteAndOferta(postulante, oferta); 
+
+    if (optPostulacion.isEmpty()) {
+        throw new ExcepcionBIOSWork("No se encontró una postulación activa a la oferta.");
+    }
+
+   
+    Postulacion postulacionACancelar = optPostulacion.get();
+    repositorioLineaPostulacion.delete(postulacionACancelar); 
+    
+ 
+    oferta.setVacantes(oferta.getVacantes() + 1);
+    repositorioOfertas.save(oferta);
+} 
+
+
+
+
 
 }
-
-

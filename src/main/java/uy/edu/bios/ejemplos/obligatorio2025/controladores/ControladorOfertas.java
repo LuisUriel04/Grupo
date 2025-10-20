@@ -4,7 +4,7 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 import jakarta.validation.Valid; // Nota: Usamos jakarta.validation.Valid (o javax.validation.Valid)
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
@@ -23,9 +24,10 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
-import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
+
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioClientes;
+
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioOfertas;
 
 
@@ -42,89 +44,83 @@ public class ControladorOfertas {
     @Autowired
     private IServicioAreas servicioAreas;
 
+    
     private void cargarAreasEnModelo(Model model) {
         model.addAttribute("areasDisponibles", servicioAreas.listar());
     }
 
+  @GetMapping("/detalle/{id}")
+public String verDetalleOferta(@PathVariable Integer id, Model model) throws ExcepcionBIOSWork {
+    Oferta oferta = servicioOfertas.obtener(id);
 
-@GetMapping("/agregar")
+    if (oferta == null) {
+        model.addAttribute("mensaje", "Oferta no encontrada con id: " + id);
+        return "ofertas/listaOfertas"; 
+    }
+
+    model.addAttribute("oferta", oferta);
+    return "ofertas/detalle"; 
+}
+
+
+
+
+
+    @GetMapping("/agregar")
     public String mostrarAgregar(@ModelAttribute Oferta oferta, Model model) {
         cargarAreasEnModelo(model);
         return "ofertas/formAgregar";
     }
 
-// En ControladorOfertas.java
 
-@GetMapping("/detalle/{id}")
-public String verDetalle(@PathVariable("id") Integer id, Model model) {
+     @PostMapping("/agregar")
+     public String procesarAgregar(@ModelAttribute @Valid Oferta oferta, BindingResult result,
+                              Model model, Principal principal) {
+
+    // Si no seleccionó área, agregamos un error manual
+    if (oferta.getArea() == null || oferta.getArea().getId() == null) {
+        result.rejectValue("area", "NotNull.oferta.area", "La oferta debe estar asociada a un área.");
+    }
+
+    if (result.hasErrors()) {
+        cargarAreasEnModelo(model);
+        return "ofertas/formAgregar";
+    }
+
     try {
-        
-        Oferta oferta = servicioOfertas.obtener(id);
+        Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
+        if (cliente == null) throw new ExcepcionBIOSWork("No se encontró el cliente logueado.");
 
-        if (oferta == null) {
-            
-            return "redirect:/ofertas"; 
-        }
+        // Ahora sí, obtenemos el área de la BD
+        Area area = servicioAreas.obtenerPorId(oferta.getArea().getId());
+        oferta.setCliente(cliente);
+        oferta.setArea(area);
+        oferta.setFechaPub(LocalDate.now());
 
-        
-        model.addAttribute("oferta", oferta);
-
-       
-        return "ofertas/detalle"; 
-        
-    } catch (Exception e) {
-       
-        model.addAttribute("error", "Error al cargar el detalle de la oferta.");
+        servicioOfertas.agregar(oferta);
         return "redirect:/ofertas";
+
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "Error al agregar la oferta: " + e.getMessage());
+        cargarAreasEnModelo(model);
+        return "ofertas/formAgregar";
     }
 }
 
-
-
-    @PostMapping("/agregar")
-    public String procesarAgregar(@ModelAttribute @Valid Oferta oferta, BindingResult result, Model model, Principal principal) {
-        if (result.hasErrors()) {
-            cargarAreasEnModelo(model);
-            return "ofertas/formAgregar";
-        }
-
-        try {
-            Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
-            if (cliente == null) {
-                throw new ExcepcionBIOSWork("No se encontró el cliente logueado.");
-            }
-
-            Area area = servicioAreas.obtener(oferta.getArea().getNombre());
-            if (area == null) {
-                model.addAttribute("mensaje", "Área de trabajo seleccionada no válida.");
-                cargarAreasEnModelo(model);
-                return "ofertas/formAgregar";
-            }
-
-            oferta.setCliente(cliente);
-            oferta.setArea(area); 
-            oferta.setFechaPub(LocalDate.now());
-
-            servicioOfertas.agregar(oferta);
-            return "redirect:/ofertas";
-        } catch (ExcepcionBIOSWork e) {
-            model.addAttribute("mensaje", "Error al agregar la oferta: " + e.getMessage());
-            cargarAreasEnModelo(model);
-            return "ofertas/formAgregar";
-        }
-    }
+    
+    
 
     @GetMapping("/modificar/{id}")
-    public String mostrarModificar(@PathVariable("id") Integer id, Model model, Principal principal) {
+    public String mostrarModificar(@PathVariable Integer id, Model model, Principal principal) {
         Oferta oferta = servicioOfertas.obtener(id);
         Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
-        
+
         if (oferta == null) {
             model.addAttribute("mensaje", "La oferta a modificar no existe.");
             return "redirect:/ofertas";
         }
-        
-        if (cliente == null || !oferta.getCliente().getUsuario().equals(principal.getName())) { 
+
+        if (cliente == null || !oferta.getCliente().getUsuario().equals(principal.getName())) {
             model.addAttribute("mensaje", "Acceso Denegado. No tiene permisos para modificar esta oferta.");
             return "redirect:/ofertas";
         }
@@ -133,23 +129,26 @@ public String verDetalle(@PathVariable("id") Integer id, Model model) {
         cargarAreasEnModelo(model);
         return "ofertas/formModificar";
     }
-        
+
     @PostMapping("/modificar")
-    public String procesarModificar(@ModelAttribute @Valid Oferta oferta, BindingResult result, Model model, Principal principal) {
+    public String procesarModificar(@ModelAttribute @Valid Oferta oferta, BindingResult result,
+                                    Model model, Principal principal) {
         if (result.hasErrors()) {
             cargarAreasEnModelo(model);
             return "ofertas/formModificar";
         }
-            
+
         try {
             Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
             Oferta existente = servicioOfertas.obtener(oferta.getId());
 
-            if (existente == null || cliente == null || !existente.getCliente().getUsuario().equals(principal.getName())) {
+            if (existente == null || cliente == null ||
+                !existente.getCliente().getUsuario().equals(principal.getName())) {
                 throw new ExcepcionBIOSWork("Acceso Denegado. No tiene permisos para modificar esta oferta.");
             }
-            
-            Area area = servicioAreas.obtener(oferta.getArea().getNombre());
+
+            // Obtener área por id (nuevo cambio)
+            Area area = servicioAreas.obtenerPorId(oferta.getArea().getId());
             if (area == null) {
                 model.addAttribute("mensaje", "Área de trabajo seleccionada no válida.");
                 cargarAreasEnModelo(model);
@@ -169,12 +168,13 @@ public String verDetalle(@PathVariable("id") Integer id, Model model) {
     }
 
     @GetMapping("/eliminar/{id}")
-    public String eliminar(@PathVariable("id") Integer id, Principal principal, Model model) {
+    public String eliminar(@PathVariable Integer id, Principal principal, Model model) {
         try {
             Oferta oferta = servicioOfertas.obtener(id);
             Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
 
-            if (oferta == null || cliente == null || !oferta.getCliente().getNombre().equals(cliente.getNombre())) {
+            if (oferta == null || cliente == null ||
+                !oferta.getCliente().getUsuario().equals(cliente.getUsuario())) {
                 throw new ExcepcionBIOSWork("No tiene permisos para eliminar esta oferta.");
             }
 
@@ -184,82 +184,65 @@ public String verDetalle(@PathVariable("id") Integer id, Model model) {
         }
         return "redirect:/ofertas";
     }
-@GetMapping({"", "/", "/listar", "/listaOfertas"})
-public String listarOfertas(@RequestParam(required = false) String nombre, Model model, Principal principal) {
-    try {
-        Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
-        List<Oferta> listaOfertas = new ArrayList<>();
 
-        if (cliente != null) {
-            if (nombre != null && !nombre.isEmpty()) {
-                listaOfertas = servicioOfertas.listarPorArea(nombre)
-                                             .stream()
-                                             .filter(oferta -> oferta.getCliente().equals(cliente))
-                                             .toList();
-                model.addAttribute("areaSeleccionada", nombre);
+
+
+    
+    @GetMapping({"", "/", "/listar", "/listaOfertas"})
+    public String listarOfertas(Model model, Principal principal) {
+        try {
+            List<Oferta> listaOfertas = servicioOfertas.listarPorCliente(principal.getName());
+            model.addAttribute("ofertas", listaOfertas);
+            cargarAreasEnModelo(model);
+            return "ofertas/listaOfertas";
+        } catch (Exception e) {
+            model.addAttribute("mensaje", "Error al cargar las ofertas: " + e.getMessage());
+            model.addAttribute("ofertas", new ArrayList<Oferta>());
+            cargarAreasEnModelo(model);
+            return "ofertas/listaOfertas";
+        }
+    }
+
+    @GetMapping("/vigentes")
+    public String mostrarVigentes(@RequestParam(required = false) String soloNoPostuladas,
+                                  @RequestParam(required = false) String nombre,
+                                  Model model, Principal principal) {
+        try {
+            cargarAreasEnModelo(model);
+            String usuarioLogueado = principal != null ? principal.getName() : null;
+            List<Oferta> ofertas;
+
+            if (usuarioLogueado != null && "true".equalsIgnoreCase(soloNoPostuladas)) {
+                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, true, nombre);
+            } else if (usuarioLogueado != null) {
+                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, false, nombre);
             } else {
-                listaOfertas = servicioOfertas.listarPorCliente(principal.getName());
+                ofertas = (nombre != null && !nombre.isEmpty() && !"0".equals(nombre))
+                          ? servicioOfertas.listarPorArea(nombre)
+                          : servicioOfertas.listar();
             }
+
+            model.addAttribute("ofertas", ofertas);
+            model.addAttribute("soloNoPostuladas", soloNoPostuladas);
+            model.addAttribute("areaSeleccionada", nombre);
+        } catch (ExcepcionBIOSWork e) {
+            model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+            model.addAttribute("ofertas", new ArrayList<Oferta>());
+            cargarAreasEnModelo(model);
         }
 
-        model.addAttribute("ofertas", listaOfertas);
-        cargarAreasEnModelo(model);
-        return "ofertas/listaOfertas";
-    
-    } catch (Exception e) {
-        model.addAttribute("mensaje", "Error al cargar las ofertas: " + e.getMessage());
-        model.addAttribute("ofertas", new ArrayList<Oferta>());
-        cargarAreasEnModelo(model);
-        return "ofertas/listaOfertas";
+        return "ofertas/vigentes";
     }
-}
 
-
-
-// NUEVO: LISTAR OFERTAS VIGENTES POR POSTULANTE
-// ----------------------------------------------------------
-@GetMapping("/vigentes")
-public String mostrarVigentes(@RequestParam(required = false) String soloNoPostuladas,
-                              Model model, 
-                              Principal principal) { // 👈 Añadimos Principal
-    try {
-        // Obtenemos el nombre de usuario logueado
-        String usuarioLogueado = principal.getName(); 
-
-        boolean filtroSoloNoPostuladas = "true".equalsIgnoreCase(soloNoPostuladas);
-        
-        // Pasamos el usuario logueado al servicio
-        List<Oferta> ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, filtroSoloNoPostuladas);
-
-        model.addAttribute("ofertas", ofertas);
-        // model.addAttribute("usuario", usuarioLogueado); // Ya no es necesario enviarlo a la vista si usas Principal
-        model.addAttribute("soloNoPostuladas", filtroSoloNoPostuladas);
-        
-        // Cargamos las áreas para el filtro si es necesario
-        // cargarAreasEnModelo(model); 
-        
-    } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-        model.addAttribute("ofertas", new ArrayList<Oferta>());
+    @GetMapping("/postulantes/{idOferta}")
+    public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
+        try {
+            List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta);
+            model.addAttribute("postulaciones", postulaciones);
+            model.addAttribute("idOferta", idOferta);
+        } catch (ExcepcionBIOSWork e) {
+            model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+        }
+        return "ofertas/listaPostulantesOferta";
     }
-    
-    // Asegúrate de que esta vista sea la que tiene el listado de ofertas para Postulantes
-    return "ofertas/vigentes"; 
-}
-
- 
- @GetMapping("/postulantes/{idOferta}") 
-public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
-    try {
-        // Esto asume que servicioOfertas.listarPostulacionesPorOferta devuelve una List<Postulacion>
-        List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta); 
-        
-        model.addAttribute("postulaciones", postulaciones);
-        model.addAttribute("idOferta", idOferta); // Útil para la navegación
-    } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-    }
-    return "ofertas/listaPostulantesOferta";
-} 
-
 }

@@ -11,11 +11,13 @@ public interface IServicioAreas {
 
     List<Area> buscar(String criterioNombre);
 
-    Area obtener(String nombre);
+    Area obtenerPorId(Long id);      
+    Area obtenerPorNombre(String nombre); 
 
     void agregar(Area area) throws ExcepcionBIOSWork;
 
     void modificar(Area area) throws ExcepcionBIOSWork;
 
-    void eliminar(String nombre) throws ExcepcionBIOSWork;
+    void eliminar(Long id) throws ExcepcionBIOSWork; 
 }
+
