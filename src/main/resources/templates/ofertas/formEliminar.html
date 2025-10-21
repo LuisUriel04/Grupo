@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Oferta - Eliminar', ~{::#contenido})}"> 
 <head>
-  <title>Eliminar Oferta</title>
-</head>
+    </head>
+<body id="contenido">
 <body th:remove="tag">
   <h1>Eliminar Oferta</h1>
 

@@ -44,22 +44,22 @@ public class ControladorArea {
         }
         try {
             servicioAreas.agregar(area);
-            model.addAttribute("mensaje", "Área agregada correctamente: " + area.getNombre());
+            model.addAttribute("mensaje", "Area agregada correctamente: " + area.getNombre());
         } catch (ExcepcionBIOSWork e) {
-            model.addAttribute("mensaje", "Error al agregar el área: " + e.getMessage());
+            model.addAttribute("mensaje", "Error al agregar el area: " + e.getMessage());
             return "areas/agregarAreas";
         }
         return "areas/agregarAreas";
     }
 
     
-    @GetMapping("/{nombre}")
-    public String mostrarArea(@PathVariable("nombre") String nombre, Model model) {
-        Area area = servicioAreas.obtenerPorNombre(nombre);
+    @GetMapping("/ver/{id}")
+    public String mostrarArea(@PathVariable("id") Long id, Model model) {
+        Area area = servicioAreas.obtenerPorId(id);
         if (area != null) {
             model.addAttribute("area", area);
         } else {
-            model.addAttribute("mensaje", "Error, no se encontró un área con el nombre: " + nombre);
+            model.addAttribute("mensaje", "Error, no se encontró un area con el id: " + id);
         }
         return "areas/detalles";
     }
@@ -69,7 +69,7 @@ public String mostrarModificar(@PathVariable Long id, Model model) throws Excepc
     Area area = servicioAreas.obtenerPorId(id);
 
     if (area == null) {
-        model.addAttribute("mensaje", "Error, no se encontró el área con el Id: " + id);
+        model.addAttribute("mensaje", "Error, no se encontró el area con el Id: " + id);
         return "redirect:/areas";
     }
 
@@ -88,9 +88,9 @@ public String procesarModificar(@ModelAttribute @Valid Area area, BindingResult 
 
     try{
         servicioAreas.modificar(area);
-        model.addAttribute("mensaje", "Se modificó el Área correctamente");
+        model.addAttribute("mensaje", "Se modificó el Area correctamente");
     } catch(ExcepcionBIOSWork e){
-        model.addAttribute("mensaje", "Error, no se pudo modificar el Área: " + e.getMessage());
+        model.addAttribute("mensaje", "Error, no se pudo modificar el Area: " + e.getMessage());
         return "areas/modificarArea";
     }
 

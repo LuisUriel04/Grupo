@@ -30,8 +30,8 @@ public class ServicioClientes implements IServicioClientes {
     }
 
     @Override
-    public Cliente buscar(Long rut) {
-        return repositorioClientes.findByRut(rut).orElse(null);
+    public Cliente buscarPorNombre(String usuario) {
+        return repositorioClientes.findByUsuario(usuario).orElse(null);
     }
 
     @Override
@@ -39,7 +39,7 @@ public class ServicioClientes implements IServicioClientes {
        
        cliente.setActivo(true);
        
-        Cliente clienteExistente = repositorioClientes.findByRut(cliente.getRut()).orElse(null);
+        Cliente clienteExistente = repositorioClientes.findByUsuario(cliente.getUsuario()).orElse(null);
         if (clienteExistente != null){
             throw new ExcepcionYaExiste("El Cliente Ya Existe.");
         }
@@ -54,7 +54,7 @@ public class ServicioClientes implements IServicioClientes {
     public void modificar(Cliente cliente) throws ExcepcionBIOSWork {
       cliente.setActivo(true);
 
-      Cliente clienteExiste = repositorioClientes.findByRut(cliente.getRut()).orElse(null);
+      Cliente clienteExiste = repositorioClientes.findByUsuario(cliente.getUsuario()).orElse(null);
         
        if (clienteExiste == null) {
             throw new ExcepcionNoExiste("El cliente no existe.");
@@ -94,10 +94,10 @@ public void eliminar(String usuario) throws ExcepcionBIOSWork {
 
 
     
-    @Override
+  /*   @Override
 public Cliente obtenerPorUsuario(String usuario) {
     return repositorioClientes.findByUsuario(usuario).orElse(null);
-}
+} */
 
 
 }

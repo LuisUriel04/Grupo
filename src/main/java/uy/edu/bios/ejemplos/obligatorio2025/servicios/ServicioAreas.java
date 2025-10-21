@@ -30,7 +30,7 @@ public class ServicioAreas implements IServicioAreas {
         if (criterioNombre == null || criterioNombre.isBlank()) {
             return repo.findAll();
         }
-        return repo.findByNombre(criterioNombre); // busca por nombre aunque no sea PK
+        return repo.findByNombre(criterioNombre); 
     }
 
     @Override
@@ -39,21 +39,16 @@ public class ServicioAreas implements IServicioAreas {
         return repo.findById(id).orElse(null);
     }
 
-    @Override
-    public Area obtenerPorNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) return null;
-        List<Area> areas = repo.findByNombre(nombre.trim());
-        return areas.isEmpty() ? null : areas.get(0); // devuelve la primera coincidencia
-    }
+    
 
     @Override
     public void agregar(Area area) throws ExcepcionBIOSWork {
         if (area == null || area.getNombre() == null || area.getNombre().isBlank()) {
-            throw new ExcepcionYaExiste("El nombre del área es obligatorio.");
+            throw new ExcepcionYaExiste("El nombre del area es obligatorio.");
         }
-        // Verifica si ya existe un área con el mismo nombre
+        
         if (!repo.findByNombre(area.getNombre().trim()).isEmpty()) {
-            throw new ExcepcionYaExiste("El área ya existe: " + area.getNombre());
+            throw new ExcepcionYaExiste("El area ya existe: " + area.getNombre());
         }
         repo.save(area);
     }
@@ -61,14 +56,14 @@ public class ServicioAreas implements IServicioAreas {
     @Override
     public void modificar(Area area) throws ExcepcionBIOSWork {
         if (area == null || area.getId() == null) {
-            throw new ExcepcionNoExiste("El área no existe o el ID es nulo.");
+            throw new ExcepcionNoExiste("El area no existe o el ID es nulo.");
         }
         Area existente = repo.findById(area.getId()).orElse(null);
         if (existente == null) {
-            throw new ExcepcionNoExiste("No existe un área con ID: " + area.getId());
+            throw new ExcepcionNoExiste("No existe un area con ID: " + area.getId());
         }
 
-        // Actualiza los campos que pueden modificarse
+       
         existente.setNombre(area.getNombre().trim());
 
         repo.save(existente);

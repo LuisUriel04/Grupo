@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+ th:replace="~{fragmentos/plantilla-maestra::html('Consultores', ~{::#contenido})}"> 
 <head>
-  <meta charset="UTF-8">
-  <title>Consultores</title>
+      <meta charset="UTF-8">
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body id="contenido">
@@ -20,23 +19,19 @@
     <thead>
       <tr>
         <th>Usuario</th>
-        <th># Clientes</th>
-        <th></th>
-      </tr>
+        <th>Acciones</th>       </tr>
     </thead>
     <tbody>
       <tr th:each="c : ${consultores}">
         <td th:text="${c.usuario}"></td>
-        <td th:text="${c.clientes != null ? c.clientes.size() : 0}"></td>
-        <td>
+                <td>
           <a th:href="@{/consultores/{usuario}(usuario=${c.usuario})}" class="btn btn-primario">Ver</a>
           <a th:href="@{/consultores/modificar(usuario=${c.usuario})}" class="btn btn-alerta">Editar</a>
           <a th:href="@{/consultores/eliminar(usuario=${c.usuario})}" class="btn btn-peligro">Eliminar</a>
         </td>
       </tr>
       <tr th:if="${consultores == null or #lists.isEmpty(consultores)}">
-        <td colspan="3">No hay consultores cargados.</td>
-      </tr>
+        <td colspan="2">No hay consultores cargados.</td>       </tr>
     </tbody>
   </table>
 </div>

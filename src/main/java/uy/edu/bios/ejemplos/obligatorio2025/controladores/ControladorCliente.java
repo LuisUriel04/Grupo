@@ -108,24 +108,24 @@ public String procesarFormulario(
    
  
 
-@GetMapping("/detalle/{rut}")
-public String detalleCliente(@PathVariable("rut") Long rut, Model model) {
+@GetMapping("/detalle/{usuario}")
+public String detalleCliente(@PathVariable("usuario") String usuario, Model model) {
        
-      Cliente cliente= servicioClientes.buscar(rut);
+      Cliente cliente= servicioClientes.buscarPorNombre(usuario);
 
         if (cliente != null) {
             model.addAttribute("cliente", cliente);
         } else {
-            model.addAttribute("mensaje", "¡ERROR! No se encontró el cliente con el rut" + rut + ".");
+            model.addAttribute("mensaje", "¡ERROR! No se encontró el cliente con el usuario" + usuario + ".");
         }
 
         return "clientes/detalleCliente"; 
 }
 
 @GetMapping("/modificar")
-public String mostrarFormularioEditar(@RequestParam("rut") Long rut, Model model) {
+public String mostrarFormularioEditar(@RequestParam("usuario") String usuario, Model model) {
    
-    Cliente cliente = servicioClientes.buscar(rut);
+    Cliente cliente = servicioClientes.buscarPorNombre(usuario);
     
     if (cliente == null) {
        

@@ -1,12 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html('Clientes - Modificar', ~{::#contenido})}"> 
 <head>
-    <title>BIOS WORK - Modificar Cliente</title>
-</head>
+    </head>
 <body id="contenido">
+
     <h1>Modificar Cliente</h1>
 
     <p th:replace="~{fragmentos/parrafo-mensaje}"></p>

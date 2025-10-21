@@ -1,50 +1,12 @@
-<!-- <!DOCTYPE html>
+
+ <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+      th:replace="~{fragmentos/plantilla-maestra::html('Clientes - Detalle', ~{::#contenido})}"> 
 <head>
-    <title>BIOS WORK - Detalle de Cliente</title>
-</head>
-<body id="contenido" th:fragment="contenido">
-    
-    <h1>Detalle de Cliente</h1>
-
-    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
-
-    <th:block th:if="${cliente}">
-        <h2 th:text="${cliente.nombre}">Nombre del Cliente</h2>
-
-        <ul>
-            <li><strong>RUT</strong>: <span th:text="${cliente.rut}"></span></li>
-            
-            <li><strong>Nombre/Razón Social</strong>: <span th:text="${cliente.nombre}"></span></li>
-            
-            <li><strong>URL</strong>: <span th:text="${cliente.url}"></span></li>
-            
-            </ul>
-
-        <div class="acciones-entidad">
-            <a th:href="@{/clientes/modificar(rut=${cliente.rut})}" class="boton">
-                <i class="icono icono-modificar"></i> Modificar
-            </a>
-            
-            <a th:href="@{/clientes}" class="boton">
-                <i class="icono icono-volver"></i> Volver al listado
-            </a>
-        </div>
-        
-    </th:block>
-</body>
-</html> -->
-
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" 
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
-<head>
-    <title>BIOS WORK - Detalle de Cliente</title>
-</head>
+    </head>
 <body id="contenido">
     
-    <h1>Detalle de Cliente</h1>
+   
 
     <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
@@ -53,11 +15,11 @@
         <h2>Información General</h2>
 
         <ul class="detalle-cliente">
-            <li><strong>RUT</strong>: <span th:text="${cliente.rut}">00000000</span></li>
+            <li><strong>RUT</strong>: <span th:text="${cliente.rut}"></span></li>
             
-            <li><strong>Nombre/Razón Social</strong>: <span th:text="${cliente.nombre}">Nombre de prueba</span></li>
+            <li><strong>Nombre</strong>: <span th:text="${cliente.nombre}"></span></li>
             
-            <li><strong>URL</strong>: <span th:text="${cliente.url}">www.ejemplo.com</span></li>
+            <li><strong>URL</strong>: <span th:text="${cliente.url}"></span></li>
             
             </ul>
         

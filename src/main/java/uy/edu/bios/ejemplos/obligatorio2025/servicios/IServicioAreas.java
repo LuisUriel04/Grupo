@@ -12,7 +12,7 @@ public interface IServicioAreas {
     List<Area> buscar(String criterioNombre);
 
     Area obtenerPorId(Long id);      
-    Area obtenerPorNombre(String nombre); 
+   
 
     void agregar(Area area) throws ExcepcionBIOSWork;
 

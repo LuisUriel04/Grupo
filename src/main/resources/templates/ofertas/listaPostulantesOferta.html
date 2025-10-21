@@ -71,15 +71,13 @@ th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 </html>
  -->
 
- 
-<!DOCTYPE html>
-<html lang="es"
-      xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra :: html(~{::title}, ~{::#contenido})}">
+ <!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Ofertas - Ver Postulantes', ~{::#contenido})}"> 
 <head>
-    <title>Lista de Postulantes</title>
-</head>
-<body>
+    </head>
+<body id="contenido">
+
     <div id="contenido">
         <h2>Postulantes de la oferta</h2>
 
@@ -96,22 +94,27 @@ th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
 
         <!-- Tabla de postulantes -->
         <table th:if="${cantidadPostulantes > 0}" border="1" cellpadding="5" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>CEDULA</th>
-                    <th>NOMBRE COMPLETO</th>
-                    <th>FECHA NACIMIENTO</th>
-                    <th>DEPARTAMENTO</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="postulante : ${postulantes}">
-                    <td th:text="${postulante.ci}"></td>
-                    <td th:text="${postulante.nombreComp}"></td>
-                    <td th:text="${postulante.fechaNac}"></td>
-                    <td th:text="${postulante.departamento}"></td>
-                </tr>
-            </tbody>
+<thead>
+  <tr>
+    <th>CEDULA</th>
+    <th>NOMBRE COMPLETO</th>
+    <th>FECHA NACIMIENTO</th>
+    <th>DEPARTAMENTO</th>
+    <th>ACCIONES</th>
+  </tr>
+</thead>
+<tbody>
+  <tr th:each="postulante : ${postulantes}">
+    <td th:text="${postulante.ci}">CI</td>
+    <td th:text="${postulante.nombreComp}">Nombre</td>
+    <td th:text="${#temporals.format(postulante.fechaNac, 'dd/MM/yyyy')}">Fecha</td>
+    <td th:text="${postulante.departamento}">Depto</td>
+    <td>
+      <a th:href="@{/postulantes/{ci}/cv(ci=${postulante.ci})}" target="_blank">Currículum</a>
+    </td>
+  </tr>
+</tbody>
+
         </table>
 
     </div>

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
-    <head>
-        <title>Bios Work - Eliminar Mi Cuenta</title>
+<!-- <!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Postulantes - Eliminar', ~{::#contenido})}"> 
+<head>
     </head>
-    <body th:remove="tag">
+<body id="contenido">
         <div class="texto-centro">
             <h1>Eliminar Mi Cuenta</h1>
 
@@ -15,6 +15,31 @@
                 <div>
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                     <input type="submit" value="Eliminar" />
+                </div>
+            </form>
+        </div>
+    </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Postulantes - Eliminar', ~{::#contenido})}"> 
+<head>
+    </head>
+<body id="contenido">
+        <div class="texto-centro">
+            <h1>Eliminar Mi Cuenta</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <p>¿Confirmas que deseas eliminar tu cuenta?</p>
+
+            <form method="post">
+                <div>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <input type="submit" value="Eliminar" class="btn btn-peligro" />
+                    
+                    <a th:href="@{/postulantes/index}" class="btn btn-secundario">Cancelar / Volver a Modificar</a>
                 </div>
             </form>
         </div>

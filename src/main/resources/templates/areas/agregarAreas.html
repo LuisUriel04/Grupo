@@ -1,11 +1,10 @@
  <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Area - Agregar', ~{::#contenido})}"> 
 <head>
-  <title>Agregar Área</title> 
-</head>
-<body th:remove="tag">
-  <h1>Agregar Nueva Área</h1> 
+    </head>
+<body id="contenido">
+  <h1>Agregar Nueva Area</h1> 
     
     <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 

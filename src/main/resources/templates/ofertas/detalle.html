@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Oferta - Detalle', ~{::#contenido})}"> 
 <head>
-    <meta charset="UTF-8">
-    <title th:text="'Detalle de ' + ${oferta.titulo}">Detalle de oferta</title>
-</head>
+    </head>
+<body id="contenido">
 <body class="container mt-4"> 
     <h2 th:text="${oferta.titulo}" class="mb-4">Título de la oferta</h2>
 

@@ -24,11 +24,13 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
-
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioClientes;
 
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioOfertas;
+import java.util.Objects;
+
 
 
 @Controller
@@ -88,7 +90,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
     }
 
     try {
-        Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
+        Cliente cliente = servicioClientes.buscarPorNombre(principal.getName());
         if (cliente == null) throw new ExcepcionBIOSWork("No se encontró el cliente logueado.");
 
         // Ahora sí, obtenemos el área de la BD
@@ -113,7 +115,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
     @GetMapping("/modificar/{id}")
     public String mostrarModificar(@PathVariable Integer id, Model model, Principal principal) {
         Oferta oferta = servicioOfertas.obtener(id);
-        Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
+        Cliente cliente = servicioClientes.buscarPorNombre(principal.getName());
 
         if (oferta == null) {
             model.addAttribute("mensaje", "La oferta a modificar no existe.");
@@ -139,7 +141,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
         }
 
         try {
-            Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
+            Cliente cliente = servicioClientes.buscarPorNombre(principal.getName());
             Oferta existente = servicioOfertas.obtener(oferta.getId());
 
             if (existente == null || cliente == null ||
@@ -171,7 +173,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
     public String eliminar(@PathVariable Integer id, Principal principal, Model model) {
         try {
             Oferta oferta = servicioOfertas.obtener(id);
-            Cliente cliente = servicioClientes.obtenerPorUsuario(principal.getName());
+            Cliente cliente = servicioClientes.buscarPorNombre(principal.getName());
 
             if (oferta == null || cliente == null ||
                 !oferta.getCliente().getUsuario().equals(cliente.getUsuario())) {
@@ -234,15 +236,26 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
         return "ofertas/vigentes";
     }
 
-    @GetMapping("/postulantes/{idOferta}")
-    public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
-        try {
-            List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta);
-            model.addAttribute("postulaciones", postulaciones);
-            model.addAttribute("idOferta", idOferta);
-        } catch (ExcepcionBIOSWork e) {
-            model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-        }
-        return "ofertas/listaPostulantesOferta";
+
+@GetMapping("/postulantes/{idOferta}")
+public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
+    try {
+        List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta);
+
+        // Lista “plana” de postulantes para que la vista itere sin problemas:
+        List<Postulante> postulantes = postulaciones.stream()
+                .map(Postulacion::getPostulante)
+                .filter(Objects::nonNull)
+                .toList();
+
+        model.addAttribute("postulantes", postulantes);                 
+        model.addAttribute("cantidadPostulantes", postulantes.size());  
+        model.addAttribute("idOferta", idOferta);
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
     }
+    return "ofertas/listaPostulantesOferta";
+}
+
+
 }

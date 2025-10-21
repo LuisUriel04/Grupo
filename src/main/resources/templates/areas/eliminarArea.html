@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Area - Eliminar', ~{::#contenido})}"> 
 <head>
-  <title>Eliminar Area</title>
-</head>
+    </head>
+<body id="contenido">
 <body th:remove="tag">
   <h1>Eliminar Area</h1>
 
   <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${area != null}">
-    <p>¿Seguro que deseas eliminar el área <strong th:text="${area.nombre}"></strong>?</p>
+    <p>¿Seguro que deseas eliminar el área <strong th:text="${area.id}"></strong>?</p>
     <form method="post" th:action="@{/areas/eliminar}">
   <input type="hidden" name="id" th:value="${area.id}" />
   <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />

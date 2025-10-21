@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" 
-      xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Mi Cuenta', ~{::body})}">
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Postulantes', ~{::#contenido})}"> 
 <head>
-    <title>Mi Cuenta</title>
-</head>
+    </head>
+<body id="contenido">
 <body th:remove="tag">
     <h1 class="texto-centro">Mi Cuenta</h1>
 

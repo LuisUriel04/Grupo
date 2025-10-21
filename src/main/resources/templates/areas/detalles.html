@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html('Area - Detalle', ~{::#contenido})}"> 
 <head>
-  <title>Detalle de Área</title>
-</head>
-<body th:remove="tag">
-  <h1 th:text="'Área: ' + ${area != null ? area.nombre : 'Desconocida'}"></h1>
+    </head>
+<body id="contenido">
 
-  <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+  <h1 th:text="'Area: ' + ${area != null ? area.nombre : 'Desconocida'}"></h1>
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
 
   <div th:if="${area != null}">
-    <p><strong>Nombre:</strong> <span th:text="${area.nombre}"></span></p>
-
-    <p>
-      <a th:href="@{/areas/modificar(nombre=${area.nombre})}" class="btn btn-alerta">Editar</a>
-      <a th:href="@{/areas/eliminar(nombre=${area.nombre})}" class="btn btn-peligro">Eliminar</a>
+    
+    <p><strong>ID:</strong> <span th:text="${area.id}">123</span></p>
+    
+    <p><strong>Nombre:</strong> <span th:text="${area.nombre}">Nombre de Ejemplo</span></p>
+        <p>
+      <a th:href="@{/areas/modificar(id=${area.id})}" class="btn btn-alerta">Editar</a>
+      <a th:href="@{/areas/eliminar(id=${area.id})}" class="btn btn-peligro">Eliminar</a>
     </p>
+
   </div>
 
   <p><a th:href="@{/areas}" class="btn btn-primario">Volver</a></p>
+
 </body>
 </html>
