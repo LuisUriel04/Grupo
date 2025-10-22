@@ -1,39 +1,52 @@
-<!DOCTYPE html>
+
+
+ <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
- th:replace="~{fragmentos/plantilla-maestra::html('Consultores', ~{::#contenido})}"> 
+      th:replace="~{fragmentos/plantilla-maestra::html('Consultores', ~{::#contenido})}">
+
 <head>
-      <meta charset="UTF-8">
-  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
+
 <body id="contenido">
-<div class="contenedor">
-  <h1>Consultores</h1>
+    <div class="contenedor">
+        <h1>Consultores</h1>
 
-  <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
+        <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
 
-  <p>
-    <a th:href="@{/consultores/agregar}" class="btn btn-exito">Nuevo Consultor</a>
-  </p>
+        <p>
+            <a th:href="@{/consultores/agregar}" class="btn btn-exito">Nuevo Consultor</a>
+        </p>
 
-  <table class="tabla">
-    <thead>
-      <tr>
-        <th>Usuario</th>
-        <th>Acciones</th>       </tr>
-    </thead>
-    <tbody>
-      <tr th:each="c : ${consultores}">
-        <td th:text="${c.usuario}"></td>
-                <td>
-          <a th:href="@{/consultores/{usuario}(usuario=${c.usuario})}" class="btn btn-primario">Ver</a>
-          <a th:href="@{/consultores/modificar(usuario=${c.usuario})}" class="btn btn-alerta">Editar</a>
-          <a th:href="@{/consultores/eliminar(usuario=${c.usuario})}" class="btn btn-peligro">Eliminar</a>
-        </td>
-      </tr>
-      <tr th:if="${consultores == null or #lists.isEmpty(consultores)}">
-        <td colspan="2">No hay consultores cargados.</td>       </tr>
-    </tbody>
-  </table>
-</div>
+        <form th:action="@{/consultores}" method="get" class="formulario-busqueda">
+            <input type="text" name="criterio" placeholder="Buscar por Usuario" th:value="${criterio}" />
+            <button type="submit" class="btn btn-primario">Buscar</button>
+            <a th:href="@{/consultores}" class="btn btn-secundario">Limpiar Búsqueda</a>
+        </form>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${consultores}">
+                    <td th:text="${c.usuario}"></td>
+                    <td>
+                        <a th:href="@{/consultores/{usuario}(usuario=${c.usuario})}" class="btn btn-primario">Ver</a>
+                        <a th:href="@{/consultores/modificar(usuario=${c.usuario})}" class="btn btn-alerta">Editar</a>
+                        <a th:href="@{/consultores/eliminar(usuario=${c.usuario})}" class="btn btn-peligro">Eliminar</a>
+                    </td>
+                </tr>
+                <tr th:if="${consultores == null or #lists.isEmpty(consultores)}">
+                    <td colspan="2">No hay consultores cargados.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
+
 </html>

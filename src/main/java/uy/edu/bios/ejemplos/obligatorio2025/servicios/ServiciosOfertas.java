@@ -7,16 +7,19 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionNoExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionYaExiste;
+
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioLineasPostulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioOfertas;
+import uy.edu.bios.ejemplos.obligatorio2025.repositorio.especificaciones.EspecificacionesOferta;
 
 
 
@@ -38,13 +41,24 @@ public class ServiciosOfertas implements IServicioOfertas {
          }
 
     
-    @Override
+  /*   @Override
     public List<Oferta> buscar(String textoABuscar) {
        
-        return repositorioOfertas.findByTituloContainingIgnoreCase(textoABuscar);
-    }
+        return repositorioOfertas.findByTitulo(textoABuscar);
+    */
+
+    @Override
+public List<Oferta> buscarPorTitulo(String criterio) {
+    
+    Specification<Oferta> spec = EspecificacionesOferta.descripcionContiene(criterio);
 
     
+    if (spec != null) {
+        return repositorioOfertas.findAll(spec);
+    } else {
+        return repositorioOfertas.findAll(); 
+    }
+}
     @Override
     public Oferta obtener(Integer id) {
        

@@ -96,7 +96,7 @@ public boolean getTieneArchivo() {
     public void setTieneArchivo(boolean tieneArchivo) {
         this.tieneArchivo = tieneArchivo;
     }
-
+    
 
 
 

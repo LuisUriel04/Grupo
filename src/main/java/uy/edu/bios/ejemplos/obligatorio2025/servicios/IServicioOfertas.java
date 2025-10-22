@@ -3,6 +3,7 @@ package uy.edu.bios.ejemplos.obligatorio2025.servicios;
 import java.util.List;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
+
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 
@@ -14,7 +15,10 @@ public interface IServicioOfertas {
 
      List<Oferta> listarPorArea(String nombre); 
     
-    List<Oferta> buscar(String criterio);
+
+     List<Oferta> buscarPorTitulo(String criterioNombre);
+    
+     //List<Oferta> buscar(String criterio);
 
    
     Oferta obtener(Integer id);

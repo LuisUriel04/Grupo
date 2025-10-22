@@ -9,7 +9,7 @@ public interface IServicioAreas {
 
     List<Area> listar();
 
-    List<Area> buscar(String criterioNombre);
+    List<Area> buscarPorNombre(String criterioNombre);
 
     Area obtenerPorId(Long id);      
    

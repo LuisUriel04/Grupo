@@ -1,5 +1,7 @@
 package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +14,7 @@ import org.springframework.validation.BindingResult;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
-
+import uy.edu.bios.ejemplos.obligatorio2025.modelo.Consultor;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 
 @Controller
@@ -22,14 +24,28 @@ public class ControladorArea {
     @Autowired
     private IServicioAreas servicioAreas;
 
-    
+    /* 
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("areas", servicioAreas.listar());
         return "areas/listaAreas";
+    } */
+
+    @GetMapping
+    public String mostrarIndex(String criterio, Model model) {
+        List<Area> area = servicioAreas.buscarPorNombre(criterio);
+
+        model.addAttribute("areas",area);
+
+        return "areas/listaAreas";
+            
+       
+    
     }
 
-    
+
+
+
     @GetMapping("/agregar")
     public String mostrarAgregar(@ModelAttribute Area area, Model model) {
         model.addAttribute("areas", servicioAreas.listar());

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver CVs</title>
+</head>
+<body>
+    <h2>Archivos subidos</h2>
+
+    <div th:if="${archivos != null}">
+        <ul>
+            <li th:each="a : ${archivos}">
+                <a th:href="@{'/imagenes-postulantes/' + ${a}}" target="_blank" th:text="${a}"></a>
+            </li>
+        </ul>
+    </div>
+
+    <p th:if="${archivos.length == 0}">No hay archivos en la carpeta.</p>
+</body>
+</html>
+
+
+

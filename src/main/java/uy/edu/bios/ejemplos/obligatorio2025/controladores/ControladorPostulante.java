@@ -4,10 +4,13 @@ package uy.edu.bios.ejemplos.obligatorio2025.controladores;
 
 import java.io.File;
 import java.io.IOException;
+
+
 import java.security.Principal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -16,6 +19,7 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -34,6 +38,7 @@ import org.springframework.validation.BindingResult;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioPostulantes;
+import uy.edu.bios.ejemplos.obligatorio2025.utilidades.UtilidadesArchivos;
 
 
  @Controller
@@ -42,8 +47,8 @@ public class ControladorPostulante {
 
      
     
-    @Value("${bwk.ruta-imagenes-clientes}") 
-    private String rutaImagenesProductos;
+    @Value("${bwk.ruta-imagenes-postulantes}") 
+    private String rutaImagenesPostulantes;
 
     @Autowired
     private IServicioPostulantes servicioPostulantes;
@@ -58,83 +63,82 @@ public class ControladorPostulante {
 private PasswordEncoder passwordEncoder;
 
 
-@GetMapping("/agregar")
-public String mostrarFormulario(Model model) {
-    
-    model.addAttribute("postulante", new Postulante()); 
-    
-   
-    
-    File carpetaDestino = new File("C:/ArchivosSubidos");
-    String[] archivos = carpetaDestino.list();
-    model.addAttribute("archivos", archivos);
+
+
+
+
+
+
+  @GetMapping("/agregar")
+public String mostrarAgregar(@ModelAttribute Postulante postulante) {
     return "postulantes/agregarPostulante";
 }
 
 @PostMapping("/agregar")
-public String procesarRegistro(
-        @ModelAttribute @Valid Postulante postulante,
-        BindingResult result,
-        MultipartFile archivo,
-        Model model,
-        RedirectAttributes attributes) {
-
-    
-    File carpetaDestino = new File("C:/ArchivosSubidos");
-    String[] archivos = carpetaDestino.exists() ? carpetaDestino.list() : new String[0];
-    model.addAttribute("archivos", archivos);
+public String procesarAgregar(@ModelAttribute @Valid Postulante postulante, BindingResult result,
+                              MultipartFile archivo, Model model, RedirectAttributes attributes) {
 
     if (result.hasErrors()) {
-        model.addAttribute("postulante", postulante);
         return "postulantes/agregarPostulante";
     }
 
     try {
         if (postulante.getRepetirPass() == null || !postulante.getRepetirPass().equals(postulante.getPassword())) {
-            throw new ExcepcionBIOSWork("Las contraseñas ingresadas no coinciden.");
+            throw new ExcepcionBIOSWork("Las contraseñas no coinciden.");
         }
 
+        
         postulante.setPassword(passwordEncoder.encode(postulante.getPassword()));
 
-        String mensajeArchivo = "";
-
-        if (archivo != null && !archivo.isEmpty()) {
-            if (carpetaDestino.exists()) {
-                File archivoDestino = new File(carpetaDestino, archivo.getOriginalFilename());
-                archivo.transferTo(archivoDestino);
-              
-              postulante.setTieneArchivo(true);
-                
-              mensajeArchivo = " y archivo subido.";
-           
-            } else {
-              
-                mensajeArchivo = " (no se encontró la carpeta para guardar el archivo).";
-            }
-        } else {
-           
-            mensajeArchivo = " (sin CV adjunto).";
-        }
-
+        
         servicioPostulantes.agregar(postulante);
 
-        attributes.addFlashAttribute("mensaje",
-                "Postulante " + postulante.getUsuario() + " registrado correctamente" + mensajeArchivo);
+        
+        if (!archivo.isEmpty()) {
+            String tipoContenido = archivo.getContentType();
 
-        return "redirect:/postulantes/agregar";
+            if (!"application/pdf".equals(tipoContenido)) {
+                throw new ExcepcionBIOSWork("Tipo de archivo no permitido. Solo se aceptan archivos PDF.");
+            }
+
+            UtilidadesArchivos.guardarComoPDF(archivo.getBytes(), rutaImagenesPostulantes, postulante.getUsuario().toString());
+            postulante.setTieneArchivo(true);
+            servicioPostulantes.modificar(postulante);
+        }
+
+        attributes.addFlashAttribute("mensaje", "Postulante registrado con éxito.");
+       
+
+          return "redirect:/login";
 
     } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("postulante", postulante);
-        model.addAttribute("error", "¡ERROR! " + e.getMessage());
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
         return "postulantes/agregarPostulante";
 
     } catch (MaxUploadSizeExceededException | IOException e) {
-        attributes.addFlashAttribute("mensaje", "Postulante registrado. ¡ADVERTENCIA! No se pudo subir el archivo.");
-        return "redirect:/postulantes/agregar";
+        attributes.addFlashAttribute("mensaje", "Postulante agregado. ¡ADVERTENCIA! No se pudo subir el archivo.");
+        return "redirect:/postulantes";
     }
 }
 
 
+
+
+
+
+
+   
+   @GetMapping("/vercv")
+public String mostrarArchivos(Model model) {
+    File carpeta = new File(rutaImagenesPostulantes);  // usa la ruta correcta desde application.properties
+    String[] archivos = carpeta.exists() ? carpeta.list() : new String[0];
+
+    model.addAttribute("archivos", archivos);
+    return "postulantes/verCv"; 
+
+}
+
+    
 @GetMapping("/perfil") 
 public String mostrarPerfil(Principal principal, Model model) {
     try {
@@ -234,7 +238,11 @@ public String procesarModificacion(
     @GetMapping("/eliminar")
 public String mostrarEliminarCuenta() {
     return "postulantes/eliminarPostulante"; 
+
+
 }
+
+
 
 @PostMapping("/eliminar")
 public String procesarEliminarCuenta(HttpServletRequest request, Model model, RedirectAttributes attributes) {
@@ -245,22 +253,37 @@ public String procesarEliminarCuenta(HttpServletRequest request, Model model, Re
             throw new ExcepcionBIOSWork("Debes ingresar a tu cuenta para poder eliminarla.");
         }
 
+        String nombreUsuario = authentication.getName();
+
         
-        servicioPostulantes.eliminar(authentication.getName());
+        UtilidadesArchivos.eliminarArchivo(rutaImagenesPostulantes + "/" + nombreUsuario + ".pdf");
+
+        
+        servicioPostulantes.eliminar(nombreUsuario);
 
         
         new SecurityContextLogoutHandler().logout(request, null, null);
         SecurityContextHolder.getContext().setAuthentication(null);
 
         attributes.addFlashAttribute("mensaje", "Cuenta eliminada con éxito.");
-        return "redirect:/"; // redirige al home
+        return "redirect:/";
     } catch (ExcepcionBIOSWork e) {
         model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
         return "postulantes/eliminarPostulante";
     }
 }
+}
 
-  }
+
+
+
+
+
+
+
+
+  
+
 
 
 

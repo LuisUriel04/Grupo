@@ -9,7 +9,7 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Usuario;
 
 public interface IRepositorioUsuario extends JpaRepository<Usuario, String> { 
 
-    // Este método es crucial para la búsqueda y carga de roles
+    
     @EntityGraph(attributePaths = {"roles"})
     Optional<Usuario> findByUsuario(String usuario);
 }

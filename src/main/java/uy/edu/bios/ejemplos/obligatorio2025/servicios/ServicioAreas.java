@@ -6,12 +6,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.jpa.domain.Specification;
+
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBajaLogica;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionNoExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionYaExiste;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
+
 import uy.edu.bios.ejemplos.obligatorio2025.repositorio.IRepositorioAreas;
+import uy.edu.bios.ejemplos.obligatorio2025.repositorio.especificaciones.EspecificacionesArea;
 
 @Service
 @Primary
@@ -25,13 +29,22 @@ public class ServicioAreas implements IServicioAreas {
         return repo.findAll();
     }
 
-    @Override
-    public List<Area> buscar(String criterioNombre) {
-        if (criterioNombre == null || criterioNombre.isBlank()) {
-            return repo.findAll();
-        }
-        return repo.findByNombre(criterioNombre); 
+    
+
+ 
+
+@Override
+public List<Area> buscarPorNombre(String criterio) {
+    
+    Specification<Area> spec = EspecificacionesArea.descripcionContiene(criterio);
+
+    
+    if (spec != null) {
+        return repo.findAll(spec);
+    } else {
+        return repo.findAll(); 
     }
+}
 
     @Override
     public Area obtenerPorId(Long id) {

@@ -22,6 +22,7 @@ import org.springframework.validation.BindingResult;
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
+
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Oferta;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulacion;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Postulante;
@@ -50,6 +51,22 @@ public class ControladorOfertas {
     private void cargarAreasEnModelo(Model model) {
         model.addAttribute("areasDisponibles", servicioAreas.listar());
     }
+
+
+/*  @GetMapping
+    public String mostrarIndex(String criterio, Model model) {
+        List<Oferta> oferta = servicioOfertas.buscarPorTitulo(criterio);
+
+        model.addAttribute("ofertas", oferta);
+
+        return "ofertas/listaOfertas"; 
+            
+       
+    
+    } */
+
+ 
+
 
   @GetMapping("/detalle/{id}")
 public String verDetalleOferta(@PathVariable Integer id, Model model) throws ExcepcionBIOSWork {
@@ -190,7 +207,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
 
 
     
-    @GetMapping({"", "/", "/listar", "/listaOfertas"})
+   @GetMapping({"", "/", "/listar", "/listaOfertas"})
     public String listarOfertas(Model model, Principal principal) {
         try {
             List<Oferta> listaOfertas = servicioOfertas.listarPorCliente(principal.getName());
@@ -202,8 +219,8 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
             model.addAttribute("ofertas", new ArrayList<Oferta>());
             cargarAreasEnModelo(model);
             return "ofertas/listaOfertas";
-        }
-    }
+       } 
+     } 
 
     @GetMapping("/vigentes")
     public String mostrarVigentes(@RequestParam(required = false) String soloNoPostuladas,
