@@ -15,7 +15,7 @@ import uy.edu.bios.ejemplos.obligatorio2025.modelo.Cliente;
 public interface IRepositorioClientes extends JpaRepository<Cliente, String>, JpaSpecificationExecutor<Cliente> {
     
      // BuscaMos por RUT
-    Optional<Cliente> findByRut(Long rut);
+    Optional<Cliente> findByRut(String rut);
 
     Optional<Cliente> findByUsuario(String usuario);
 

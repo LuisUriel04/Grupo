@@ -1,6 +1,4 @@
-
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -63,8 +61,9 @@
         </form>
     </th:block>
 
-    <!-- Fragmento de listado de clientes -->
-    <th:block th:fragment="listado-clientes">
+    
+           
+           <th:block th:fragment="listado-clientes">
         <table class="listado">
             <thead>
                 <tr>
@@ -75,30 +74,49 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="cliente : ${clientes}">
+                <tr th:each="cliente : ${clientes}" th:if="${cliente != null}">
                     <td th:text="${cliente.rut}"></td>
                     <td th:text="${cliente.nombre}"></td>
                     <td th:text="${cliente.url}"></td>
-                    <td>
-                        <a th:href="@{/clientes/modificar(usuario=${cliente.usuario})}">Modificar</a> |
-
-                        <!-- FORMULARIO PARA ELIMINAR -->
+                    
+                    <td class="acciones">
+                        
+                        <a th:href="@{/clientes/detalle/{rut}(rut=${cliente.usuario})}" title="Ver Detalle">
+                            <i class="icono icono-ver"></i>
+                        </a>
+                        
+                        &nbsp;&nbsp;
+                        
+                        <a th:href="@{/clientes/modificar(usuario=${cliente.usuario})}" title="Modificar">
+                            <i class="icono icono-modificar"></i>
+                        </a>
+                        
+                        &nbsp;&nbsp;
+                        
                         <form th:action="@{/clientes/eliminar}" method="post" style="display:inline;">
                             <input type="hidden" name="usuario" th:value="${cliente.usuario}" />
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-                            <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este cliente?');">
-                                Eliminar
+                            
+                            <button type="submit" 
+                                    class="icono" 
+                                    title="Eliminar"
+                                    onclick="return confirm('¿Seguro que quieres eliminar a ' + ${cliente.nombre} + '?');">
+                                <i class="icono icono-eliminar"></i>
                             </button>
-                        </form> |
-
-                        <a th:href="@{/clientes/detalle/{rut}(rut=${cliente.usuario})}">Detalle</a>
+                        </form>
                     </td>
-                </tr>
+                    </tr>
+            </tbody>
+        </table>
+    </th:block>
+           
+           
+           
             </tbody>
         </table>
     </th:block>
 
-    <!-- Fragmento de acciones -->
+    
     <th:block th:fragment="acciones-cliente">
         <div class="acciones-entidad">
             <a th:href="@{/clientes}" class="boton">Volver al listado</a>
@@ -107,3 +125,6 @@
 
 </body>
 </html>
+
+
+ 

@@ -48,9 +48,7 @@
 
             <div style="margin-top: 20px;">
                 
-                <form th:action="@{/mioferta/vaciar}" method="post" class="en-linea">
-                    <input type="submit" value="Vaciar Selección" class="btn btn-alerta" />
-                </form>
+               
 
                 
                 <form sec:authorize="hasAuthority('postulante')"
@@ -63,7 +61,7 @@
             </div>
 
             <p sec:authorize="isAnonymous()" style="margin-top: 20px;">
-                Ingresá a <a th:href="@{/login}">tu cuenta</a> para realizar el pedido...
+                Ingresá a <a th:href="@{/login}">tu cuenta</a> para realizar la postulacion
             </p>
         </div>
 
@@ -76,117 +74,4 @@
 </body>
 </html>
 
-  <!-- <!DOCTYPE html>
-<html lang="es"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{fragmentos/plantilla-maestra::html(titulo='BIOS WORK - Mi Oferta', contenido=~{::body})}">
-<head>
-</head>
-
-
-<body th:remove="tag">
-    <div class="contenedor-centrado">
-        <h1 class="texto-centro">Mi Postulación</h1>
-
-        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
-              
-          <div th:if="${error}" class="error texto-centro" style="margin-bottom: 20px;">
-            <p th:text="${error}" style="color: red; font-weight: bold;"></p>
-        </div>
-
-        
-        <h2 class="texto-centro" style="margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
-            Mis Postulaciones Activas
-        </h2>
-
-        <div th:if="${ofertasPostuladas != null and not #lists.isEmpty(ofertasPostuladas)}">
-            <table class="listado">
-                <tr>
-                    <th>TÍTULO</th>
-                    <th>DESCRIPCIÓN</th>
-                    <th>ÁREA</th>
-                    <th>CIERRE</th>
-                    <th>ACCIÓN</th>
-                </tr>
-                
-                                <tr th:each="o : ${ofertasPostuladas}">
-                    <td th:text="${o.titulo}" class="texto-centro"></td>
-                    <td th:text="${o.descripcion}"></td>
-                    <td th:text="${o.area.nombre}" class="texto-centro"></td>
-                    <td th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}" class="texto-centro"></td>
-                    <td>
-                                                <form th:action="@{/mioferta/cancelar}" method="post" class="en-linea">
-                            <input type="hidden" name="idOferta" th:value="${o.id}" /> 
-                            <input type="submit" value="Cancelar" class="btn btn-peligro btn-pequeno" 
-                                   onclick="return confirm('¿Estás seguro de cancelar tu postulación a esta oferta?');" />
-                        </form>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <p th:unless="${ofertasPostuladas != null and not #lists.isEmpty(ofertasPostuladas)}"
-           style="margin-top: 30px;">
-           No tienes postulaciones activas.
-        </p>
-        
-                        <h2 class="texto-centro" style="margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
-            Ofertas en Pre-selección (Pendientes de Postular)
-        </h2>
-        <div th:if="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}">
-            <table class="listado">
-                                <tr>
-                    <th>TÍTULO</th>
-                    <th>DESCRIPCIÓN</th>
-                    <th>ÁREA</th>
-                    <th>CIERRE</th>
-                    <th>ACCIÓN</th>
-                </tr>
-
-                                <tr th:each="o : ${ofertasSeleccionadas}">
-                    <td th:text="${o.titulo}" class="texto-centro"></td>
-                    <td th:text="${o.descripcion}"></td>
-                    <td th:text="${o.area.nombre}" class="texto-centro"></td>
-                    <td th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}" class="texto-centro"></td>
-                    <td>
-                                                <form th:action="@{/mioferta/quitarUnaOferta}" method="post" class="en-linea">
-                            <input type="hidden" name="id" th:value="${o.id}" />
-                            <input type="submit" value="Quitar" class="btn btn-peligro btn-pequeno" />
-                        </form>
-                    </td>
-                </tr>
-            </table>
-
-            <p>Añadí más ofertas haciendo <a th:href="@{/}">clic aquí</a>.</p>
-
-            <div style="margin-top: 20px;">
-                                <form th:action="@{/mioferta/vaciar}" method="post" class="en-linea">
-                    <input type="submit" value="Vaciar Selección" class="btn btn-alerta" />
-                </form>
-
-                                <form sec:authorize="hasAuthority('postulante')"
-                      th:action="@{/mioferta/postular}"
-                      method="post"
-                      class="en-linea"
-                      style="margin-left: 15px;">
-                    <input type="submit" value="Realizar Postulación" class="btn btn-exito btn-grande" />
-                </form>
-            </div>
-
-            <p sec:authorize="isAnonymous()" style="margin-top: 20px;">
-                Ingresá a <a th:href="@{/login}">tu cuenta</a> para realizar el pedido...
-            </p>
-        </div>
-
-                <p th:unless="${ofertasSeleccionadas != null and not #lists.isEmpty(ofertasSeleccionadas)}"
-           style="margin-top: 30px;">
-           Todavía no añadiste Ofertas. Hacé <a th:href="@{/}">clic aquí</a> para comenzar.
-        </p>
-    </div>
-</body>
-</html> 
-
  
-
-  -->

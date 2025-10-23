@@ -175,7 +175,7 @@ public List<Oferta> listarVigentesPorPostulante(String nombreUsuarioPostulante,
                         .anyMatch(p -> p.getPostulante() != null &&
                                        p.getPostulante().getUsuario().equals(nombreUsuarioPostulante));
 
-                // Retorna la oferta si cumple con el criterio de 'mostrarSoloNoPostuladas'
+               
                 return mostrarSoloNoPostuladas ? !postulado : postulado;
             })
             .collect(Collectors.toList());

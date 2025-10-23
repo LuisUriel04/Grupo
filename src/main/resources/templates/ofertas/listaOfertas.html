@@ -1,65 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
-      th:replace="~{fragmentos/plantilla-maestra::html('Ofertas ', ~{::#contenido})}"> 
+      th:replace="~{fragmentos/plantilla-maestra::html('Ofertas', ~{::#contenido})}"> 
 <head>
-    </head>
+</head>
 <body id="contenido">
 
+    <h2>Ofertas de trabajo</h2>
 
-  <h2>Ofertas de trabajo</h2>
+    <!-- Toolbar: Formulario de Búsqueda y Botón Agregar -->
+    <div class="toolbar">
+        <form th:action="@{/ofertas}" method="get" style="display:flex; gap:8px;">
+            <input type="text" name="q" placeholder="Título o Área" th:value="${param.q}" />
+            <button type="submit">Buscar</button>
+        </form>
+        <!-- Permisos: Asumo que solo "gerente" o "consultor" pueden agregar ofertas.
+             Si esta vista la ven todos, se debe añadir el th:if. -->
+        <a th:href="@{/ofertas/agregar}" class="btn-link">
+            <i class="icono icono-agregar"></i> Agregar Oferta
+        </a>
+    </div>
 
-  <!-- Barra superior: búsqueda y agregar -->
-  <div class="toolbar">
-    <form th:action="@{/ofertas}" method="get" style="display:flex; gap:8px;">
-      <input type="text" name="q" placeholder="Título o Área" th:value="${param.q}" />
-      <button type="submit">Buscar</button>
-    </form>
-    <a th:href="@{/ofertas/agregar}" class="btn-link">Agregar Oferta</a>
-  </div>
+    <!-- Mensajes -->
+    <div th:if="${mensaje}" th:text="${mensaje}" style="color:#0a6; font-weight: bold; margin-bottom: 15px;"></div>
+    <div th:if="${error}" th:text="${error}" style="color:#b00; font-weight: bold; margin-bottom: 15px;"></div>
 
-  <!-- Mensajes -->
-  <div th:if="${mensaje}" th:text="${mensaje}" style="color:#0a6;"></div>
-  <div th:if="${error}" th:text="${error}" style="color:#b00;"></div>
+    <!-- TABLA: CLASE CORREGIDA A 'listado' -->
+    <table class="listado" th:if="${ofertas != null}">
+        <thead>
+            <tr>
+                <th>TÍTULO</th>
+                <th>ÁREA</th>
+                <th>VACANTES</th>
+                <th>FECHA DE CIERRE</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="oferta : ${ofertas}">
+                <td th:text="${oferta.titulo}"></td>
+                <td th:text="${oferta.area.nombre}"></td>
+                <td th:text="${oferta.vacantes}">3</td>
+                <td th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}"></td>
+                <td class="acciones">
+                    <!-- ACCIONES CON ICONOS Y FORMATO LIMPIO -->
+                    
+                    <!-- 1. Modificar (Solo para personal autorizado) -->
+                    <a th:href="@{/ofertas/modificar/{id}(id=${oferta.id})}" title="Modificar">
+                        <i class="icono icono-modificar"></i>
+                    </a>
+                    &nbsp;&nbsp;
+                    
+                    <!-- 2. Eliminar (Usando POST para seguridad) -->
+                    <form th:action="@{/ofertas/eliminar}" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${oferta.id}" />
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" 
+                                class="icono" 
+                                title="Eliminar"
+                                onclick="return confirm('¿Está seguro de eliminar la oferta: ' + ${oferta.titulo} + '?');">
+                            <i class="icono icono-eliminar"></i>
+                        </button>
+                    </form>
+                    &nbsp;&nbsp;
 
-  <!-- Tabla -->
-  <table class="tabla" th:if="${ofertas != null}">
-    <thead>
-      <tr>
-        <th>TÍTULO</th>
-        <th>ÁREA</th>
-        <th>VACANTES</th>
-        <th>FECHA DE CIERRE</th>
-        <th>ACCIONES</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr th:each="oferta : ${ofertas}">
-        <td th:text="${oferta.titulo}">Desarrollador Java</td>
-        <td th:text="${oferta.area.nombre}">Tecnología y Sistemas</td>
-        <td th:text="${oferta.vacantes}">3</td>
-        <td th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}">29/12/2025</td>
-        <td class="acciones">
-          <a th:href="@{'/ofertas/modificar/' + ${oferta.id}}">Modificar</a>
-          <span>|</span>
-          <a th:href="@{'/ofertas/eliminar/' + ${oferta.id}}"
-             onclick="return confirm('¿Está seguro de eliminar esta oferta?');">Eliminar</a>
-          <span>|</span>
-          <a th:href="@{'/ofertas/detalle/' + ${oferta.id}}">Detalle</a>
-          <span>|</span>
-          <a th:href="@{'/ofertas/postulantes/' + ${oferta.id}}">Ver Postulantes</a>
-        </td>
-      </tr>
-      <tr th:if="${#lists.isEmpty(ofertas)}">
-        <td colspan="5">No se han encontrado ofertas de trabajo publicadas.</td>
-      </tr>
-    </tbody>
-  </table>
+                    <!-- 3. Detalle (Ver) -->
+                    <a th:href="@{/ofertas/detalle/{id}(id=${oferta.id})}" title="Ver Detalle">
+                        <i class="icono icono-ver"></i>
+                    </a>
+                    &nbsp;&nbsp;
 
-  <!-- Contador -->
-  <div class="contador" th:if="${ofertas != null}">
-    Cantidad de ofertas: <span th:text="${ofertas.size()}">0</span>
-  </div>
+                    <!-- 4. Ver Postulantes -->
+                    <a th:href="@{/ofertas/postulantes/{id}(id=${oferta.id})}" title="Ver Postulantes">
+                         <!-- Puedes usar el icono de 'ver' o si tienes uno específico para personas, usarlo aquí -->
+                        <i class="icono icono-ver"></i> Postulantes
+                    </a>
+
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ofertas)}">
+                <td colspan="5" style="text-align: center; font-style: italic;">
+                    No se han encontrado ofertas de trabajo publicadas.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Contador -->
+    <div class="contador" th:if="${ofertas != null}" style="margin-top: 15px;">
+        Cantidad de ofertas: <span th:text="${ofertas.size()}">0</span>
+    </div>
 
 </body>
 </html>
+
+

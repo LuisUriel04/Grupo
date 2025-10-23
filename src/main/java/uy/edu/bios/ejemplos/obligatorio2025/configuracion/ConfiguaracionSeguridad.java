@@ -45,6 +45,7 @@ public class ConfiguaracionSeguridad {
         http
             .authorizeHttpRequests(autorize -> autorize
                 .requestMatchers("/CSS/**").permitAll()
+                .requestMatchers("/imagenes/**").permitAll()
                 .requestMatchers("/").permitAll()
                 .requestMatchers("/postulantes/agregar", "/postulantes/agregar/**").permitAll()
                // .requestMatchers("/postulantes/registro", "/postulantes/registro/**").permitAll()
@@ -105,5 +106,5 @@ public class ConfiguaracionSeguridad {
 
         return http.build();
     }  
-//////////////////17/10/2025
+
 } 

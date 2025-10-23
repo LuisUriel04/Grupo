@@ -53,18 +53,6 @@ public class ControladorOfertas {
     }
 
 
-/*  @GetMapping
-    public String mostrarIndex(String criterio, Model model) {
-        List<Oferta> oferta = servicioOfertas.buscarPorTitulo(criterio);
-
-        model.addAttribute("ofertas", oferta);
-
-        return "ofertas/listaOfertas"; 
-            
-       
-    
-    } */
-
  
 
 
@@ -92,41 +80,50 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
     }
 
 
-     @PostMapping("/agregar")
-     public String procesarAgregar(@ModelAttribute @Valid Oferta oferta, BindingResult result,
-                              Model model, Principal principal) {
+    
 
-    // Si no seleccionó área, agregamos un error manual
-    if (oferta.getArea() == null || oferta.getArea().getId() == null) {
-        result.rejectValue("area", "NotNull.oferta.area", "La oferta debe estar asociada a un área.");
-    }
+    @PostMapping("/agregar")
+public String procesarAgregar(
+        @Valid @ModelAttribute Oferta oferta,
+        BindingResult result,
+        Model model,
+        Principal principal) {
 
+    
     if (result.hasErrors()) {
-        cargarAreasEnModelo(model);
+        model.addAttribute("areas", servicioAreas.listar());
         return "ofertas/formAgregar";
     }
 
     try {
+        
         Cliente cliente = servicioClientes.buscarPorNombre(principal.getName());
-        if (cliente == null) throw new ExcepcionBIOSWork("No se encontró el cliente logueado.");
+        if (cliente == null)
+            throw new ExcepcionBIOSWork("No se encontró el cliente logueado.");
 
-        // Ahora sí, obtenemos el área de la BD
+        
         Area area = servicioAreas.obtenerPorId(oferta.getArea().getId());
+        if (area == null)
+            throw new ExcepcionBIOSWork("El área seleccionada no existe.");
+
+       
         oferta.setCliente(cliente);
         oferta.setArea(area);
         oferta.setFechaPub(LocalDate.now());
 
+        
         servicioOfertas.agregar(oferta);
+
+        
         return "redirect:/ofertas";
 
     } catch (ExcepcionBIOSWork e) {
-        model.addAttribute("mensaje", "Error al agregar la oferta: " + e.getMessage());
-        cargarAreasEnModelo(model);
+        model.addAttribute("mensaje",   e.getMessage());
+        model.addAttribute("areas", servicioAreas.listar());
         return "ofertas/formAgregar";
     }
 }
 
-    
     
 
     @GetMapping("/modificar/{id}")
@@ -166,7 +163,7 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
                 throw new ExcepcionBIOSWork("Acceso Denegado. No tiene permisos para modificar esta oferta.");
             }
 
-            // Obtener área por id (nuevo cambio)
+            
             Area area = servicioAreas.obtenerPorId(oferta.getArea().getId());
             if (area == null) {
                 model.addAttribute("mensaje", "Área de trabajo seleccionada no válida.");
@@ -222,36 +219,41 @@ public String verDetalleOferta(@PathVariable Integer id, Model model) throws Exc
        } 
      } 
 
-    @GetMapping("/vigentes")
-    public String mostrarVigentes(@RequestParam(required = false) String soloNoPostuladas,
-                                  @RequestParam(required = false) String nombre,
-                                  Model model, Principal principal) {
-        try {
-            cargarAreasEnModelo(model);
-            String usuarioLogueado = principal != null ? principal.getName() : null;
-            List<Oferta> ofertas;
+@GetMapping("/postulaciones")
+public String mostrarVigentes(@RequestParam(required = false) String soloNoPostuladas,
+                              Model model,
+                              Principal principal) {
+    try {
+        String usuarioLogueado = principal != null ? principal.getName() : null;
+        List<Oferta> ofertas;
 
-            if (usuarioLogueado != null && "true".equalsIgnoreCase(soloNoPostuladas)) {
-                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, true, nombre);
-            } else if (usuarioLogueado != null) {
-                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, false, nombre);
+        if (usuarioLogueado != null) {
+            if ("true".equalsIgnoreCase(soloNoPostuladas)) {
+               
+                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, true, null);
             } else {
-                ofertas = (nombre != null && !nombre.isEmpty() && !"0".equals(nombre))
-                          ? servicioOfertas.listarPorArea(nombre)
-                          : servicioOfertas.listar();
+                
+                ofertas = servicioOfertas.listarVigentesPorPostulante(usuarioLogueado, false, null);
             }
-
-            model.addAttribute("ofertas", ofertas);
-            model.addAttribute("soloNoPostuladas", soloNoPostuladas);
-            model.addAttribute("areaSeleccionada", nombre);
-        } catch (ExcepcionBIOSWork e) {
-            model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
-            model.addAttribute("ofertas", new ArrayList<Oferta>());
-            cargarAreasEnModelo(model);
+        } else {
+            
+            ofertas = servicioOfertas.listar();
         }
 
-        return "ofertas/vigentes";
+        model.addAttribute("ofertas", ofertas);
+        model.addAttribute("soloNoPostuladas", soloNoPostuladas);
+    } catch (ExcepcionBIOSWork e) {
+        model.addAttribute("mensaje", "¡ERROR! " + e.getMessage());
+        model.addAttribute("ofertas", new ArrayList<Oferta>());
     }
+
+    return "ofertas/postulaciones";
+}
+
+
+
+
+
 
 
 @GetMapping("/postulantes/{idOferta}")
@@ -259,7 +261,7 @@ public String mostrarPostulantes(@PathVariable Integer idOferta, Model model) {
     try {
         List<Postulacion> postulaciones = servicioOfertas.listarPostulacionesPorOferta(idOferta);
 
-        // Lista “plana” de postulantes para que la vista itere sin problemas:
+      
         List<Postulante> postulantes = postulaciones.stream()
                 .map(Postulacion::getPostulante)
                 .filter(Objects::nonNull)

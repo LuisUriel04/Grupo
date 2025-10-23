@@ -26,17 +26,17 @@ public class Postulacion {
     @NotNull
     private LocalDateTime fechaPos;
 
-    // Constructor vacío
+    
     public Postulacion() {}
 
-    // Constructor completo
+    
     public Postulacion(Postulante postulante, Oferta oferta, LocalDateTime fechaPos) {
         this.postulante = postulante;
         this.oferta = oferta;
         this.fechaPos = fechaPos;
     }
 
-    // Getters y setters
+    
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

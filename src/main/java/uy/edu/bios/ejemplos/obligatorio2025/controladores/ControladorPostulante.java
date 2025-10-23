@@ -130,7 +130,7 @@ public String procesarAgregar(@ModelAttribute @Valid Postulante postulante, Bind
    
    @GetMapping("/vercv")
 public String mostrarArchivos(Model model) {
-    File carpeta = new File(rutaImagenesPostulantes);  // usa la ruta correcta desde application.properties
+    File carpeta = new File(rutaImagenesPostulantes);  
     String[] archivos = carpeta.exists() ? carpeta.list() : new String[0];
 
     model.addAttribute("archivos", archivos);

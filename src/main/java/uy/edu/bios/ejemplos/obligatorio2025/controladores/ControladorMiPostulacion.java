@@ -96,7 +96,7 @@ public class ControladorMiPostulacion {
         try {
             String nombreUsuario = principal.getName(); 
             servicioMiOferta.cancelarPostulacion(nombreUsuario, idOferta); 
-            attributes.addFlashAttribute("mensaje", "✅ Postulación cancelada.");
+            attributes.addFlashAttribute("mensaje", " Postulación cancelada.");
             return "redirect:/mioferta"; 
 
         } catch (Exception e) {

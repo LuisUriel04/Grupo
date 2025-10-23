@@ -14,7 +14,7 @@ import org.springframework.validation.BindingResult;
 
 import uy.edu.bios.ejemplos.obligatorio2025.excepciones.ExcepcionBIOSWork;
 import uy.edu.bios.ejemplos.obligatorio2025.modelo.Area;
-import uy.edu.bios.ejemplos.obligatorio2025.modelo.Consultor;
+
 import uy.edu.bios.ejemplos.obligatorio2025.servicios.IServicioAreas;
 
 @Controller

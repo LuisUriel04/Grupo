@@ -27,9 +27,6 @@
     <div class="mt-4">
         <a th:href="@{/ofertas}" class="btn btn-secondary">Volver a la lista</a>
         
-        <span sec:authorize="hasAuthority('cliente')">
-            <a th:href="@{'/ofertas/modificar/' + ${oferta.id}}" class="btn btn-warning">Modificar</a>
-        </span>
         
         <span sec:authorize="hasAuthority('postulante')">
             <a th:href="@{'/postulaciones/postular/' + ${oferta.id}}" class="btn btn-success">Postularme</a>

@@ -93,11 +93,7 @@ public void eliminar(String usuario) throws ExcepcionBIOSWork {
 
 
 
-    
-  /*   @Override
-public Cliente obtenerPorUsuario(String usuario) {
-    return repositorioClientes.findByUsuario(usuario).orElse(null);
-} */
+ 
 
 
 }

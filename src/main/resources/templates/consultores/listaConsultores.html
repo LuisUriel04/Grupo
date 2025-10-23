@@ -1,12 +1,11 @@
-
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/plantilla-maestra::html('Consultores', ~{::#contenido})}">
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    
+    <link rel="stylesheet" th:href="@{/css/estilos.css}"> 
 </head>
 
 <body id="contenido">
@@ -15,17 +14,22 @@
 
         <div th:if="${mensaje}" class="mensaje-alerta mensaje-info" th:text="${mensaje}"></div>
 
+        
         <p>
-            <a th:href="@{/consultores/agregar}" class="btn btn-exito">Nuevo Consultor</a>
+            <a th:href="@{/consultores/agregar}" class="btn-link" title="Agregar Consultor">
+                <i class="icono icono-agregar"></i> Nuevo Consultor
+            </a>
         </p>
 
+        
         <form th:action="@{/consultores}" method="get" class="formulario-busqueda">
             <input type="text" name="criterio" placeholder="Buscar por Usuario" th:value="${criterio}" />
             <button type="submit" class="btn btn-primario">Buscar</button>
             <a th:href="@{/consultores}" class="btn btn-secundario">Limpiar Búsqueda</a>
         </form>
 
-        <table class="tabla">
+        
+        <table class="listado">
             <thead>
                 <tr>
                     <th>Usuario</th>
@@ -35,14 +39,37 @@
             <tbody>
                 <tr th:each="c : ${consultores}">
                     <td th:text="${c.usuario}"></td>
-                    <td>
-                        <a th:href="@{/consultores/{usuario}(usuario=${c.usuario})}" class="btn btn-primario">Ver</a>
-                        <a th:href="@{/consultores/modificar(usuario=${c.usuario})}" class="btn btn-alerta">Editar</a>
-                        <a th:href="@{/consultores/eliminar(usuario=${c.usuario})}" class="btn btn-peligro">Eliminar</a>
+                    <td class="acciones">
+                        
+                       
+                        <a th:href="@{/consultores/{usuario}(usuario=${c.usuario})}" title="Ver Detalle">
+                            <i class="icono icono-ver"></i>
+                        </a>
+                        &nbsp;&nbsp;
+                        
+                       
+                        <a th:href="@{/consultores/modificar(usuario=${c.usuario})}" title="Modificar">
+                            <i class="icono icono-modificar"></i>
+                        </a>
+                        &nbsp;&nbsp;
+                        
+                       
+                       
+                        <form th:action="@{/consultores/eliminar}" method="post" style="display:inline">
+                            <input type="hidden" name="usuario" th:value="${c.usuario}" />
+                            <!-- Si la eliminación requiere un token CSRF, este campo es vital -->
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" /> 
+                            <button type="submit" 
+                                    class="icono" 
+                                    title="Eliminar"
+                                    onclick="return confirm('¿Está seguro de eliminar al consultor ' + ${c.usuario} + '?');">
+                                <i class="icono icono-eliminar"></i>
+                            </button>
+                        </form>
                     </td>
                 </tr>
                 <tr th:if="${consultores == null or #lists.isEmpty(consultores)}">
-                    <td colspan="2">No hay consultores cargados.</td>
+                    <td colspan="2" style="text-align: center; font-style: italic;">No hay consultores cargados.</td>
                 </tr>
             </tbody>
         </table>
@@ -50,3 +77,6 @@
 </body>
 
 </html>
+
+
+ 

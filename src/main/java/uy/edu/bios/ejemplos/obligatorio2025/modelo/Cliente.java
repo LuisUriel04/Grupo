@@ -5,15 +5,14 @@ package uy.edu.bios.ejemplos.obligatorio2025.modelo;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
 
 import java.util.List;
 
-
-
-
+import org.hibernate.validator.constraints.URL;
 
 import jakarta.persistence.Column;
 
@@ -31,11 +30,11 @@ import jakarta.persistence.Table;
 @Table(name = "clientes")
 public class Cliente extends Usuario {
 
-    @NotNull
-    @Digits(integer = 8, fraction = 0, message = "El RUT debe tener exactamente 8 dígitos")
-    @Column(unique = true) 
-   
-    private Long rut;
+@NotBlank
+@Size(min = 8, max = 8)
+@Pattern(regexp = "\\d{8}", message = "El RUT debe contener exactamente 8 dígitos numéricos.")
+@Column(unique = true, length = 8) 
+private String rut;
      
     @NotBlank
     @Size(max=30)
@@ -45,8 +44,9 @@ public class Cliente extends Usuario {
     
     
    
-      @Column(nullable = true, length = 50) 
-    private String url;
+@URL
+@Column(nullable = true, length = 50) 
+private String url;
 
 
        
@@ -63,11 +63,11 @@ public class Cliente extends Usuario {
 
     
 
-    public Long getRut() {
+    public String getRut() {
         return rut;
     }
 
-    public void setRut(Long rut) {
+    public void setRut(String rut) {
         this.rut = rut;
     }
 
@@ -111,7 +111,7 @@ public class Cliente extends Usuario {
     }
 
 public Cliente(String usuario, String password, boolean activo,
-               Long rut, String nombre, String url, 
+               String rut, String nombre, String url, 
                List<Oferta> ofertas, Consultor consultor) {
     super(usuario, password, activo);
     

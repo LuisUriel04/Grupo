@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/plantilla-maestra :: html('Ofertas Vigentes', ~{::body})}">
+      th:replace="~{fragmentos/plantilla-maestra :: html('Ofertas Postulaciones', ~{::body})}">
 
 <head>
     <title>Ofertas Vigentes</title>
@@ -16,7 +16,7 @@
     <p th:if="${error}" th:text="${error}" class="mensaje-error texto-centro"></p>
 
     <div class="contenedor-filtros texto-centro">
-        <form th:action="@{/ofertas/vigentes}" method="get" class="form-filtros">
+        <form th:action="@{/ofertas/postulaciones}" method="get" class="form-filtros">
             <label>Filtrar por:</label>
             <select name="soloNoPostuladas" onchange="this.form.submit()">
                 <option th:value="false" th:selected="${!(soloNoPostuladas ?: false)}">Postuladas</option>
