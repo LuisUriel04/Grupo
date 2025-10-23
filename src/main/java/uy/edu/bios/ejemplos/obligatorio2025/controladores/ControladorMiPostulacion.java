@@ -32,7 +32,7 @@ public class ControladorMiPostulacion {
  
       @GetMapping
     public String mostrarIndex(Model model) {
-        // La plantilla usará este nombre: 'ofertasSeleccionadas'
+       
         model.addAttribute("ofertasSeleccionadas", servicioMiOferta.getPostulacionesSeleccionadas());
         return "mi-oferta/index";
     }  
@@ -62,7 +62,7 @@ public class ControladorMiPostulacion {
         return "redirect:/mioferta";
     }
 
-    @PostMapping("/postular") // CLOUD 
+    @PostMapping("/postularCarrito") 
     public String realizar(Principal principal, Model model, RedirectAttributes attributes) {
         try {
             if (principal == null || principal instanceof AnonymousAuthenticationToken) {
@@ -78,6 +78,8 @@ public class ControladorMiPostulacion {
 
             attributes.addFlashAttribute("mensaje", "Tu postulación fue realizada con éxito.");
             return "redirect:/";
+           //return "redirect:/ofertas/postulaciones";
+
 
         } catch (ExcepcionBIOSWork e) {
             model.addAttribute("mensaje", "¡!ERROR!!!! " + e.getMessage());
@@ -85,6 +87,40 @@ public class ControladorMiPostulacion {
             return "mi-oferta/index";
         }
     } 
+
+    @PostMapping("/postularIndividual") 
+    public String postularIndividual(
+            @RequestParam("idOferta") Integer idOferta,
+            Principal principal,
+            RedirectAttributes attributes) {
+
+        // 1. Verificar autenticación
+        if (principal == null || principal instanceof AnonymousAuthenticationToken) {
+            attributes.addFlashAttribute("error", "Debes iniciar sesión para postularte.");
+            return "redirect:/ofertas/postulaciones"; // Volver al listado
+        }
+
+        try {
+            String nombreUsuario = principal.getName();
+            
+            // 2. Ejecutar la postulación individual (debes tener este método en el servicio).
+            servicioMiOferta.postularAunaOferta(nombreUsuario, idOferta); 
+
+            attributes.addFlashAttribute("mensaje", "Te has postulado con éxito a la oferta.");
+            
+            // Redirigir de nuevo a la vista que muestra las ofertas vigentes
+            return "redirect:/ofertas/postulaciones"; 
+
+        } catch (ExcepcionBIOSWork e) {
+            attributes.addFlashAttribute("error", "Error al postular: " + e.getMessage());
+            return "redirect:/ofertas/postulaciones"; 
+        } catch (Exception e) {
+            attributes.addFlashAttribute("error", "Error interno al procesar la postulación: " + e.getMessage());
+            return "redirect:/ofertas/postulaciones"; 
+        }
+    }
+
+
 
     @PostMapping("/cancelar") 
  

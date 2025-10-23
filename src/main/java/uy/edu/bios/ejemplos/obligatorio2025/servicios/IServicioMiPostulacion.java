@@ -31,10 +31,11 @@ public interface IServicioMiPostulacion {
 
     void cancelarPostulacion(String nombreUsuario, Integer idOferta) throws ExcepcionBIOSWork;
 
-   
-
-
+   void postularAunaOferta(String nombreUsuario, Integer idOferta) throws ExcepcionBIOSWork; 
 }
+
+
+
 
 
 

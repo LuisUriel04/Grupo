@@ -12,15 +12,14 @@
 
     <h1 class="texto-centro">Ofertas Laborales</h1>
 
-    <!-- Mensaje de error -->
+   
     <div th:if="${error}" class="texto-centro" style="margin-bottom: 20px;">
         <p th:text="${error}" style="color: red; font-weight: bold;"></p>
     </div>
 
-    <!-- Mensaje informativo -->
     <p th:replace="~{fragmentos/parrafo-mensaje(clases='texto-centro')}"></p>
 
-    <!-- Filtro de postulación -->
+   
     <div class="contenedor-filtro" style="margin-bottom: 20px; text-align: center;">
         <form th:action="@{/ofertas/postulaciones}" method="get">
             <span sec:authorize="hasAuthority('postulante')">

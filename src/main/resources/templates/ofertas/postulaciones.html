@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/plantilla-maestra :: html('Ofertas Postulaciones', ~{::body})}">
 
@@ -44,6 +44,82 @@
                 <form th:if="${soloNoPostuladas}" th:action="@{/postulaciones/postular}" method="post" style="display:inline;">
                     <input type="hidden" name="idOferta" th:value="${o.id}" />
                   
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${ofertas == null or #lists.isEmpty(ofertas)}" class="texto-centro">
+        <p>No hay ofertas vigentes para mostrar.</p>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/plantilla-maestra :: html('Ofertas Postulaciones', ~{::body})}">
+
+<head>
+    <title>Ofertas Vigentes</title>
+</head>
+
+<body th:remove="tag">
+    <h1 class="texto-centro">Ofertas Vigentes</h1>
+
+    <div class="texto-centro" style="margin-bottom: 20px;">
+        <a th:href="@{/}" class="boton-principal">Volver a la Página Principal</a>
+    </div>
+
+    <p th:if="${mensaje}" th:text="${mensaje}" class="mensaje-exito texto-centro"></p>
+    <p th:if="${error}" th:text="${error}" class="mensaje-error texto-centro"></p>
+
+    <div class="contenedor-filtros texto-centro">
+        <form th:action="@{/ofertas/postulaciones}" method="get" class="form-filtros">
+            <label>Filtrar por:</label>
+            <select name="soloNoPostuladas" onchange="this.form.submit()">
+                <!-- 
+                SOLUCIÓN AL ERROR EL1001E: 
+                Nos aseguramos que (soloNoPostuladas ?: false) sea evaluado primero.
+                Si es null, usa 'false'. Luego negamos el resultado.
+                Si soloNoPostuladas es true, la primera opción NO se selecciona (false).
+                Si soloNoPostuladas es false o null, la primera opción SÍ se selecciona (true).
+                -->
+                <option th:value="false" th:selected="${!(soloNoPostuladas ?: false)}">Postuladas</option>
+                <option th:value="true" th:selected="${soloNoPostuladas ?: false}">Sin postular</option>
+            </select>
+            <button type="submit" style="display: none;">Aplicar filtro</button>
+        </form>
+    </div>
+
+    <div th:if="${ofertas != null and !#lists.isEmpty(ofertas)}" class="contenedor-ofertas">
+        <div th:each="o : ${ofertas}" class="tarjeta-oferta">
+            <h2 th:text="${o.titulo}">Título de la Oferta</h2>
+            <p><strong>Área:</strong> <span th:text="${o.area.nombre}"></span></p>
+            <p><strong>Descripción:</strong> <span th:text="${o.descripcion}"></span></p>
+            <p><strong>Vacantes:</strong> <span th:text="${o.vacantes}"></span></p>
+            <p>
+                <strong>Fecha de cierre:</strong>
+                <span th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy')}"></span>
+            </p>
+
+            <div class="acciones">
+                <!-- Botón Cancelar Postulación (Funciona si no está filtrado por 'soloNoPostuladas') -->
+                <form th:if="${!(soloNoPostuladas ?: false)}"
+                      th:action="@{/mioferta/cancelar}"
+                      method="post"
+                      style="display:inline;">
+                    <input type="hidden" name="idOferta" th:value="${o.id}" />
+                    <button type="submit" class="boton-cancelar">Cancelar Postulación</button>
+                </form>
+
+                <!-- Botón Postular (Funciona si está filtrado por 'soloNoPostuladas') -->
+                <form th:if="${soloNoPostuladas ?: false}"
+                      th:action="@{/mioferta/postularIndividual}"
+                      method="post"
+                      style="display:inline;">
+                    <input type="hidden" name="idOferta" th:value="${o.id}" />
+                    <button type="submit" class="boton-principal">Postular</button>
                 </form>
             </div>
         </div>

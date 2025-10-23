@@ -124,7 +124,53 @@ public void anadirUnaOferta(Integer id) throws ExcepcionBIOSWork {
     }
 
     
+   @Override 
+    @Transactional
+    public void postularAunaOferta(String nombreUsuario, Integer idOferta) throws ExcepcionBIOSWork {
+        
+        // 1. Obtener el Postulante
+        Postulante postulante = repositorioPostulantes.findById(nombreUsuario)
+                .orElseThrow(() -> new ExcepcionBIOSWork("No se encontró el postulante con nombre de usuario: " + nombreUsuario));
 
+        // 2. Obtener la Oferta
+        Oferta oferta = repositorioOfertas.findById(idOferta)
+                .orElseThrow(() -> new ExcepcionBIOSWork("La oferta con ID " + idOferta + " no existe."));
+
+        // 3. Validaciones
+        
+        // a. Límite de postulaciones vigentes (solo si se agrega una)
+        long cantidadActual = repositorioLineaPostulacion.countByPostulante(postulante);
+        if (cantidadActual >= 3) {
+            throw new ExcepcionBIOSWork("Ya tienes el límite de 3 postulaciones vigentes (incluyendo esta).");
+        }
+        
+        // b. Vigencia
+        if (oferta.getFechaCierre().isBefore(LocalDate.now())) {
+            throw new ExcepcionBIOSWork("La oferta " + oferta.getTitulo() + " ya venció. No se puede postular.");
+        }
+        
+        // c. Vacantes
+        if (oferta.getVacantes() <= 0) {
+            throw new ExcepcionBIOSWork("La oferta " + oferta.getTitulo() + " ya no tiene vacantes disponibles.");
+        }
+        
+        // d. Ya postulado
+        boolean yaPostulado = repositorioLineaPostulacion
+                .findByPostulanteAndOferta(postulante, oferta)
+                .isPresent();
+
+        if (yaPostulado) {
+            throw new ExcepcionBIOSWork("Ya te postulaste a la oferta: " + oferta.getTitulo());
+        }
+
+        // 4. Creación de la Postulación
+        Postulacion postulacion = new Postulacion(postulante, oferta, LocalDateTime.now());
+        repositorioLineaPostulacion.save(postulacion);
+        
+        // 5. Actualización de Vacantes
+        oferta.setVacantes(oferta.getVacantes() - 1);
+        repositorioOfertas.save(oferta);
+    }
 
 
 

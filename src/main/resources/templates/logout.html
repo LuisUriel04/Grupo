@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
-    <head>
-        <title>Local de Comida Rápida - Salir</title>
-    </head>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragmentos/plantilla-maestra :: html('BIOS WORK - Inicio', ~{::body})}">
+
+<head>
+    <title>Bios Work - Inicio</title>
+</head>
     <body th:remove="tag">
         <div class="texto-centro">
             <h1>Salir</h1>

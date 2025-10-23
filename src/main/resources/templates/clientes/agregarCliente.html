@@ -1,5 +1,5 @@
  
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" 
       th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
 <head>
@@ -18,4 +18,33 @@
         
     <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div> 	
 </body>
+</html> 
+
+<!-- <!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::#contenido})}">
+<head>
+    <title>Agregar Cliente</title> 
+</head>
+<body id="contenido">
+    <h1>Agregar Cliente</h1>
+
+    <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+   
+    <div class="formulario-contenedor"> 
+        
+        <div th:replace="~{fragmentos/formulario-clientes::formulario-cliente(
+            textoBoton='Agregar Cliente', 
+            deshabilitarClave=false, 
+            foco='usuario',
+            urlAccion=@{/clientes/agregar})}"></div>
+        
+       >
+        <div th:replace="~{fragmentos/formulario-clientes::acciones-cliente}"></div> 	
+    </div>
+    
+        
+</body>
 </html>
+ -->

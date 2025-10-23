@@ -51,13 +51,14 @@
                
 
                 
-                <form sec:authorize="hasAuthority('postulante')"
-                      th:action="@{/mioferta/postular}"
-                      method="post"
-                      class="en-linea"
-                      style="margin-left: 15px;">
-                    <input type="submit" value="Realizar Postulación" class="btn btn-exito btn-grande" />
+                         <form sec:authorize="hasAuthority('postulante')"
+                          th:action="@{/mioferta/postularCarrito}"
+                          method="post"
+                          class="en-linea"
+                          style="margin-left: 15px;">
+                         <input type="submit" value="Realizar Postulación" class="btn btn-exito btn-grande" />
                 </form>
+
             </div>
 
             <p sec:authorize="isAnonymous()" style="margin-top: 20px;">
